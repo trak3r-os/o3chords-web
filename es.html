@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://o3chords.com/es.html">
+  <link rel="alternate" hreflang="es" href="https://o3chords.com/es.html">
+  <link rel="alternate" hreflang="en" href="https://o3chords.com/">
+  <title>o3Chords — Controlador MIDI de acordes</title>
+  <meta name="description" content="Explora el controlador MIDI o3Chords, prueba siete acordes en el navegador y descarga su carcasa para ESP32-S3 en STL y STEP.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 32"><path fill="currentColor" stroke="none" d="M0 10h6v12H0zm9-6h6v24H9zm9-4h6v32h-6zm9 7h6v18h-6z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg>o3Chords</a>
+  <nav aria-label="Principal"><a href="#features">Instrumento</a><a href="#play">Demo</a><a href="#build">Carcasa</a><a href="#bom">Piezas</a><a href="https://github.com/trak3r-os/esp-o3Chords">GitHub</a><a href="index.html" lang="en" hreflang="en">EN</a></nav>
+  <a class="btn small" href="o3Chords-studio.zip" download><svg><use href="#download"/></svg>Descargar CAD</a>
+</header>
+<main>
+  <section id="features" class="wrap hero">
+    <div class="intro">
+      <div class="tag"><i></i>Controlador MIDI &nbsp;/&nbsp; ESP32-S3</div>
+      <h1>o3Chords<span>.</span></h1>
+      <h2>Un dedo. Un acorde.</h2>
+      <p>Toca acordes, rasgueos y arpegios con una sola tecla. Dale expresión con el joystick y controla tu sintetizador por USB o Bluetooth.</p>
+      <div class="actions">
+        <a class="btn orange" href="#play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Probar demo</a>
+        <a class="more" href="#build">Ver carcasa <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <figure>
+      <img src="instrument.webp" width="1440" height="1238" alt="Vista del prototipo con OLED y encoder juntos, joystick debajo y teclado 4 × 4 a la derecha">
+      <figcaption>Fig. 01 &nbsp; / &nbsp; Prototipo Studio</figcaption>
+    </figure>
+  </section>
+  <div class="wrap specs">
+    <div><svg viewBox="0 0 32 32"><path d="M2 5h7v7H2zM13 5h7v7h-7zM24 5h6v7h-6zM2 18h7v7H2zM13 18h7v7h-7zM24 18h6v7h-6z"/></svg><div>Teclado<b>4 × 4</b></div></div>
+    <div><svg viewBox="0 0 32 32"><rect x="1" y="5" width="30" height="22" rx="3"/><path d="M7 17h3l3-6 5 10 3-5h4"/></svg><div>Pantalla OLED<b>128 × 64</b></div></div>
+    <div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 3v7M9 16h14M16 12v10"/></svg><div>Control<b>Encoder + XY</b></div></div>
+    <div><svg viewBox="0 0 32 32"><path d="m8 8 15 15-7 6V3l7 6L8 24M26 10q5 6 0 12"/></svg><div>MIDI<b>USB + BLE</b></div></div>
+  </div>
+  <section class="wrap story">
+    <article><h3>Armonía</h3><p>Explora 22 escalas y estilos, desde dórico hasta bossa nova. La conducción de voces suaviza el paso de un acorde al siguiente.</p></article>
+    <article><h3>Ritmo</h3><p>Alterna entre acorde, rasgueo y arpegio. Ajusta el swing o sincroniza el ritmo con un reloj MIDI externo.</p></article>
+    <article><h3>Expresión</h3><p>Elige entre ocho ajustes del joystick para añadir bajos, cambiar las voces o controlar el tono en tiempo real.</p></article>
+  </section>
+  <section id="play">
+    <div class="wrap">
+      <div class="tag"><i></i>Demo interactiva</div>
+      <h2>Prueba los acordes<span>.</span></h2>
+      <p>Elige una tonalidad y toca los grados con el ratón, la pantalla o las teclas del 1 al 7.</p>
+      <div class="console">
+        <div class="settings">
+          <label>Tonalidad <select id="root"></select></label>
+          <label>Modo <select id="mode"><option value="0">Acorde</option><option value="0.048">Rasgueo</option><option value="0.17">Arpegio</option></select></label>
+          <output aria-live="polite"></output>
+          <button id="stop">■ &nbsp; Silenciar</button>
+        </div>
+        <div class="keys"></div>
+      </div>
+      <small>El navegador sintetiza el sonido de esta demo. El dispositivo físico envía MIDI y necesita un instrumento externo.</small>
+    </div>
+  </section>
+  <section id="build" class="wrap build">
+    <img src="assembly.svg" alt="Despiece de la base y las dos tapas inclinadas">
+    <div>
+      <div class="tag"><i></i>Carcasa Studio &nbsp;/&nbsp; 163 × 120 mm</div>
+      <h2>Tres piezas<span>.</span></h2>
+      <p>La pantalla y el encoder quedan juntos para ajustar parámetros sin apartar la mano del teclado. Debajo tienes el joystick y dos pulsadores.</p>
+      <div class="files">
+        <div><b>01 &nbsp; Base con puerto USB-C</b><a href="cad/base.stl" download>STL</a><a href="cad/base.step" download>STEP</a></div>
+        <div><b>02 &nbsp; Panel de control</b><a href="cad/controls.stl" download>STL</a><a href="cad/controls.step" download>STEP</a></div>
+        <div><b>03 &nbsp; Teclado 4 × 4</b><a href="cad/keypad.stl" download>STL</a><a href="cad/keypad.step" download>STEP</a></div>
+      </div>
+      <details open><summary>Antes de imprimir</summary>
+        <p>Prototipo sin prueba física. Comprueba el casquillo M7 del encoder, los pulsadores de 6 mm, la posición del USB-C y los agujeros del OLED (21,8 × 23,8 mm) y del Adafruit 3844 (60,5 × 57 mm).</p>
+      </details>
+      <a class="btn" href="o3Chords-studio.zip" download><svg><use href="#download"/></svg>Descargar todo · ZIP</a>
+    </div>
+  </section>
+  <section class="wrap" id="bom"><div class="tag"><i></i>Componentes</div><h2>Lista de materiales.</h2><p class="intro">Componentes para un o3Chords. El teclado es el modelo de referencia. Los demás enlaces son ejemplos. Comprueba las dimensiones antes de comprar.</p><div class="bom-list"><article class="bom-row"><div class="bom-qty">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>Elige una placa con USB nativo y utiliza ese puerto para enviar MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · placa y distribuidores</a></div></article>
+<article class="bom-row"><div class="bom-qty">1</div><div><h3>Teclado matricial 4 × 4</h3><p>El diseño toma como referencia el Adafruit 3844 de montaje en panel, de 69 × 65,5 × 9,7 mm.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/3844">Adafruit 3844</a><a href="https://www.makersheet.com/en/negozio/prodotti/4x4-matrix-keypad/">Distribuidor europeo</a></div></article>
+<article class="bom-row"><div class="bom-qty">1</div><div><h3>OLED de 0,96″ · SSD1315</h3><p>128 × 64 píxeles, I²C en 0x3C. El diseño prevé una placa de 27,3 × 27,8 mm con centros a 21,8 × 23,8 mm. El SunFounder ST0280 mide 26 × 26 mm y puede requerir ajustes.</p></div><div class="bom-links"><a href="https://www.sunfounder.com/products/0-96-iic-i2c-serial-128x64-ssd1315-oled-display-module">SunFounder · de ejemplo</a></div></article>
+<article class="bom-row"><div class="bom-qty">1</div><div><h3>Joystick analógico XY</h3><p>Dos salidas analógicas a 3,3 V. El pulsador queda libre. La placa de referencia mide 32 × 24 mm, con centros estimados a 27 × 19 mm. Comprueba las medidas de tu variante KY-023.</p></div><div class="bom-links"><a href="https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023">Microwire · KY-023 de ejemplo</a></div></article>
+<article class="bom-row"><div class="bom-qty">1</div><div><h3>Encoder rotativo con pulsador</h3><p>Encoder mecánico en cuadratura A/B con pulsador independiente. Studio usa un casquillo M7 y un pomo de 21 mm. Comprueba la longitud del eje.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/377">Adafruit · de ejemplo</a></div></article>
+<article class="bom-row"><div class="bom-qty">2</div><div><h3>Pulsadores momentáneos</h3><p>Dos pulsadores normalmente abiertos para CON y BAK. Studio tiene orificios de 6,3 mm para casquillos M6. Comprueba la longitud de la rosca.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/1505">Adafruit · de ejemplo</a></div></article>
+<article class="bom-row"><div class="bom-qty">1</div><div><h3>Cable de datos USB-C</h3><p>Con datos y alimentación. Elige USB-A a USB-C o USB-C a USB-C según tu equipo MIDI.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/4474">Adafruit · A-to-C de ejemplo</a></div></article>
+<article class="bom-row"><div class="bom-qty">Según montaje</div><div><h3>Cables, conectores y tornillería</h3><p>Consulta el CAD para elegir la longitud de los tornillos y las tuercas. Usa M2 para el OLED y M3 para la carcasa.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Cableado</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/enclosure.py">CAD dimensions</a></div></article>
+<article class="bom-row"><div class="bom-qty">1 juego</div><div><h3>Carcasa impresa en 3D</h3><p>Imprime la base y las dos tapas de la misma versión. Comprueba el ajuste de los mandos antes de la impresión definitiva.</p></div><div class="bom-links"><a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure/stl">STL originales</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">Detalles de la carcasa</a><a href="o3Chords-studio.zip" download>Studio STL + STEP</a></div></article></div><p class="fine"><strong>Importante</strong> Usa 3,3 V para periféricos y señales GPIO. Los pines del ESP32-S3 no toleran 5 V. Comprueba dimensiones y orificios en la <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">guía de la carcasa</a> y sigue la <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords#hardware">tabla de conexiones</a>. El precio y la disponibilidad pueden cambiar. Enlaces sin afiliación.</p></section>
+  <section class="wrap docs">
+    <h3>Construye tu o3Chords</h3>
+    <a href="https://github.com/trak3r-os/esp-o3Chords">Firmware y conexiones</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md">Manual</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md">Guía del joystick</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure">Carcasa original</a>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><svg><use href="#logo"/></svg>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Volver arriba ↑</a></footer>
+</body>
+</html>
