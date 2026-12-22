@@ -10,6 +10,7 @@
   <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="art/havana.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <script defer src="navigation.js"></script>
   <script defer src="demo.js"></script>
 </head>
 <body id="top">
@@ -23,7 +24,24 @@
 <header><div class="wrap head">
  <a class="brand" href="#top"><i class="record"></i>o3Chords</a>
  <nav id="navigation" aria-label="Main">
-  <a href="#features">Instrument</a><a href="#play">Demo</a><a href="#modes">Modes</a><a href="#tech">Techniques</a><a href="#build">Enclosure</a><a href="#bom">BOM</a>
+  <a href="#features">Instrument</a><a href="#play">Demo</a>
+  <details><summary>Learn</summary><div>
+   <a href="learn.html">First session</a>
+   <a href="learn.html#controls">Controls &amp; keypad</a>
+   <a href="learn.html#screens">OLED screen tour</a>
+   <a href="learn.html#lead">Joystick presets</a>
+   <a href="#modes">Playing modes</a>
+   <a href="#tech">Techniques</a>
+  </div></details>
+  <details><summary>Build</summary><div>
+   <a href="build.html">Assembly guide</a>
+   <a href="#bom">Bill of materials</a>
+   <a href="#build">Enclosure &amp; CAD</a>
+   <a href="build.html#wiring">Wiring &amp; GPIO</a>
+   <a href="build.html#flash">Install firmware</a>
+   <a href="build.html#test">Testing &amp; fixes</a>
+  </div></details>
+  <a href="#modes">Modes</a><a href="#tech">Techniques</a>
  </nav>
  <div class="tools"><a class="git" href="https://github.com/trak3r-os/esp-o3Chords">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i><i></i></button></div>
@@ -34,7 +52,7 @@
   <div class="tag"><i class="bars"></i>MIDI instrument &nbsp; / &nbsp; ESP32-S3</div>
   <h1>o3Chords</h1>
   <p>One finger, one chord. Play montunos, strums and arpeggios on a pocket MIDI controller you can build yourself.</p>
-  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#features" class="link">How it works ↓</a></div>
+  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="learn.html" class="link">How it works →</a></div>
  </div>
 </section>
 <div class="radio">
@@ -60,6 +78,7 @@
   <details open><summary>01 &nbsp; Pick a chord</summary><p>The 4 × 4 matrix reads a key. The engine looks up its root and quality in the active scale. In the default C major setting, 2 plays D minor, 5 plays G and 1 lands on C. A/B move by semitones and C/D shift octaves.</p></details>
   <details><summary>02 &nbsp; Arrange the voices</summary><p>The engine arranges notes by voicing and inversion. With Smooth, keys 1–4–5–1 can play C E G → C F A → B D G → C E G. Listen to how little the top voice moves.</p></details>
   <details><summary>03 &nbsp; Time the notes</summary><p>Style and Trigger decide when each voice starts and stops. The scheduler sends Note On and Note Off over USB and BLE together. Disable one input in your DAW if both routes feed the same instrument.</p></details>
+  <div class="more"><a class="link" href="learn.html#controls">Explore the controls →</a><a class="link" href="learn.html#screens">Take the OLED tour →</a></div>
  </div>
 </section>
 <section id="play" class="stage" tabindex="-1">
@@ -96,6 +115,7 @@
   <figure><img src="art/select_list_screen.png" width="536" height="280" alt="OLED · Select"><figcaption>Select</figcaption><p>Tap # and turn to Velocity. The counter 1/17 shows your place in the list. Press CON to open the value.</p></figure>
   <figure><img src="art/edit_value_screen.png" width="536" height="280" alt="OLED · Edit"><figcaption>Edit</figcaption><p>Turn from 110 to 115 and listen for a change in the piano attack. Press CON to return to the list and BAK to play.</p></figure>
  </div>
+ <div class="more"><a class="btn" href="learn.html#screens">Walk through all 16 screens →</a></div>
  <div class="manual">
  <div><h3>Play &nbsp; / &nbsp; Chords</h3>
  <details open><summary>Style · Chord / Strum / Arp</summary>
@@ -139,24 +159,23 @@
       <details open><summary>Before you print</summary>
         <p>This prototype still needs a physical test fit. Check the M7 encoder bushing, 6 mm buttons, USB-C alignment and mounting holes for the OLED (21.8 × 23.8 mm) and Adafruit 3844 (60.5 × 57 mm).</p>
       </details>
+      <div class="more"><a class="link" href="build.html">Step-by-step assembly →</a><a class="link" href="build.html#wiring">Wiring diagram →</a></div>
       <a class="btn" href="o3Chords-studio.zip" download><svg><use href="#download"/></svg>Download all · ZIP</a>
     </div>
   </section>
-  <section class="wrap" id="bom"><div class="tag"><i class="bars"></i>06 / Hardware checklist</div><h2>Bill of materials.</h2><p class="intro">Parts for one o3Chords. The keypad is the exact enclosure reference; other supplier links are examples meeting the listed electrical requirements, not a guarantee of mechanical fit.</p><details class="wiring"><summary>Assembly and wiring · ESP32-S3</summary>
- <p>OLED SDA / SCL → GPIO 8 / 9 · Joystick X / Y → 1 / 2 · Encoder A / B / SW → 4 / 5 / 6 · CON / BAK → 7 / 14</p>
- <p>Keypad rows → 10–13 and columns → 15–18. Connect the encoder and button commons to GND. Use 3.3 V logic. From the firmware root, upload with PlatformIO.</p>
- <code>pio run -e esp32s3 -t upload</code></details><div class="check"><output id="count"></output><button id="clear">Clear checks</button></div><div class="bom-list"><article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · board &amp; suppliers</a></div></article>
+  <section class="wrap" id="bom"><div class="tag"><i class="bars"></i>06 / Hardware checklist</div><h2>Bill of materials.</h2><p class="intro">Parts for one o3Chords. The keypad is the Studio reference. Check the dimensions of each supplier’s example before ordering.</p><div class="more"><a class="link" href="build.html">Assembly guide →</a><a class="link" href="build.html#wiring">GPIO map →</a><a class="link" href="build.html#flash">Flash the firmware →</a></div><div class="check"><output id="count"></output><button id="clear">Clear checks</button></div><div class="bom-list"><article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · board &amp; suppliers</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>4×4 matrix keypad</h3><p>Adafruit PID 3844 — the case is designed around the 69 × 65.5 × 9.7 mm panel-mount footprint.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/3844">Adafruit 3844</a><a href="https://www.makersheet.com/en/negozio/prodotti/4x4-matrix-keypad/">EU supplier</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>0.96″ OLED · SSD1315</h3><p>128×64 pixels, I²C at 0x3C. The CAD expects a 27.3 × 27.8 mm PCB and 21.8 × 23.8 mm mounting pitch. Example: SunFounder ST0280 (26 × 26 mm); adapt mounting if needed.</p></div><div class="bom-links"><a href="https://www.sunfounder.com/products/0-96-iic-i2c-serial-128x64-ssd1315-oled-display-module">SunFounder · example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>Analog XY joystick</h3><p>Two analog outputs, powered at 3.3 V; push switch unused. CAD expects a 32 × 24 mm board, estimated 27 × 19 mm hole pitch. KY-023 variants differ in size; verify before printing.</p></div><div class="bom-links"><a href="https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023">Microwire · KY-023 example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>Rotary encoder with push switch</h3><p>Mechanical quadrature A/B encoder with a separate momentary push switch. Studio uses an M7 bushing and a 21 mm knob. Check the shaft and mounting clearance.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/377">Adafruit · example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">2</div><div><h3>Momentary pushbuttons</h3><p>Normally open, for CON and BAK. The Studio panel has 6.3 mm holes for M6 switches. Check the thread length before ordering.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/1505">Adafruit · example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>USB-C data cable</h3><p>USB data and power, not a charge-only cable. Choose A-to-C or C-to-C to suit the MIDI host.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/4474">Adafruit · A-to-C example</a></div></article>
-<article class="bom-row"><div class="bom-qty"><input type="checkbox">As needed</div><div><h3>Hookup wire, headers and fasteners</h3><p>Wire the electronics and use suitable screws/nuts for each part; check the CAD before choosing lengths. M2-class OLED holes and M3-class enclosure hardware; final fasteners depend on assembly.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Hookup wire</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/enclosure.py">CAD dimensions</a></div></article>
-<article class="bom-row"><div class="bom-qty"><input type="checkbox">1 set</div><div><h3>3D-printed enclosure</h3><p>Print the base and both lids; test-fit all controls before printing the final case.</p></div><div class="bom-links"><a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure/stl">Original STL files</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">Case details</a><a href="o3Chords-studio.zip" download>Studio STL + STEP</a></div></article></div><p class="fine"><strong>Important:</strong> use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">enclosure guide</a>, then follow the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords#hardware">wiring table</a>. Links checked 22 December 2026; prices and stock may change. No affiliate links.</p></section>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">As needed</div><div><h3>Hookup wire, headers and fasteners</h3><p>Wire the electronics and use suitable screws/nuts for each part; check the CAD before choosing lengths. M2-class OLED holes and M3-class enclosure hardware; final fasteners depend on assembly.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Hookup wire</a><a href="build.html#assembly">Studio dimensions</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1 set</div><div><h3>3D-printed enclosure</h3><p>Print the base and both lids; test-fit all controls before printing the final case.</p></div><div class="bom-links"><a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure/stl">Original STL files</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">Case details</a><a href="o3Chords-studio.zip" download>Studio STL + STEP</a></div></article></div><p class="fine"><strong>Important:</strong> use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the <a class="textlink" href="build.html">enclosure guide</a>, then follow the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords#hardware">wiring table</a>. Links checked 22 December 2026; prices and stock may change. No affiliate links.</p></section>
   <section class="wrap docs">
     <h3>Build your o3Chords</h3>
-    <a href="https://github.com/trak3r-os/esp-o3Chords">Firmware and wiring</a>
+    <a href="learn.html">First session</a>
+    <a href="build.html">Assembly &amp; wiring</a>
     <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md">Manual</a>
     <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md">Joystick guide</a>
     <a href="https://github.com/trak3r-os/esp-o3Chords/tree/design/studio/enclosure">CAD Studio</a>

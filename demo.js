@@ -24,15 +24,6 @@ const maps = {
   "Flamenco": [[0, "min"], [10, "maj"], [8, "maj"], [7, "dom7"], [2, "min"], [-1, "maj"], [4, "dom7"]],
 };
 const $ = selector => document.querySelector(selector);
-const menu = $('#menu');
-function toggleMenu(open) {
-  $('#navigation').classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', open);
-}
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
-$('#navigation').onclick = () => toggleMenu(false);
-
-// Each row keeps the same index in the two language editions.
 const parts = [...document.querySelectorAll('.bom-qty input')];
 let saved = [];
 try { saved = JSON.parse(localStorage.getItem('o3-parts-v1')) || []; } catch {}
@@ -204,7 +195,7 @@ document.querySelectorAll('.load').forEach(link => link.onclick = () => {
   tune();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {stop();audio.pause();toggleMenu(false);}
+  if (e.key === 'Escape') {stop();audio.pause();}
   if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input') || !/^[1-7]$/.test(e.key)) return;
   const rect = keys.getBoundingClientRect();
   if (rect.top < innerHeight && rect.bottom>0) {stop(); play(Number(e.key)-1);}

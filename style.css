@@ -213,3 +213,19 @@ footer{border-top:2px solid;padding-block:32px;font-size:15px}
  .screens figcaption{margin:0;align-self:end}
  .screens p{font-size:14px;align-self:start}
 }
+
+.more{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:24px}
+nav details,nav details:first-of-type{position:relative;margin:0;padding:0;border:0}
+nav summary{font:inherit;padding-block:12px;gap:8px}
+nav summary:after,nav [open]>summary:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;width:6px;height:6px;transform:translateY(-2px) rotate(45deg)}
+nav [open]>summary:after{transform:translateY(2px) rotate(225deg)}
+nav summary:hover,nav [open]>summary{color:#ae2808}
+nav details div{position:absolute;top:100%;left:-20px;width:232px;background:var(--paper);border:2px solid;box-shadow:5px 5px var(--ink);padding:6px 16px}
+nav details a{display:block;padding:11px 3px}
+nav details a+a{border-top:1px solid var(--line)}
+nav details a:hover,nav details a:focus-visible{color:var(--sea)}
+@media(max-width:920px){
+ nav.open{display:block;max-height:calc(100dvh - 76px);overflow-y:auto;padding-block:10px}
+ nav>a,nav summary{display:flex;font-size:17px;padding:11px 0}
+ nav details div{position:static;width:auto;box-shadow:none;border:0;border-left:4px solid var(--fire);padding-block:0}
+}

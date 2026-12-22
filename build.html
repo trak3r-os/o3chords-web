@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://o3chords.com/build.html">
+  <link rel="icon" href="art/record.svg">
+  <title>Build your o3Chords · o3Chords</title>
+  <meta name="description" content="Assemble the Studio enclosure, wire the ESP32-S3, install firmware and test the o3Chords MIDI controller.">
+  <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="navigation.js"></script>
+  <link rel="stylesheet" href="book.css">
+</head>
+<body id="top" class="book">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 2v20l16-10z"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M3 4v16l13-8zM17 4h3v16h-3z"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <a class="brand" href="/"><i class="record"></i>o3Chords</a>
+ <nav id="navigation" aria-label="Main">
+  <a href="/#features">Instrument</a><a href="/#play">Demo</a>
+  <details><summary>Learn</summary><div>
+   <a href="learn.html">First session</a>
+   <a href="learn.html#controls">Controls &amp; keypad</a>
+   <a href="learn.html#screens">OLED screen tour</a>
+   <a href="learn.html#lead">Joystick presets</a>
+   <a href="/#modes">Playing modes</a>
+   <a href="/#tech">Techniques</a>
+  </div></details>
+  <details><summary>Build</summary><div>
+   <a href="build.html">Assembly guide</a>
+   <a href="/#bom">Bill of materials</a>
+   <a href="/#build">Enclosure &amp; CAD</a>
+   <a href="build.html#wiring">Wiring &amp; GPIO</a>
+   <a href="build.html#flash">Install firmware</a>
+   <a href="build.html#test">Testing &amp; fixes</a>
+  </div></details>
+  <a href="/#modes">Modes</a><a href="/#tech">Techniques</a>
+ </nav>
+ <div class="tools"><a class="git" href="https://github.com/trak3r-os/esp-o3Chords">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+ <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i><i></i></button></div>
+</div></header>
+<main>
+<section class="cover workshop">
+ <div class="wrap duo">
+  <div>
+   <div class="tag"><i class="bars"></i>Side B &nbsp; / &nbsp; Studio build guide</div>
+   <h1>Build it</h1>
+   <p>One base, two panels and an ESP32-S3. Start with a fit check, wire the controls, then play a chord before you close the case.</p>
+   <div class="more"><a class="btn red" href="/#bom">Parts checklist →</a><a class="link" href="o3Chords-studio.zip" download>STL + STEP ↓</a></div>
+  </div>
+  <figure><img src="assembly.svg" width="680" height="650" alt="Exploded Studio CAD with the controls lid on the left, keypad lid on the right and base below"><figcaption>Studio &nbsp; / &nbsp; 163 × 120 mm &nbsp; / &nbsp; CAD prototype</figcaption></figure>
+ </div>
+</section>
+<div class="contents"><div class="wrap"><a href="#assembly">01 &nbsp; Assembly</a><a href="#wiring">02 &nbsp; Wiring</a><a href="#flash">03 &nbsp; Firmware</a><a href="#test">04 &nbsp; Test &amp; close</a><button class="print-guide">Print guide</button></div></div>
+<section class="wrap chapter" id="assembly">
+ <div class="tag"><i class="bars"></i>01 / On the bench</div>
+ <h2>Fit the parts</h2>
+ <p>The Studio design has been checked in CAD. A physical test fit is still pending. Measure your modules before ordering fasteners or printing the full case. The electronics carrier is a separate part you supply or adapt.</p>
+ <div class="duo mount">
+  <div>
+   <h3>Before you print</h3>
+   <dl class="legend">
+    <dt>OLED</dt><dd>27.3 × 27.8 mm board. Check the estimated 21.8 × 23.8 mm hole spacing. The 22.2 × 11.3 mm window sits 1.4 mm toward the player.</dd>
+    <dt>Controls</dt><dd>M7 encoder, 21 mm knob and two M6 buttons. Check thread length through the 2.9 mm panel plus a washer and nut.</dd>
+    <dt>Joystick</dt><dd>32 × 24 mm board. Verify the estimated 27 × 19 mm mounting pitch and full travel through the 27 mm opening.</dd>
+    <dt>Keypad</dt><dd>Adafruit 3844. Check the 69.4 × 65.9 mm recess and 60.5 × 57 mm M3 hole spacing.</dd>
+    <dt>Carrier</dt><dd>70 × 80 mm with 40.6 × 76 mm mounting pitch. Align the native USB connector with the rear 13 × 6 mm opening, centered 16 mm above the floor.</dd>
+   </dl>
+   <a class="link" href="/#build">Individual CAD files →</a>
+  </div>
+  <div>
+   <h3>Assemble with power off</h3>
+   <ol class="steps">
+    <li><b>Print test sections.</b> Use the STEP files to adjust dimensions. Slice the STLs in millimeters at 100%. Place the base on its floor and each lid on its flat outer face. Review supports at the openings.</li>
+    <li><b>Start with the base.</b> Face the low edge toward you. Secure the carrier and joystick. Verify clearance for the USB plug with the cable disconnected from power.</li>
+    <li><b>Fit the left panel.</b> Mount the OLED from behind with four M2 fasteners. Insulate the board and use spacers to avoid pressing on the glass. Fit the encoder beside it. Secure the encoder and switches with nuts, BAK on the left and CON on the right.</li>
+    <li><b>Seat the keypad.</b> Feed its wires through the right panel from above. Check that 1 is at the top left and D at the bottom right. Check access to all four M3 mounting points.</li>
+    <li><b>Leave both lids loose.</b> Route wires through the divider, keeping them clear of screw posts. Leave enough slack to lift each lid for testing.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+<section class="band" id="wiring"><div class="wrap chapter">
+ <div class="tag"><i class="bars"></i>02 / ESP32-S3 DevKitC-1</div>
+ <h2>Wire the controls</h2>
+ <p><strong>Unplug USB and all power before wiring.</strong> Use 3.3 V and a shared ground. A 5 V signal can damage the GPIOs. Follow signal labels on your modules, since connector orders vary.</p>
+ <div class="duo mount">
+  <div>
+   <h3>Signal map</h3>
+   <table>
+    <thead><tr><th>Part</th><th>Lead</th><th>Board pin</th></tr></thead>
+    <tbody>
+     <tr><th>OLED + stick</th><td>VCC / GND</td><td>3V3 / GND</td></tr>
+     <tr><th>OLED</th><td>SDA / SCL</td><td>GPIO 8 / 9</td></tr>
+     <tr><th>Joystick</th><td>VRx / VRy</td><td>GPIO 1 / 2</td></tr>
+     <tr><th>Encoder</th><td>A / B</td><td>GPIO 4 / 5</td></tr>
+     <tr><th>Encoder</th><td>Push</td><td>GPIO 6</td></tr>
+     <tr><th>Buttons</th><td>CON / BAK</td><td>GPIO 7 / 14</td></tr>
+     <tr><th>Keypad</th><td>R1 → R4</td><td>GPIO 10–13</td></tr>
+     <tr><th>Keypad</th><td>C1 → C4</td><td>GPIO 15–18</td></tr>
+    </tbody>
+   </table>
+   <p>Wire the encoder common to GND. Connect each normally open push switch between its GPIO and GND, including the encoder push. Leave the joystick switch disconnected. Use an SSD1315 at I²C address 0x3C.</p>
+   <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h">Check firmware pin definitions ↗</a>
+  </div>
+  <figure>
+   <table class="matrix" aria-label="Keypad viewed from above, rows and columns labeled by GPIO number">
+    <thead><tr><th>GPIO</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead>
+    <tbody>
+     <tr><th>10</th><td>1</td><td>2</td><td>3</td><td>A</td></tr>
+     <tr><th>11</th><td>4</td><td>5</td><td>6</td><td>B</td></tr>
+     <tr><th>12</th><td>7</td><td>8</td><td>9</td><td>C</td></tr>
+     <tr><th>13</th><td>*</td><td>0</td><td>#</td><td>D</td></tr>
+    </tbody>
+   </table>
+   <figcaption>Keypad &nbsp; / &nbsp; Front view &nbsp; / &nbsp; Passive matrix</figcaption>
+   <p>Map the disconnected keypad with a continuity meter. Press 1 to find its pair. Press 2 to find the shared top row. Key 1 should join GPIO 10 and 15, key 2 should join 10 and 16, and D should join 13 and 18. The matrix needs no power lead.</p>
+  </figure>
+ </div>
+</div></section>
+<section class="wrap chapter duo" id="flash">
+ <div>
+  <div class="tag"><i class="bars"></i>03 / Firmware</div>
+  <h2>First boot</h2>
+  <ol class="steps">
+   <li><b>Check for shorts.</b> Verify polarity and continuity with power disconnected. Support the open panels on a nonconductive surface before connecting USB.</li>
+   <li><b>Build.</b> Install Git and <a class="link" href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. Run the first block in a terminal. The first build downloads the ESP32 toolchain.</li>
+   <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
+   <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then READY. Use the board’s native USB port for MIDI.</li>
+  </ol>
+ </div>
+ <div class="terminal">
+  <h3>Get the firmware</h3>
+  <pre><code>git clone https://github.com/trak3r-os/esp-o3Chords.git
+cd esp-o3Chords
+pio run -e esp32s3
+pio device list</code></pre>
+  <h3>Upload to your board</h3>
+  <pre><code>pio run -e esp32s3 -t upload</code></pre>
+  <h3>Optional serial log</h3>
+  <pre><code>pio device monitor -b 115200</code></pre>
+  <p>Close the monitor before another upload. On a board already running o3Chords, hold D during power-up for USB download mode. For a blank board, use the board’s BOOT and RESET procedure.</p>
+ </div>
+</section>
+<section class="wrap chapter" id="test">
+ <div class="tag"><i class="bars"></i>04 / Sound check</div>
+ <h2>Test before closing</h2>
+ <div class="duo mount">
+  <div>
+   <h3>On the open bench</h3>
+   <ol class="steps">
+    <li><b>Check the screen.</b> Look for C Major on a fresh install. Tap #, scroll to Scale, press the knob and turn it. Restore Major. Press CON and BAK to get back to Play.</li>
+    <li><b>Play the keys.</b> Enable the o3Chords MIDI input and monitor a piano on channel 1. With Hold, 1 should play C, E and G together and release cleanly. Test 1–7, inversions 8/9 and the A/B and C/D pairs.</li>
+    <li><b>Check the stick.</b> Press 0 for the joystick view. Try Lead in each direction and release to center. If values drift, <a class="link" href="learn.html#calibrate">calibrate the joystick</a>.</li>
+    <li><b>Close the case.</b> Wait for SAVE! to clear, unplug power and check for trapped wires. The eight 2.5 mm pilot holes are intended for 3 mm screws for plastic. Test on scrap first and tighten gently. Reconnect and repeat the sound check.</li>
+   </ol>
+  </div>
+  <div class="fixes">
+   <h3>If something is off</h3>
+   <details open><summary>Blank OLED</summary><p>Unplug first. Check VCC and ground against the module labels, then SDA on 8 and SCL on 9. Verify the display type, 128 × 64 resolution and 0x3C address.</p></details>
+   <details><summary>Key labels do not match</summary><p>Verify row and column order against the matrix. For a serial wiring test, upload the keypad test target and read the log at 115200 baud. This replaces the normal app. Close the monitor and upload esp32s3 again afterward.</p><pre><code>pio run -e esp32s3_keypadtest -t upload
+pio device monitor -b 115200</code></pre></details>
+   <details><summary>No sound or doubled notes</summary><p>Check track monitoring, a loaded instrument and the MIDI channel. Hold #, check USB role is Device and reboot if requested. If notes double, enable only one MIDI input on the track, either USB or Bluetooth.</p></details>
+   <details><summary>Joystick moves on its own</summary><p>Leave the stick untouched during System → Calibrate joy. If a direction is reversed, check X/Y wiring and the Invert X/Y settings. Check for contact with the rim after fitting the lid.</p></details>
+   <details><summary>Notes keep sounding</summary><p>Hold * for about 0.65 seconds for Panic. Check whether Drone is latching a chord. Return to Lead and try again.</p></details>
+  </div>
+ </div>
+ <div class="more"><a href="learn.html" class="btn red">Play your first session →</a><a class="link" href="/#bom">Back to the parts list</a></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="/"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
