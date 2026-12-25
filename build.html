@@ -6,7 +6,7 @@
   <link rel="canonical" href="https://o3chords.com/build.html">
   <link rel="icon" href="art/record.svg">
   <title>Build your o3Chords · o3Chords</title>
-  <meta name="description" content="Assemble the Studio enclosure, wire the ESP32-S3, install firmware and test the o3Chords MIDI controller.">
+  <meta name="description" content="Assemble the case, wire the ESP32-S3, install firmware and test the o3Chords MIDI controller.">
   <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="navigation.js"></script>
@@ -49,26 +49,26 @@
 <section class="cover workshop">
  <div class="wrap duo">
   <div>
-   <div class="tag"><i class="bars"></i>Side B &nbsp; / &nbsp; Studio build guide</div>
+   <div class="tag"><i class="bars"></i>Side B &nbsp; / &nbsp; Build guide</div>
    <h1>Build it</h1>
    <p>One base, two panels and an ESP32-S3. Start with a fit check, wire the controls, then play a chord before you close the case.</p>
-   <div class="more"><a class="btn red" href="/#bom">Parts checklist →</a><a class="link" href="o3Chords-studio.zip" download>STL + STEP ↓</a></div>
+   <div class="more"><a class="btn red" href="/#bom">Parts checklist →</a><a class="link" href="o3Chords-case.zip" download>STL + STEP ↓</a></div>
   </div>
-  <figure><img src="assembly.svg" width="680" height="650" alt="Exploded Studio CAD with the controls lid on the left, keypad lid on the right and base below"><figcaption>Studio &nbsp; / &nbsp; 163 × 120 mm &nbsp; / &nbsp; CAD prototype</figcaption></figure>
+  <figure><img src="case-exploded.webp" width="1030" height="950" alt="Exploded view with the control panel on the left, the keypad panel on the right and the base below"><figcaption>3D render &nbsp; / &nbsp; 169 × 120 mm</figcaption></figure>
  </div>
 </section>
 <div class="contents"><div class="wrap"><a href="#assembly">01 &nbsp; Assembly</a><a href="#wiring">02 &nbsp; Wiring</a><a href="#flash">03 &nbsp; Firmware</a><a href="#test">04 &nbsp; Test &amp; close</a><button class="print-guide">Print guide</button></div></div>
 <section class="wrap chapter" id="assembly">
  <div class="tag"><i class="bars"></i>01 / On the bench</div>
  <h2>Fit the parts</h2>
- <p>The Studio design has been checked in CAD. A physical test fit is still pending. Measure your modules before ordering fasteners or printing the full case. The electronics carrier is a separate part you supply or adapt.</p>
- <p class="notice"><b>The case does not fit the screen module yet.</b> The module is 65.2 mm wide and the left side of the case has 64 mm inside. These notes are for separate parts: a bare 0.96″ OLED, an encoder and two buttons on the same pins. You can still wire the module and play it on the bench.</p>
+ <p>The case has been checked in CAD and nobody has printed it yet. Print the fit test, try your screen module on it, and only then print the rest. The electronics carrier is a separate part you supply or adapt.</p>
+ <p class="notice"><b>Building with separate parts?</b> For a bare 0.96″ OLED, an encoder and two buttons, use <a class="textlink" href="o3Chords-studio.zip" download>the previous case</a>. It comes with its own notes. The wiring is the same.</p>
  <div class="duo mount">
   <div>
    <h3>Before you print</h3>
    <dl class="legend">
-    <dt>OLED</dt><dd>27.3 × 27.8 mm board. Check the estimated 21.8 × 23.8 mm hole spacing. The 22.2 × 11.3 mm window sits 1.4 mm toward the player.</dd>
-    <dt>Controls</dt><dd>M7 encoder, 21 mm knob and two M6 buttons. Check thread length through the 2.9 mm panel plus a washer and nut.</dd>
+    <dt>Module</dt><dd>65.2 × 35.1 mm board with 3.2 mm holes at 59.5 × 29.5 mm. The lid leaves 7 mm above the board, for an encoder body up to 5.4 mm high.</dd>
+    <dt>Buttons</dt><dd>The caps are made for switches 2.5 mm high. If yours are different, change <code>mod_btn_h</code> in the CAD file.</dd>
     <dt>Joystick</dt><dd>32 × 24 mm board. Verify the estimated 27 × 19 mm mounting pitch and full travel through the 27 mm opening.</dd>
     <dt>Keypad</dt><dd>Adafruit 3844. Check the 69.4 × 65.9 mm recess and 60.5 × 57 mm M3 hole spacing.</dd>
     <dt>Carrier</dt><dd>70 × 80 mm with 40.6 × 76 mm mounting pitch. Align the native USB connector with the rear 13 × 6 mm opening, centered 16 mm above the floor.</dd>
@@ -78,9 +78,9 @@
   <div>
    <h3>Assemble with power off</h3>
    <ol class="steps">
-    <li><b>Print test sections.</b> Use the STEP files to adjust dimensions. Slice the STLs in millimeters at 100%. Place the base on its floor and each lid on its flat outer face. Review supports at the openings.</li>
-    <li><b>Start with the base.</b> Face the low edge toward you. Secure the carrier and joystick. Verify clearance for the USB plug with the cable disconnected from power.</li>
-    <li><b>Fit the left panel.</b> Mount the OLED from behind with four M2 fasteners. Insulate the board and use spacers to avoid pressing on the glass. Fit the encoder beside it. Secure the encoder and switches with nuts, BAK on the left and CON on the right.</li>
+    <li><b>Print the fit test.</b> Slice the STL in millimetres at 100%, as it comes. Screw your module to it with the two button caps in place. If all is well, print the base on its floor and both lids face down. Only the keypad recess needs supports.</li>
+    <li><b>Start with the base.</b> Face the low edge toward you. Fix the carrier and the joystick with four 3 × 6 mm screws each. Verify clearance for the USB plug with the cable disconnected from power.</li>
+    <li><b>Fit the screen module.</b> Solder its pins on the back. Drop the button caps into the lid from inside, wide end last. Lay the module over them, with the knob through its hole, and fix it with four 3 × 6 mm screws for plastic. Longer screws come out at the front. Tighten gently.</li>
     <li><b>Seat the keypad.</b> Feed its wires through the right panel from above. Check that 1 is at the top left and D at the bottom right. Check access to all four M3 mounting points.</li>
     <li><b>Leave both lids loose.</b> Route wires through the divider, keeping them clear of screw posts. Leave enough slack to lift each lid for testing.</li>
    </ol>
@@ -91,7 +91,7 @@
      <a href="media/o3Chords-Web.mp4">Watch the assembly in MP4 format</a>
     </video>
     <figcaption>Assembly &nbsp; / &nbsp; 3D preview &nbsp; / &nbsp; 0:30</figcaption>
-    <p>It shows how the parts go together. The screens in it are from an earlier version. <a class="link" href="media/o3Chords-Studio.mp4" download>Download in high quality, 12.3 MB</a></p>
+    <p>It shows the previous case, with separate parts. The order is the same. <a class="link" href="media/o3Chords-Studio.mp4" download>Download in high quality, 12.3 MB</a></p>
    </figure>
   </div>
  </div>
@@ -169,7 +169,7 @@ pio device list</code></pre>
     <li><b>Check the screen.</b> Look for C Major on a fresh install. Tap #, turn to Scale, press the knob and turn it. Restore Major. Press CON and BAK to get back to Play.</li>
     <li><b>Play the keys.</b> Enable the o3Chords MIDI input and monitor a piano on channel 1. With Hold, 1 should play C, E and G together and release cleanly. Test 1–7, inversions 8/9 and the A/B and C/D pairs.</li>
     <li><b>Check the stick.</b> Hold 0 and press C for Macro. Push in each direction and watch the dot follow. Then hold 0 and press 2 for Solo, hold a chord and push. If values drift, <a class="link" href="learn.html#calibrate">calibrate the joystick</a>.</li>
-    <li><b>Close the case.</b> Wait for the “Saved” message after your last change, unplug power and check for trapped wires. The eight 2.5 mm pilot holes are intended for 3 mm screws for plastic. Test on scrap first and tighten gently. Reconnect and repeat the sound check.</li>
+    <li><b>Close the case.</b> Wait for the “Saved” message after your last change, unplug power and check for trapped wires. Close the lids with eight 3 × 10 mm screws for plastic and tighten gently. Reconnect and repeat the sound check.</li>
    </ol>
   </div>
   <div class="fixes">

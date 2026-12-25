@@ -310,3 +310,4 @@ nav details a:hover,nav details a:focus-visible{color:var(--sea)}
  #pad{order:1;max-width:330px}
  .stick-side>.stick-options{order:2;margin:0}
 }
+#build>img{background:var(--sun);border:2px solid var(--ink);border-radius:10px}

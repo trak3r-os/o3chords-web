@@ -104,7 +104,7 @@
  </div>
 </section>
 <section class="wrap spread" id="features">
- <figure><img src="instrument.webp" width="1440" height="1238" alt="Controller with keypad, OLED, encoder and joystick"><figcaption>Studio &nbsp; / &nbsp; 163 × 120 mm</figcaption></figure>
+ <figure><img src="case.webp" width="1440" height="1238" alt="Controller with the screen, knob and joystick on the left and the keypad on the right"><figcaption>3D render &nbsp; / &nbsp; 169 × 120 mm</figcaption></figure>
  <div>
   <div class="tag"><i class="bars"></i>01 / The instrument</div>
   <h2>From key to MIDI</h2>
@@ -208,38 +208,41 @@
  </div><img src="art/congas.webp" width="800" height="800" alt="Hands playing congas">
 </div></section>
   <section id="build" class="wrap build">
-    <img src="assembly.svg" alt="Exploded view of the base and both sloped lids">
+    <img src="case-module.webp" width="1400" height="1050" loading="lazy" alt="The control panel up close: screen, knob, BAK and CON buttons">
     <div>
-      <div class="tag"><i class="bars"></i>05 / Studio enclosure &nbsp;/&nbsp; 163 × 120 mm</div>
-      <h2>Three parts<span>.</span></h2>
-      <p>The display sits beside the rotary encoder so you can adjust settings with one hand while the other plays. The joystick and two buttons sit just below.</p>
+      <div class="tag"><i class="bars"></i>05 / Printed case &nbsp;/&nbsp; 169 × 120 mm</div>
+      <h2>Print the case<span>.</span></h2>
+      <p>The screen, the knob and the BAK and CON buttons are one module. Four screws hold it to the lid from inside, so none show on the front. The joystick sits just below.</p>
       <div class="files">
-        <div><b>01 &nbsp; Base with USB-C opening</b><a href="cad/base.stl" download>STL</a><a href="cad/base.step" download>STEP</a></div>
-        <div><b>02 &nbsp; Control panel</b><a href="cad/controls.stl" download>STL</a><a href="cad/controls.step" download>STEP</a></div>
-        <div><b>03 &nbsp; Keypad 4 × 4</b><a href="cad/keypad.stl" download>STL</a><a href="cad/keypad.step" download>STEP</a></div>
+        <div><b>01 &nbsp; Fit test, print it first</b><a href="cad/fit_test.stl" download>STL</a><a href="cad/fit_test.step" download>STEP</a></div>
+        <div><b>02 &nbsp; Base with USB-C opening</b><a href="cad/base.stl" download>STL</a><a href="cad/base.step" download>STEP</a></div>
+        <div><b>03 &nbsp; Control panel</b><a href="cad/controls.stl" download>STL</a><a href="cad/controls.step" download>STEP</a></div>
+        <div><b>04 &nbsp; Keypad panel</b><a href="cad/keypad.stl" download>STL</a><a href="cad/keypad.step" download>STEP</a></div>
+        <div><b>05 &nbsp; Button cap, print two</b><a href="cad/button.stl" download>STL</a><a href="cad/button.step" download>STEP</a></div>
       </div>
       <details open><summary>Before you print</summary>
-        <p>The control panel is still drawn for separate parts: a 0.96″ OLED, an M7 encoder and two 6 mm buttons. The screen module of the <a class="textlink" href="#bom">parts list</a> does not fit yet. The keypad lid does not change. Check its mounting holes (60.5 × 57 mm) and the USB-C alignment.</p>
+        <p>This case is new and nobody has printed it yet. We checked it in CAD, and we took the heights of the module from photos. So print the fit test first: it is the part of the lid around the module and uses about 8 g. The picture should sit centred, the knob should turn freely and both buttons should click.</p>
+        <p>Print both lids face down. Only the shallow recess of the keypad panel needs supports. The base measures 169 × 120 × 56 mm.</p>
+        <p>Building with a separate 0.96″ OLED, encoder and buttons? <a class="textlink" href="o3Chords-studio.zip" download>The previous case</a> is for those.</p>
       </details>
       <div class="more"><a class="link" href="build.html">Step-by-step assembly →</a><a class="link" href="build.html#wiring">Wiring diagram →</a></div>
-      <a class="btn" href="o3Chords-studio.zip" download><svg><use href="#download"/></svg>Download all · ZIP</a>
+      <a class="btn" href="o3Chords-case.zip" download><svg><use href="#download"/></svg>Download all · ZIP</a>
     </div>
   </section>
-  <section class="wrap" id="bom"><div class="tag"><i class="bars"></i>06 / Hardware checklist</div><h2>Bill of materials.</h2><p class="intro">Parts for one o3Chords. The keypad is the Studio reference. Check the dimensions of each supplier’s example before ordering.</p><div class="more"><a class="link" href="build.html">Assembly guide →</a><a class="link" href="build.html#wiring">GPIO map →</a><a class="link" href="build.html#flash">Flash the firmware →</a></div><div class="check"><output id="count"></output><button id="clear">Clear checks</button></div><div class="bom-list"><article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · board &amp; suppliers</a></div></article>
+  <section class="wrap" id="bom"><div class="tag"><i class="bars"></i>06 / Hardware checklist</div><h2>Bill of materials.</h2><p class="intro">Parts for one o3Chords. Check the dimensions of each supplier’s example before ordering.</p><div class="more"><a class="link" href="build.html">Assembly guide →</a><a class="link" href="build.html#wiring">GPIO map →</a><a class="link" href="build.html#flash">Flash the firmware →</a></div><div class="check"><output id="count"></output><button id="clear">Clear checks</button></div><div class="bom-list"><article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · board &amp; suppliers</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>4×4 matrix keypad</h3><p>Adafruit PID 3844 — the case is designed around the 69 × 65.5 × 9.7 mm panel-mount footprint.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/3844">Adafruit 3844</a><a href="https://www.makersheet.com/en/negozio/prodotti/4x4-matrix-keypad/">EU supplier</a></div></article>
-<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>Analog XY joystick</h3><p>Two analog outputs, powered at 3.3 V; push switch unused. CAD expects a 32 × 24 mm board, estimated 27 × 19 mm hole pitch. KY-023 variants differ in size; verify before printing.</p></div><div class="bom-links"><a href="https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023">Microwire · KY-023 example</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>Analog XY joystick</h3><p>Two analog outputs, powered at 3.3 V; push switch unused. The case expects a 32 × 24 mm board with holes at 27 × 19 mm. KY-023 variants differ in size; verify before printing.</p></div><div class="bom-links"><a href="https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023">Microwire · KY-023 example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>OLED screen with rotary encoder</h3><p>One module with everything on it: a 1.3″ 128×64 screen (SH1106, I²C), an EC11 encoder with push switch and the CON and BAK buttons. Runs on 3.3 V. The board measures 65.2 × 35.1 mm. With the 0.96″ SSD1306 version, <a class="textlink" href="build.html#flash">change the display offset</a>.</p></div><div class="bom-links"><a href="https://www.bitsandparts.nl/en/display-oled-128x160-1.3-inch-i2c-white-with-ec11-rotary-encoder-p1931809">Bits &amp; Parts · example</a></div></article>
 <article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>USB-C data cable</h3><p>USB data and power, not a charge-only cable. Choose A-to-C or C-to-C to suit the MIDI host.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/4474">Adafruit · A-to-C example</a></div></article>
-<article class="bom-row"><div class="bom-qty"><input type="checkbox">As needed</div><div><h3>Hookup wire, headers and fasteners</h3><p>Wire the electronics and use suitable screws/nuts for each part; check the CAD before choosing lengths. M3-class enclosure hardware; final fasteners depend on assembly.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Hookup wire</a><a href="build.html#assembly">Studio dimensions</a></div></article>
-<article class="bom-row"><div class="bom-qty"><input type="checkbox">1 set</div><div><h3>3D-printed enclosure</h3><p>It does not fit the screen module yet: the left side is 64 mm wide inside and its panel has openings for separate parts. Adapt the STEP files before you print.</p></div><div class="bom-links"><a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure/stl">Original STL files</a><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/enclosure/README.md">Case details</a><a href="o3Chords-studio.zip" download>Studio STL + STEP</a></div></article></div><p class="fine"><strong>Important:</strong> use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the <a class="textlink" href="build.html">enclosure guide</a>, then follow the <a class="textlink" href="build.html#wiring">wiring table</a>. Links checked in December 2026; prices and stock may change. No affiliate links.</p></section>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">As needed</div><div><h3>Wires and screws</h3><p>21 female jumper wires. For plastic: twelve 3 × 6 mm screws and eight 3 × 10 mm screws. For the keypad: four M3 × 8 mm screws with nuts. Four 10 mm rubber feet.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Hookup wire</a><a href="build.html#assembly">Where each one goes</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1 set</div><div><h3>3D-printed case</h3><p>Base, two panels and two button caps, drawn for the parts in this list. Print the fit test first.</p></div><div class="bom-links"><a href="o3Chords-case.zip" download>STL + STEP</a><a href="#build">Before you print</a></div></article></div><p class="fine"><strong>Important:</strong> use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the <a class="textlink" href="build.html">enclosure guide</a>, then follow the <a class="textlink" href="build.html#wiring">wiring table</a>. Links checked in December 2026; prices and stock may change. No affiliate links.</p></section>
   <section class="wrap docs">
     <h3>Build your o3Chords</h3>
     <a href="learn.html">First session</a>
     <a href="build.html">Assembly &amp; wiring</a>
     <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md">Manual</a>
     <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md">Joystick guide</a>
-    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/design/studio/enclosure">CAD Studio</a>
-    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure">Original enclosure</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick/enclosure">Case source (CadQuery)</a>
   </section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Back to top ↑</a></footer>
