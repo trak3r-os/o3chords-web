@@ -24,7 +24,7 @@
 .song p,.terminal p,.band figure p,.band table+p{font-size:16px;margin:22px 0 12px}
 .pads,.keymap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0}
 .keymap{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto 22px;max-width:470px}
-.pads button,.keymap b{display:grid;place-items:center;background:var(--paper);color:var(--ink);font:clamp(21px,2.4vw,36px) Fugaz;letter-spacing:-.05em;gap:14px;padding:13px 0;border-radius:6px;box-shadow:0 5px #95826e}
+.pads button,.keymap>*{display:grid;place-items:center;background:var(--paper);color:var(--ink);font:clamp(21px,2.4vw,36px) Fugaz;letter-spacing:-.05em;gap:14px;padding:13px 0;border-radius:6px;box-shadow:0 5px #95826e}
 .pads button:hover,.pads .lit{background:var(--sun)}
 .pads .lit{transform:translateY(4px);box-shadow:0 1px #95826e}
 .pads small,.pads em,.keymap small{font:700 17px Barlow;letter-spacing:.03em;text-transform:uppercase}
@@ -34,9 +34,13 @@
 .band{background:var(--sun)}
 .band .bars{background:linear-gradient(to right,var(--fire) 26%,transparent 26% 36%,var(--ink) 36% 63%,transparent 63% 73%,var(--sea) 73%)}
 .keymap small{text-transform:none}
-.keymap b{gap:0;box-shadow:0 4px var(--ink);border:2px solid;padding-block:8px}
+.keymap>*{gap:0;box-shadow:0 4px var(--ink);border:2px solid;padding-block:8px}
 .keymap b:nth-child(4n),.keymap b:nth-child(10),.keymap b:nth-child(11){background:var(--sea);color:white;border-color:var(--ink)}
 .keymap b:nth-child(13){background:var(--fire)}
+.layer a{background:var(--ink);color:var(--sun);border-color:var(--ink);box-shadow:0 4px #8a6200}
+.layer a:hover{color:var(--paper)}
+.under{margin-top:clamp(44px,5vw,76px)}
+.under h3{margin-bottom:14px}
 .legend{display:grid;grid-template-columns:auto 1fr}
 dt,dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
 dt{padding-right:20px;font-weight:850}
@@ -50,7 +54,7 @@ dt{padding-right:20px;font-weight:850}
 .turns label{display:flex;gap:16px;align-items:center;font:700 19px Barlow;letter-spacing:.045em;text-transform:uppercase}
 .turns select{margin:0;color:var(--ink);background:var(--sun);border:0;width:210px}
 #frames article:not([hidden]){display:grid;grid-template-columns:42% 1fr;gap:7%;align-items:center;min-height:390px;background:var(--cream);padding:4%;border:2px solid var(--ink)}
-#frames img{mask-image:none;image-rendering:pixelated;background:#090b10;border:14px solid #090b10;box-shadow:7px 7px var(--fire);border-radius:6px}
+#frames img{mask-image:none;background:#090b10;border:14px solid #090b10;box-shadow:7px 7px var(--fire);border-radius:6px}
 #frames h3{font:clamp(25px,2.5vw,39px)/1.12 Fugaz;text-transform:none;letter-spacing:-.04em;margin-top:14px}
 #frames .tag,.mount h3{color:var(--sea)}
 #frames p{margin-top:14px}
@@ -79,6 +83,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
 }
 @media(max-width:740px){
  .duo{grid-template-columns:100%;gap:32px}
+ .layer small{font-size:15px}
  .cover .duo{padding-block:42px 28px}
  .cover h1{font-size:13.6vw}.workshop h1{font-size:19vw}
  .cover img{max-height:350px;object-fit:contain}
@@ -117,7 +122,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
  #frames h3{font-size:15pt}
  #frames p{margin-top:5pt}
  .keymap,.matrix{max-width:290pt}
- .keymap b,.matrix th,.matrix td,.keymap b:nth-child(n){color:black;box-shadow:none;border:1px solid}
+ .keymap a,.keymap b,.matrix th,.matrix td,.keymap b:nth-child(n){background:white;color:black;box-shadow:none;border:1px solid}
  .steps li,table,figure,details,pre{break-inside:avoid}
  details::details-content{content-visibility:visible}
  summary:after{display:none}

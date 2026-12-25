@@ -51,7 +51,11 @@ const qualities = {
   maj:['',0,4,7], min:['m',0,3,7], dim:['°',0,3,6], aug:['+',0,4,8],
   maj7:['maj7',0,4,7,11], min7:['m7',0,3,7,10], dom7:['7',0,4,7,10],
   'half-dim7':['ø7',0,3,6,10], sus2:['sus2',0,2,7],
-  maj9:['maj9',0,4,7,11,14], min9:['m9',0,3,7,10,14]
+  maj9:['maj9',0,4,7,11,14], min9:['m9',0,3,7,10,14],
+  // Outcomes of the Morph preset
+  sus4:['sus4',0,5,7], maj6:['6',0,4,7,9], min6:['m6',0,3,7,9], add9:['add9',0,4,7,14],
+  dom9:['9',0,4,7,10,14], min11:['m11',0,3,7,10,14,17], dim7:['°7',0,3,6,9],
+  'min-maj7':['m(maj7)',0,3,7,11], maj13:['maj13',0,4,7,11,14,21], dom13:['13',0,4,7,10,14,21]
 };
 function pitch(n) {
   const pc = (n+120)%12;
@@ -60,8 +64,8 @@ function pitch(n) {
   if (+root.value === 6 && pc === 5 && [0,6].includes(scale.selectedIndex)) return 'E♯';
   return sharps ? ({1:'C♯',3:'D♯',8:'G♯',10:'A♯'})[pc] || names[pc] : names[pc];
 }
-function chord(index) {
-  const [offset,quality] = maps[scale.value][index];
+function chord(index, quality = maps[scale.value][index][1]) {
+  const [offset] = maps[scale.value][index];
   const base = 60 + Number(root.value) + offset;
   const [suffix, ...steps] = qualities[quality];
   const pitches = steps.map(n => base+n);
@@ -70,36 +74,98 @@ function chord(index) {
 }
 
 let context, bus, timer;
-let sequenceTimer;
-function stop() {
-  clearTimeout(sequenceTimer);
-  $('#score .hot')?.classList.remove('hot');
-  silence();
-}
-function silence() {
-  clearTimeout(timer);
-  keys.querySelector('.active')?.classList.remove('active');
-  display.textContent = '—';
-  if (!bus) return;
-  const previous = bus;
-  previous.gain.setTargetAtTime(0, context.currentTime, .008);
-  setTimeout(() => previous.disconnect(), 65);
-  bus = null;
-}
-function play(i) {
-  film.pause();
-  silence();
-  audio.pause();
+let current = 0;  // the chord key pressed last
+let playing = 0;  // counts the chords, to drop what was planned for an older one
+let phrasePart;
+const frequency = note => 440 * 2 ** ((note-69)/12);
+function ready() {
   if (!window.AudioContext) {
     display.textContent = 'Audio unavailable';
-    return;
+    return false;
   }
   context ??= new AudioContext();
   context.resume().catch(() => { display.textContent = 'Audio blocked'; });
+  return true;
+}
+
+// One clock for the phrase and the joystick, in the firmware's ticks: 24 per
+// beat. Its parts are called a little ahead, with the time to sound at.
+const clock = {
+  tick: 0, time: 0, parts: new Set(), timer: 0, round: 0,
+  length: () => 2.5/$('#tempo').value,
+  join(part) {
+    if (!this.parts.size) {
+      this.tick = 0;
+      this.time = context.currentTime+.05;
+      this.timer = setInterval(() => this.run(), 25);
+    }
+    this.parts.add(part);
+    this.run();
+  },
+  leave(part) {
+    if (this.parts.delete(part) && !this.parts.size) clearInterval(this.timer);
+  },
+  run() {
+    // After a hiccup of the page, go on from now instead of catching up.
+    if (this.time < context.currentTime) this.time = context.currentTime+.02;
+    while (this.parts.size && this.time < context.currentTime+.12) {
+      // The phrase first: the others play over the chord it brings.
+      phrasePart?.(this.tick, this.time);
+      for (const part of [...this.parts]) if (part !== phrasePart) part(this.tick, this.time);
+      this.tick++;
+      this.time += this.length();
+    }
+  },
+  position() { return this.tick-(this.time-context.currentTime)/this.length(); },
+  // Shows something when its sound is heard, unless everything stops before.
+  at(time, show) {
+    const round = this.round;
+    setTimeout(() => {if (round === this.round) show();}, Math.max(0, (time-context.currentTime)*1000));
+  }
+};
+
+function stop() {
+  clock.round++;
+  endPhrase();
+  silence();
+  stick.stop();
+}
+function silence() {
+  playing++;
+  keys.querySelector('.active')?.classList.remove('active');
+  display.textContent = '—';
+  cut(context?.currentTime);
+}
+function cut(at) {
+  clearTimeout(timer);
+  if (!bus) return;
+  const previous = bus;
+  previous.gain.setTargetAtTime(0, at, .008);
+  setTimeout(() => previous.disconnect(), 65+Math.max(0, at-context.currentTime)*1000);
+  bus = null;
+}
+function play(i, at) {
+  film.pause();
+  audio.pause();
+  if (!ready()) return;
+  const start = at ?? context.currentTime + .015;
+  const own = ++playing;
+  cut(start);
+  current = i;
   const {pitches} = chord(i);
+  clock.at(start, () => {
+    if (own !== playing) return;
+    keys.querySelector('.active')?.classList.remove('active');
+    keys.children[i].classList.add('active');
+    display.textContent = pitches.map(pitch).join(' · ');
+    stick.describe();
+  });
+  if (stick.engaged()) {
+    stick.follow(start);
+    return;
+  }
   bus = context.createGain();
   bus.connect(context.destination);
-  const start = context.currentTime + .015;
   const delay = +mode.value;
   const duration = delay > .1 ? .75 : 1.8;
   pitches.forEach((note, j) => {
@@ -111,17 +177,16 @@ function play(i) {
     gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
     gain.connect(bus);
     const voice = context.createOscillator();
-    voice.frequency.value = 440 * 2 ** ((note-69)/12);
+    voice.frequency.value = frequency(note);
     voice.type = 'triangle';
     voice.connect(gain);
     voice.start(t);
     voice.stop(t+duration);
   });
-  keys.children[i].classList.add('active');
-  display.textContent = pitches.map(pitch).join(' · ');
-  timer = setTimeout(silence,1000*(duration+delay*(pitches.length-1)+.04));
+  timer = setTimeout(silence, 1000*(start-context.currentTime+duration+delay*(pitches.length-1)+.04));
 }
 function tune() {
+  current = 0;
   stop();
   keys.replaceChildren();
   maps[scale.value].forEach((_,i) => {
@@ -129,7 +194,7 @@ function tune() {
     const key = document.createElement('small');
     key.textContent = i+1;
     button.append(key, chord(i).label);
-    button.onclick = () => {stop(); play(i);};
+    button.onclick = () => {endPhrase(); play(i);};
     keys.append(button);
   });
   $('#score').replaceChildren(...phrase().pads.map(n => {
@@ -172,17 +237,32 @@ function phrase() {
   return {pads:[...pattern].map(Number), beats:beats || [2,2,2,2]};
 }
 $('#tempo').oninput = e => {$('#bpm').textContent = e.target.value+' BPM';};
+function endPhrase() {
+  clock.leave(phrasePart);
+  phrasePart = null;
+  $('#score .hot')?.classList.remove('hot');
+}
 $('#phrase').onclick = () => {
-  stop();
+  endPhrase();
+  if (!ready()) return;
   const {pads,beats} = phrase();
-  function step(index) {
-    $('#score .hot')?.classList.remove('hot');
-    if (index === pads.length) return;
-    $('#score').children[index].classList.add('hot');
-    play(pads[index]-1);
-    sequenceTimer = setTimeout(() => step(index+1), beats[index]*60000/$('#tempo').value);
-  }
-  step(0);
+  let index = 0, wait = 0;
+  const part = phrasePart = (tick, time) => {
+    if (wait-- > 0) return;
+    // It goes round for as long as the joystick plays along.
+    if (index === pads.length && stick.engaged()) index = 0;
+    if (index === pads.length) return endPhrase();
+    const number = index++;
+    wait = beats[number]*24-1;
+    play(pads[number]-1, time);
+    clock.at(time, () => {
+      if (phrasePart !== part) return;
+      $('#score .hot')?.classList.remove('hot');
+      $('#score').children[number].classList.add('hot');
+    });
+  };
+  clock.tick = 0;           // the downbeat, for a joystick already at work
+  clock.join(part);
 };
 names.forEach((n,i)=>root.add(new Option(n,i)));
 Object.keys(maps).forEach(n=>scale.add(new Option(n,n)));
@@ -194,15 +274,15 @@ document.querySelectorAll('.load').forEach(link => link.onclick = () => {
   scale.selectedIndex = s;
   mode.selectedIndex = m;
   tune();
+  if (link.dataset.stick) stick.choose(...link.dataset.stick.split(','));
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {stop();audio.pause();}
   if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target.matches('select,input') || !/^[1-7]$/.test(e.key)) return;
-  const rect = keys.getBoundingClientRect();
-  if (rect.top < innerHeight && rect.bottom>0) {stop(); play(Number(e.key)-1);}
+  const rect = $('.console').getBoundingClientRect();
+  if (rect.top < innerHeight && rect.bottom>0) {endPhrase(); play(Number(e.key)-1);}
 });
 document.addEventListener('visibilitychange', () => {if (document.hidden) stop();});
-tune();
 
 // The player uses original short arrangements, distinct from the dry pads.
 // Each column represents the average amplitude of a slice of the track.

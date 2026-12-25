@@ -8,12 +8,13 @@
   <meta property="og:image:alt" content="A musician playing the o3Chords Studio prototype">
   <link rel="icon" href="art/record.svg">
   <title>o3Chords — A pocket MIDI chord instrument</title>
-  <meta name="description" content="Play seven chords in your browser and build a pocket ESP32-S3 MIDI controller with USB, Bluetooth and a printable enclosure.">
+  <meta name="description" content="Play chords and steer an improvised solo in your browser, then build a pocket ESP32-S3 MIDI controller with USB, Bluetooth and a printable enclosure.">
   <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="art/havana.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="navigation.js"></script>
   <script defer src="demo.js"></script>
+  <script defer src="stick.js"></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,7 +32,7 @@
    <a href="learn.html">First session</a>
    <a href="learn.html#controls">Controls &amp; keypad</a>
    <a href="learn.html#screens">OLED screen tour</a>
-   <a href="learn.html#lead">Joystick presets</a>
+   <a href="learn.html#presets">Joystick presets</a>
    <a href="#modes">Playing modes</a>
    <a href="#tech">Techniques</a>
   </div></details>
@@ -53,7 +54,7 @@
  <div class="wrap">
   <div class="tag"><i class="bars"></i>MIDI instrument &nbsp; / &nbsp; ESP32-S3</div>
   <h1>o3Chords</h1>
-  <p>One finger, one chord. Play montunos, strums and arpeggios on a pocket MIDI controller you can build yourself.</p>
+  <p>One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.</p>
   <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link">Watch video · 0:30</a></div>
  </div>
 </section>
@@ -112,6 +113,7 @@
   <details open><summary>01 &nbsp; Pick a chord</summary><p>The 4 × 4 matrix reads a key. The engine looks up its root and quality in the active scale. In the default C major setting, 2 plays D minor, 5 plays G and 1 lands on C. A/B move by semitones and C/D shift octaves.</p></details>
   <details><summary>02 &nbsp; Arrange the voices</summary><p>The engine arranges notes by voicing and inversion. With Smooth, keys 1–4–5–1 can play C E G → C F A → B D G → C E G. Listen to how little the top voice moves.</p></details>
   <details><summary>03 &nbsp; Time the notes</summary><p>Style and Trigger decide when each voice starts and stops. The scheduler sends Note On and Note Off over USB and BLE together. Disable one input in your DAW if both routes feed the same instrument.</p></details>
+  <details><summary>04 &nbsp; Push the stick</summary><p>The other hand adds the music on top. Solo improvises a melody over your chord, Morph turns C into Cmaj7 or Csus4 while it sounds, and Pulse plays it in one of eight rhythms. Nine more presets wait under the 0 key.</p></details>
   <div class="more"><a class="link" href="learn.html#controls">Explore the controls →</a><a class="link" href="learn.html#screens">Take the OLED tour →</a></div>
  </div>
 </section>
@@ -119,7 +121,7 @@
  <div class="wrap">
   <div class="tag"><i class="bars"></i>02 / Interactive demo</div>
   <h2>Play the chords</h2>
-  <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Switch playing styles to hear how the same notes fall at different times.</p>
+  <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Then push the stick: it solos over your chord, morphs it or plays it in rhythm.</p>
   <div class="console">
    <div class="settings">
     <label>Key<select id="root"></select></label>
@@ -136,37 +138,60 @@
     <label><input id="tempo" type="range" min="60" max="160" value="100" aria-label="Tempo"><span id="bpm">100 BPM</span></label>
    </div>
    <p id="scaleInfo"></p>
+   <div class="stick" id="stick">
+    <div class="stick-side">
+     <div class="presets" role="group" aria-label="Joystick preset">
+      <button data-stick="solo" aria-pressed="true">Solo</button>
+      <button data-stick="morph" aria-pressed="false">Morph</button>
+      <button data-stick="pulse" aria-pressed="false">Pulse</button>
+     </div>
+     <p id="stickHelp"></p>
+     <div class="scope"><p id="stickNow"></p><canvas id="scope" width="128" height="40" role="img" aria-label="Melody, notes or rhythm of the joystick"></canvas></div>
+     <div class="stick-options">
+      <label class="solo-style">Solo style<select id="soloStyle"><option>Melodic</option><option>Blues</option><option>Bebop</option><option>Flow</option></select></label>
+      <button id="latch" aria-pressed="false" title="Keeps the effect when you let go. Solo stops with a quick flick, the others with a second push the same way."><i></i>Latch</button>
+     </div>
+    </div>
+    <div id="pad" role="group" aria-label="Joystick. Drag it, or use the arrow keys">
+     <div id="ring"><i id="knob"></i></div>
+     <button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button>
+    </div>
+   </div>
   </div>
-  <small>Your browser synthesizes the examples. The radio tracks include accompaniment. The hardware sends MIDI only.</small>
+  <small>Your browser synthesizes the examples. The solo comes from the firmware’s own improviser, compiled for the web. The radio tracks include accompaniment. The hardware sends MIDI only.</small>
  </div>
 </section>
 <section class="wrap guide" id="modes">
  <div class="tag"><i class="bars"></i>03 / Field guide</div>
  <h2>Playing modes</h2>
- <p>Tap # for the parameter list on the current screen. Turn the encoder to choose a row, press it or CON to edit, then turn to set the value. BAK takes you back. Changes apply immediately.</p>
+ <p>Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.</p>
+ <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. The code on GitHub is still the previous one, with eight presets and older screens.</p>
  <div class="screens">
-  <figure><img src="art/play_screen.png" width="536" height="280" alt="OLED · Play"><figcaption>Play</figcaption><p>C, E and G make C major. O+0 shows the octave and I:AR means automatic root position. The bottom row shows the active setting.</p></figure>
-  <figure><img src="art/select_list_screen.png" width="536" height="280" alt="OLED · Select"><figcaption>Select</figcaption><p>Tap # and turn to Velocity. The counter 1/17 shows your place in the list. Press CON to open the value.</p></figure>
-  <figure><img src="art/edit_value_screen.png" width="536" height="280" alt="OLED · Edit"><figcaption>Edit</figcaption><p>Turn from 110 to 115 and listen for a change in the piano attack. Press CON to return to the list and BAK to play.</p></figure>
+  <figure><img src="art/oled-play.png" width="1024" height="512" alt="Play screen with the chord C, its degree I, the notes C E G and a keyboard"><figcaption>Play</figcaption><p>C, E and G make C major, the first degree of the key. The keyboard marks the notes that sound. The bottom bar holds the value on the knob.</p></figure>
+  <figure><img src="art/oled-presets.png" width="1024" height="512" alt="Twelve preset names in the places of the keys, 120 BPM and a Tap box"><figcaption>Presets</figcaption><p>Hold 0 and press a key to choose what the joystick does. Tap D for the tempo or turn the knob.</p></figure>
+  <figure><img src="art/oled-solo.png" width="1024" height="512" alt="Solo screen with the melody drawn as a line over an A minor chord"><figcaption>Solo</figcaption><p>Hold a chord and push the stick. The line is the melody that o3Chords improvises, and A5 is the note you hear now.</p></figure>
  </div>
- <div class="more"><a class="btn" href="learn.html#screens">Walk through all 16 screens →</a></div>
+ <div class="more"><a class="btn" href="learn.html#screens">Walk through all 21 screens →</a></div>
  <div class="manual">
- <div><h3>Play &nbsp; / &nbsp; Chords</h3>
+ <div><h3>Keypad &nbsp; / &nbsp; Chords</h3>
  <details open><summary>Style · Chord / Strum / Arp</summary>
- <p>Chord strikes the notes together. Roll spaces voices by 0–60 ms in Up, Down, Out or In order. Strum uses its own Strum feel delay in place of Roll. Arp plays successive notes in sync with the clock.</p></details>
- <details><summary>Trigger · Shot / Hold / Repeat</summary><p>Shot plays for Duration even if you release the key. Hold follows your finger. Repeat strikes every Duration while held. Try 250 ms for eighth notes at 120 BPM. Duration spans 20–4000 ms and Velocity spans 1–127.</p></details>
- <details><summary>Arp · Patterns and swing</summary><p>Combine quarter, eighth, sixteenth or triplet steps with 1–4 octaves. Up and Down run one way. Up-Down and Down-Up alternate. Up-Down Inclusive repeats the endpoints. Random shuffles notes and Played Order follows the incoming order.</p><p>Swing (0–100%) delays alternate steps. Humanize adds up to 40 ms of variation. Start with both at zero and listen to each change separately.</p></details>
- <details><summary>Voicing · Eight spreads</summary><p>Close packs the tones together and Default uses the engine’s normal spacing. Drop 2 and Drop 3 lower the second or third voice from the top. Open widens the gaps. Shell emphasizes essential tones and Rootless leaves room for bass. Guitar spreads notes like strings.</p></details>
+ <p>Chord strikes the notes together. Roll spaces them by 0–60 ms in Up, Down, Out or In order. Strum plays them one after another and can repeat a Salsa, Bossa, Reggae or Funk rhythm. Arp plays one note at a time in sync with the clock.</p></details>
+ <details><summary>Trigger · Shot / Hold / Repeat</summary><p>Hold follows your finger. Shot plays for Duration even if you release the key. Repeat strikes every Duration while held. Try 250 ms for eighth notes at 120 BPM. Duration spans 20–4000 ms. Velocity spans 1–127 and starts at 90.</p></details>
+ <details><summary>Arp · Patterns and swing</summary><p>Combine quarter, eighth, sixteenth or triplet steps with 1–4 octaves. Up and Down run one way. Up-Down and Down-Up alternate. Up &amp; Down plays the outer notes twice. Random shuffles them.</p><p>Swing delays every second step, and 67% gives you triplet swing. It moves the solos of the joystick too. Accent brings out the downbeat, the backbeat or every fourth note. Humanize adds up to 40 ms of variation and starts at 6 ms.</p></details>
+ <details><summary>Voicing · Eight spreads</summary><p>Default plays the chord as written and Close packs it into one octave. Drop2 and Drop3 lower the second or third voice from the top. Open lowers every other note. Shell leaves out the fifth and Rootless makes room for a bass. Guitar spreads notes like strings.</p></details>
  <details><summary>Voice leading · Off / Smooth / Common</summary><p>Off starts in root position. Smooth finds the nearest inversion. Common also favors keeping shared notes in the same register. Use 8/9 to cycle AUTO, ROOT, 1ST and 2ND. Off skips AUTO. The selected octave bounds the movement.</p></details>
- <details><summary>Scale · 7 modes and 15 genres</summary><p>Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths.</p><p>Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&amp;B, Pop, Trap, Motown, Flamenco.</p><p>Genres start from the major scale and assign roots and qualities per key. Select Jazz in the demo and play 1–2–3. In C you get Dm7, G7 and Cmaj7. You supply the rhythm.</p></details>
+ <details><summary>Scale · 7 modes and 15 genres</summary><p>Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths.</p><p>Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&amp;B, Pop, Trap, Motown, Flamenco.</p><p>Genres start from the major scale and assign roots and qualities per key. Select Jazz in the demo and play 1–2–3. In C you get Dm7, G7 and Cmaj7. The joystick melodies follow along: Blues brings its own blues scale.</p></details>
+ <details><summary>System · USB / Bluetooth / Clock</summary><p>Hold # for the System menu. Internal clock runs at 20–300 BPM, External follows MIDI clock and transport, and Auto falls back to the internal tempo. USB Device connects to a computer, Host takes a USB keyboard or synth, and Off disables USB. Restart after changing USB. Bluetooth switches at once.</p></details>
  </div>
- <div><h3>Joystick &nbsp; / &nbsp; 8 presets</h3>
- <details open><summary>Recipe · Selecting a preset</summary><p>Press 0 to switch from chords to joystick. Tap # and change Recipe. Each family keeps its own settings. Joy ch sets the channel and Vel sets fixed velocity. Press 0 in Play to return to chords.</p></details>
- <details><summary>Notes · Lead / Bass / Drone</summary><p>Lead walks the scale with the Walk gesture. Move farther for a stronger note. Bass maps notes around a clock and plays one note two octaves down. Drone latches a chord per direction. Revisit that direction to release it.</p><p>Source selects degrees, scale, chord tones, intervals or pentatonic. Set Clock/Walk, Note/Chord, Momentary/Latch, Mono, octave (−2 to +2), fixed or distance velocity and Chord or Lead channel.</p></details>
- <details><summary>Chord · Colors / Discover / Voicings</summary><p>Colors arms a quality from the palette. Discover ranks suggestions and starts with 7THS. Look for +quality and hit a key to apply it. Repeat a direction to cancel. Voicings sets the spread. These gestures neither trigger notes nor cut off the current chord.</p></details>
- <details><summary>Continuous · Bend / Macro</summary><p>Bend snaps X to chord tones, chromatic steps or moves freely. Y adds vibrato up to ±50 cents. Match your synth’s bend range to the device, initially 12 semitones. Macro sends CC 1 on X and CC 11 on Y. Assign Bend, Vibrato, CC or Aftertouch per axis.</p><p>Curve offers Linear, Exp and Log. Deadzone starts at 10%. For drift at rest, release the stick and run System → Calibrate joy.</p></details>
- <details><summary>System · USB / BLE / Clock</summary><p>Hold #. Chord ch selects 1–16. Internal uses 20–300 BPM, External follows MIDI clock and transport, and Auto falls back to internal. USB Device connects to a computer, Host takes a controller, and Off disables USB. Reboot after changing roles. BLE toggles independently.</p></details>
- <details><summary>Keypad joy · Panic · Reset · DFU</summary><p>With Keypad joy, 1, 2, 3, 4, 6 and 7 are directions, 5 centers the stick and 8/9 still change inversion. Invert X/Y flips axes. Tap * to go back or hold for 0.65 s to silence everything with Panic.</p><p>SAVE! indicates a pending write, normally one second. Reset erases settings and restores defaults. Reboot restarts. DFU or holding D at startup enters download mode. In System confirm with CON or cancel with BAK.</p></details>
+ <div><h3>Joystick &nbsp; / &nbsp; 12 presets</h3>
+ <details open><summary>Hold 0 · Pick a preset</summary><p>The screen shows the twelve presets in the places of the keys. Keep 0 down and press one. Tap 0 to switch between the chord screen and the joystick screen. The stick works on both. A new o3Chords starts on Solo.</p></details>
+ <details><summary>Solo · The device improvises</summary><p>Hold a chord and push. Left is calm, right is busy, up climbs and down falls. The melody uses the notes of your scale, lands on notes of your chord and follows when you change it. Choose Melodic, Blues, Bebop or Flow. Latch it and it plays on by itself.</p></details>
+ <details><summary>Morph · Change the held chord</summary><p>Push up for the seventh, right for a suspension, down to swap major and minor. Notes that both chords share keep ringing. Let go and the written chord comes back. The dial shows the outcome of each direction for the chord you play.</p></details>
+ <details><summary>Pulse · Play it in rhythm</summary><p>Eight rhythms around the dial: quarters, eighths, triplets, sixteenths, an offbeat skank, 3-3-2, dotted eighths and son clave. The push sets the loudness. Latch the rhythm and both hands are free for chords.</p></details>
+ <details><summary>Lead / Harp / Bass · Play the notes yourself</summary><p>Lead climbs and falls through the scale, one note per push. Harp lays up to twelve strings across the stick, tuned to your chord. Sweep to strum them. Bass puts eight notes around the dial, two octaves down.</p></details>
+ <details><summary>Colors / Discover / Voicings · Shape what comes next</summary><p>Colors gives every chord you play the type you choose, from thirteen palettes. Discover sorts the palette for the last chord, from calm at the top to strange at the bottom. Voicings changes the spread, even of the chord you hold.</p></details>
+ <details><summary>Drone / Bend / Macro · Add to it</summary><p>Drone switches a sustained chord on per direction. Push the same way again to end it. Bend moves between the notes of your chord on X and adds vibrato on Y. Match your synth’s bend range, initially 12 semitones. Macro sends CC 1 and CC 11, or the controllers you choose.</p></details>
+ <details><summary>Panic · Keys as stick · Defaults</summary><p>Hold * to silence everything. With Keys as stick, 1–9 become the eight directions around 5. Settings save themselves about a second after a change. In System you can restore the defaults, calibrate the stick or start the USB update mode.</p></details>
  </div></div>
 </section>
 <section id="tech"><div class="wrap spread">
@@ -175,8 +200,10 @@
  <p>Pick a drill. Load its settings in the demo and play the numbers at your own pace.</p>
  <details open><summary>01 &nbsp; Montuno &nbsp; / &nbsp; 1 – 2 – 3 – 2</summary><p>Salsa in C. Count “one and two and three and four and”. Hit key 1 on one, 2 on the and of two, 3 on three and 2 on the last and. On hardware try Shot at 140 ms.</p><a class="load" data-preset="7,0" href="#play">Load Salsa ↑</a></details>
  <details><summary>02 &nbsp; Jazz &nbsp; / &nbsp; II – V – I</summary><p>Play 1 and 2 for two beats each and let 3 ring for four. Hear the seventh of G7 (F) fall to E in Cmaj7. Set Common on the device to hold shared notes.</p><a class="load" data-preset="11,0" href="#play">Load Jazz ↑</a></details>
- <details><summary>03 &nbsp; Bossa Nova &nbsp; / &nbsp; 1 – 5 – 2 – 3</summary><p>With Strum, alternate a hit on beat one with another just ahead of three. Try Cmaj7, Fmaj7, Dm7 and G7. On the device shorten Strum feel until the notes blend into a single gesture.</p><a class="load" data-preset="8,1" href="#play">Load Bossa Nova ↑</a></details>
+ <details><summary>03 &nbsp; Bossa Nova &nbsp; / &nbsp; 1 – 5 – 2 – 3</summary><p>With Strum, alternate a hit on beat one with another just ahead of three. Try Cmaj7, Fmaj7, Dm7 and G7. On the device shorten Strum time until the notes blend into a single gesture.</p><a class="load" data-preset="8,1" href="#play">Load Bossa Nova ↑</a></details>
  <details><summary>04 &nbsp; Neo Soul &nbsp; / &nbsp; 1 – 3 – 4 – 1</summary><p>Listen for the ninth at the end of the Cmaj9 arpeggio. Move through Dm9 and G7 and return home. On hardware mix Up-Down, eighth notes and two octaves with your DAW clock.</p><a class="load" data-preset="12,2" href="#play">Load Neo Soul ↑</a></details>
+ <details><summary>05 &nbsp; Blues solo &nbsp; / &nbsp; 1 – 3 – 5 – 1</summary><p>Press Play phrase and push the stick to the right. The Blues style answers its own riffs and leaves gaps. Let it breathe: pull back to the left over key 5. On hardware hold 0, press 2 and set Style to Blues.</p><a class="load" data-preset="15,0" data-stick="solo,1" href="#play">Load Blues ↑</a></details>
+ <details><summary>06 &nbsp; Pop pulse &nbsp; / &nbsp; 1 – 2 – 3 – 4</summary><p>Turn on Latch and push down-left for 3-3-2. Now both hands are free: change chords on the first beat only. Push the same way again to stop. On hardware hold 0 and press 5.</p><a class="load" data-preset="18,0" data-stick="pulse" href="#play">Load Pop ↑</a></details>
  </div><img src="art/congas.webp" width="800" height="800" alt="Hands playing congas">
 </div></section>
   <section id="build" class="wrap build">

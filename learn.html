@@ -6,7 +6,7 @@
   <link rel="canonical" href="https://o3chords.com/learn.html">
   <link rel="icon" href="art/record.svg">
   <title>Play your first chords · o3Chords</title>
-  <meta name="description" content="Learn the controls, play a jazz progression and explore 16 firmware screens on the o3Chords MIDI controller.">
+  <meta name="description" content="Learn the controls, play a jazz progression, let the joystick solo over it and explore 21 firmware screens on the o3Chords MIDI controller.">
   <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="navigation.js"></script>
@@ -29,7 +29,7 @@
    <a href="learn.html">First session</a>
    <a href="learn.html#controls">Controls &amp; keypad</a>
    <a href="learn.html#screens">OLED screen tour</a>
-   <a href="learn.html#lead">Joystick presets</a>
+   <a href="learn.html#presets">Joystick presets</a>
    <a href="/#modes">Playing modes</a>
    <a href="/#tech">Techniques</a>
   </div></details>
@@ -52,13 +52,13 @@
   <div>
    <div class="tag"><i class="bars"></i>Side A &nbsp; / &nbsp; Player’s guide</div>
    <h1>First session</h1>
-   <p>Play a jazz turnaround with one finger. Each key sends a whole chord to your synth. The joystick adds a melody on top.</p>
+   <p>Play a jazz turnaround with one finger. Each key sends a whole chord to your synth. Push the joystick and it improvises on top.</p>
    <div class="more"><a class="btn red" href="#first">Play along ↓</a><a class="link" href="#screens">OLED screen tour ↓</a></div>
   </div>
   <figure><img src="instrument.webp" width="1440" height="1238" alt="Studio controller with the OLED and knob on the left and the chord keys on the right"><figcaption>o3Chords &nbsp; / &nbsp; Studio prototype</figcaption></figure>
  </div>
 </section>
-<div class="contents"><div class="wrap"><a href="#first">01 &nbsp; First chords</a><a href="#controls">02 &nbsp; Controls</a><a href="#screens">03 &nbsp; Screens</a><a href="#lead">04 &nbsp; Joystick</a><a href="#system">05 &nbsp; System</a><button class="print-guide">Print guide</button></div></div>
+<div class="contents"><div class="wrap"><a href="#first">01 &nbsp; First chords</a><a href="#controls">02 &nbsp; Controls</a><a href="#screens">03 &nbsp; Screens</a><a href="#presets">04 &nbsp; Joystick</a><a href="#system">05 &nbsp; System</a><button class="print-guide">Print guide</button></div></div>
 <section class="wrap chapter duo" id="first">
  <div>
   <div class="tag"><i class="bars"></i>01 / Two bars in C</div>
@@ -66,8 +66,9 @@
   <p>Try the three keys here. Then play the same eight beats on the controller.</p>
   <ol class="steps">
    <li><b>Connect a piano.</b> Use the native USB port and a data cable. In your music software, enable o3Chords as a MIDI input. Load a piano, select channel 1 and turn on track monitoring. The hardware sends MIDI. Your piano makes the sound.</li>
-   <li><b>Set the harmony.</b> From Play, tap <kbd>#</kbd>. Turn to Scale, press the knob, then turn to Jazz. Press again and use BAK to exit. Keep Key on C, Style on Chord and Trigger on Hold.</li>
-   <li><b>Count to four, twice.</b> Hold 1 for two beats, 2 for two and 3 for four. Hear the F in G7 fall to E in Cmaj7. With Lead selected, move the stick over that last chord and return to center.</li>
+   <li><b>Set the harmony.</b> From Play, tap <kbd>#</kbd>. Turn to Scale, press the knob, then turn to Jazz. Press again and use BAK to exit. Leave Key on C, Style on Chord and Trigger on Hold.</li>
+   <li><b>Count to four, twice.</b> Hold 1 for two beats, 2 for two and 3 for four. Hear the F in G7 fall to E in Cmaj7.</li>
+   <li><b>Take a solo.</b> Play it again and push the stick with the other hand. A new o3Chords starts on the Solo preset: right is busy, left is calm, up is high. Let go and it finishes its line.</li>
   </ol>
  </div>
  <div class="song">
@@ -80,19 +81,20 @@
   <output aria-live="polite">Tap a chord to hear it</output>
   <div class="more"><button class="btn" id="hear"><svg aria-hidden="true"><use href="#playIcon"/></svg>Hear both bars</button><button class="link" id="quiet">Stop</button></div>
   <p>Browser preview in root position. On the hardware, Smooth may move individual notes by an octave to keep them close.</p>
-  <a class="link" href="/#play">Try all 22 scales →</a>
+  <a class="link" href="/#stick">Add a solo and try all 22 scales →</a>
  </div>
 </section>
-<section class="band" id="controls"><div class="wrap chapter duo">
+<section class="band" id="controls"><div class="wrap chapter">
+ <div class="duo">
  <div>
   <div class="tag"><i class="bars"></i>02 / Front panel</div>
   <h2>Know your keys</h2>
   <p>In C major, the seven chord keys follow the scale. In Jazz, the first three become the progression you just played. The letter keys work in both.</p>
   <dl class="legend">
-   <dt>OLED</dt><dd>Read the current chord, its notes and the setting you can change on the bottom line.</dd>
-   <dt>Encoder</dt><dd>Turn to adjust the setting. Press to step forward or confirm a menu choice.</dd>
+   <dt>OLED</dt><dd>At rest it shows what each key does. While you play it shows the chord, its notes and a keyboard.</dd>
+   <dt>Encoder</dt><dd>Turn to change the setting in the bottom bar. Press to step forward or confirm a menu choice.</dd>
    <dt>CON / BAK</dt><dd>CON works like a press on the knob. BAK moves the cursor back or leaves a menu.</dd>
-   <dt>Joystick</dt><dd>Move to play, change a chord or control your synth. Tap 0 in Play to see the joystick screen. The stick works on either side.</dd>
+   <dt>Joystick</dt><dd>Push to solo, morph, pulse or play notes, depending on the preset. The stick works on the chord screen too.</dd>
   </dl>
  </div>
  <figure>
@@ -100,16 +102,47 @@
    <b>1<small>C</small></b><b>2<small>Dm</small></b><b>3<small>Em</small></b><b>A<small>Key +</small></b>
    <b>4<small>F</small></b><b>5<small>G</small></b><b>6<small>Am</small></b><b>B<small>Key −</small></b>
    <b>7<small>B°</small></b><b>8<small>Inv −</small></b><b>9<small>Inv +</small></b><b>C<small>Oct +</small></b>
-   <b>*<small>Back</small></b><b>0<small>View</small></b><b>#<small>Menu</small></b><b>D<small>Oct −</small></b>
+   <b>*<small>Panic</small></b><b>0<small>Stick</small></b><b>#<small>Menu</small></b><b>D<small>Oct −</small></b>
   </div>
   <figcaption>Factory layout &nbsp; / &nbsp; C major</figcaption>
-  <p>A/B move one semitone. C/D move an octave. Use 8/9 for inversions. Hold # for System or hold * for 0.65 seconds to silence stuck notes.</p>
+  <p>A/B move one semitone. C/D move an octave. Use 8/9 for inversions. Hold * to silence everything. Tap 0 for the joystick screen and # for the menu. Hold # for System.</p>
  </figure>
+ </div>
+ <div class="duo under">
+ <figure>
+  <div class="keymap layer">
+   <a href="#lead">1<small>Lead</small></a>
+   <a href="#solo">2<small>Solo</small></a>
+   <a href="#harp">3<small>Harp</small></a>
+   <a href="#bass">A<small>Bass</small></a>
+   <a href="#morph">4<small>Morph</small></a>
+   <a href="#pulse">5<small>Pulse</small></a>
+   <a href="#colors">6<small>Colors</small></a>
+   <a href="#discover">B<small>Discover</small></a>
+   <a href="#voicings">7<small>Voicings</small></a>
+   <a href="#drone">8<small>Drone</small></a>
+   <a href="#bend">9<small>Bend</small></a>
+   <a href="#macro">C<small>Macro</small></a>
+  </div>
+  <figcaption>Hold 0 &nbsp; / &nbsp; Joystick presets</figcaption>
+ </figure>
+ <div>
+  <h3>Hold 0, pick a preset</h3>
+  <p>The screen shows the twelve names in the places of the keys. Keep 0 down, press one and let go. Tap a key here to see its screen.</p>
+  <dl class="legend">
+   <dt>It plays</dt><dd>Solo improvises over your chord. Pulse repeats it in rhythm.</dd>
+   <dt>You play</dt><dd>Lead walks the scale, Harp strums, Bass and Drone sit below.</dd>
+   <dt>Harmony</dt><dd>Morph changes the held chord. Colors, Discover and Voicings shape the next ones.</dd>
+   <dt>Sound</dt><dd>Bend and Macro move pitch, vibrato and two MIDI controllers.</dd>
+  </dl>
+ </div>
+ </div>
 </div></section>
 <section class="wrap chapter" id="screens">
  <div class="tag"><i class="bars"></i>03 – 05 / 128 × 64 OLED</div>
  <h2>OLED screen tour</h2>
  <p>Follow the screens in order or jump to a preset. These examples come from the firmware renderer. Values vary with your settings.</p>
+ <p class="notice"><b>New firmware.</b> The tour shows the new version. The code on GitHub is still the previous one, with eight presets and older screens.</p>
  <div class="viewer">
   <div class="turns">
    <button id="backward" aria-label="Previous screen">←</button>
@@ -118,99 +151,129 @@
   </div>
   <div id="frames" aria-live="polite">
    <article id="boot" data-name="Boot">
-    <img src="art/boot_screen.png" alt="o3Chords startup logo and musical notes">
-    <div><div class="tag">Player &nbsp; / &nbsp; 01 of 16</div><h3>Power up</h3>
-     <p>Plug the data cable into the native USB port. Watch for the three rising notes and the o3Chords logo.</p><p>The splash gives way to Play. If it stays blank, disconnect power and check the <a class="link" href="build.html#wiring">display wiring</a>.</p>
+    <img src="art/oled-boot.png" width="1024" height="512" alt="o3Chords startup logo: three linked dots above the name">
+    <div><div class="tag">Player &nbsp; / &nbsp; 01 of 21</div><h3>Power up</h3>
+     <p>Plug the data cable into the native USB port. The o3Chords logo appears for a moment.</p><p>The logo gives way to Play. If the screen stays blank, disconnect power and check the <a class="link" href="build.html#wiring">display wiring</a>.</p>
     </div>
    </article>
    <article id="ready" data-name="Ready">
-    <img src="art/play_idle.png" alt="READY in C major with the seven chords and Velocity 110">
-    <div><div class="tag">Player &nbsp; / &nbsp; 02 of 16</div><h3>Find your key</h3>
-     <p>Read the top line for the key and scale. The grid pairs each number with a chord. Look for 1C, 2Dm and 5G.</p><p>READY means you can play. The bottom line shows Velocity 110. Turn the encoder to adjust it or press to move to the next setting.</p>
+    <img src="art/oled-ready.png" width="1024" height="512" alt="Play screen at rest with a map of the keypad in C major: seven chords, key, octave and inversion keys">
+    <div><div class="tag">Player &nbsp; / &nbsp; 02 of 21</div><h3>Find your key</h3>
+     <p>The screen is a map of the keypad. The top line shows the key, the scale, the beat and the tempo. Look for 1 C, 2 Dm and 5 G.</p><p>The bar at the bottom holds Velocity 90. Turn the encoder to change it or press to move to the next setting. The map comes back after five seconds of silence.</p>
     </div>
    </article>
    <article id="play" data-name="Play">
-    <img src="art/play_held.png" alt="C major chord with the notes C E G, O+0 and I:AR">
-    <div><div class="tag">Player &nbsp; / &nbsp; 03 of 16</div><h3>Hold down 1</h3>
-     <p>In C major, hold 1. The large C names the chord. The line underneath spells it out as C, E and G. Release the key to stop it with Hold selected.</p><p>O+0 means no octave shift. I:AR means automatic inversion chose root position. Press 9 to step through the alternatives and listen to the lowest note.</p>
+    <img src="art/oled-play.png" width="1024" height="512" alt="C major chord with its degree I, the notes C E G and a keyboard with three marks">
+    <div><div class="tag">Player &nbsp; / &nbsp; 03 of 21</div><h3>Hold down 1</h3>
+     <p>In C major, hold 1. The large C names the chord and the I on the right its place in the key. The line below spells out C, E and G. Release the key to stop it with Hold selected.</p><p>The marks above the keyboard show what sounds. Press 9 to step through the inversions and watch them move.</p>
     </div>
    </article>
-   <article id="select" data-name="Select">
-    <img src="art/select_chord.png" alt="PLAY EDIT with Scale highlighted at position 4 of 17">
-    <div><div class="tag">Player &nbsp; / &nbsp; 04 of 16</div><h3>Find the Scale row</h3>
-     <p>Tap # on the chord side of Play. Turn the encoder until the bar lands on Scale. The 4/17 counter marks the fourth setting in the list.</p><p>The right column shows the current value. Press CON or the encoder to edit Major. BAK returns to Play.</p>
+   <article id="select" data-name="Menu">
+    <img src="art/oled-menu.png" width="1024" height="512" alt="Chords menu with Key highlighted above Scale, Style, Trigger, Velocity and Voicing">
+    <div><div class="tag">Player &nbsp; / &nbsp; 04 of 21</div><h3>Open the menu</h3>
+     <p>Tap # on the chord screen for the Chords menu. Turn the encoder to move the bar. The right column shows the current values.</p><p>Press CON or the encoder to open a row. Rows that would do nothing right now stay hidden, so the menu grows when you choose Arp or Strum. BAK returns to Play.</p>
     </div>
    </article>
-   <article id="edit" data-name="Edit">
-    <img src="art/edit_scale.png" alt="Scale set to Bossa Nova with Chord style at 120 BPM">
-    <div><div class="tag">Player &nbsp; / &nbsp; 05 of 16</div><h3>Change the groove</h3>
-     <p>Turn until Bossa Nova fills the display. Changes apply immediately. Press CON and then BAK. In C, try keys 1, 5, 2 and 3 for Cmaj7, Fmaj7, Dm7 and G7.</p><p>Try Style → Strum for a softer attack. Set Scale back to Major for the next examples. Wait for SAVE! to clear before unplugging.</p>
+   <article id="edit" data-name="Scale">
+    <img src="art/oled-scale.png" width="1024" height="512" alt="Scale list with Bossa Nova selected between Salsa and Bachata">
+    <div><div class="tag">Player &nbsp; / &nbsp; 05 of 21</div><h3>Change the groove</h3>
+     <p>Open Scale and turn until Bossa Nova fills the bar. You hear the change at once. Press CON and then BAK. In C, try keys 1, 5, 2 and 3 for Cmaj7, Fmaj7, Dm7 and G7.</p><p>Try Style → Strum for a softer attack. Set Scale back to Major for the next examples. A short “Saved” message tells you that your settings are stored.</p>
     </div>
    </article>
-   <article id="recipe" data-name="Recipe">
-    <img src="art/select_joystick.png" alt="JOYSTICK EDIT with Recipe set to Lead and Vel highlighted">
-    <div><div class="tag">Player &nbsp; / &nbsp; 06 of 16</div><h3>Choose a joystick preset</h3>
-     <p>From chord Play, tap 0 to switch sides. Tap # for JOYSTICK EDIT. Turn to Recipe at the top, press and turn to pick a preset. Press again, then BAK to play.</p><p>Joy ch routes the notes. Vel sets fixed velocity. To explore the next eight screens, repeat the Recipe step for each preset.</p>
+   <article id="key" data-name="Key wheel">
+    <img src="art/oled-key.png" width="1024" height="512" alt="Circle of fifths with C selected and a suggestion to go to F via Dm">
+    <div><div class="tag">Player &nbsp; / &nbsp; 06 of 21</div><h3>Travel to another key</h3>
+     <p>Open Key for the circle of fifths. Neighbors on the circle sound closely related.</p><p>Hold a chord while you look at it. The screen suggests a key that the chord leads to and another chord to pass on the way. Here it is F, via Dm.</p>
+    </div>
+   </article>
+   <article id="presets" data-name="Presets">
+    <img src="art/oled-presets.png" width="1024" height="512" alt="Twelve preset names in the places of the keys with Harp highlighted, 120 BPM and a Tap box">
+    <div><div class="tag">Player &nbsp; / &nbsp; 07 of 21</div><h3>Choose a joystick preset</h3>
+     <p>Hold 0. Twelve presets appear in the places of the keys. Keep 0 down, press 3 for Harp and let go.</p><p>While 0 is down, tap D in time to set the tempo or turn the encoder. A short tap on 0 switches between the chord screen and the joystick screen.</p>
     </div>
    </article>
    <article id="lead" data-name="Lead">
-    <img src="art/joy_lead.png" alt="Lead in Walk mode, with C4 highlighted in the scale">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 07 of 16</div><h3>Walk a melody</h3>
-     <p>Choose Lead. Hold 1 for a C chord and move the stick to walk through the scale. The large note and highlight show your place.</p><p>Move farther for a stronger attack. Return to center to release the melody while you keep the chord ringing.</p>
+    <img src="art/oled-lead.png" width="1024" height="512" alt="Lead staircase of the C major scale with D highlighted and the note D5">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 08 of 21</div><h3>Walk a melody</h3>
+     <p>Hold 0 and press 1. Hold a C chord and push the stick up again and again to climb the scale. Down goes back.</p><p>The staircase shows your place. A harder push plays louder, and the note lasts as long as you push. Right and left raise and lower the volume.</p>
+    </div>
+   </article>
+   <article id="solo" data-name="Solo">
+    <img src="art/oled-solo.png" width="1024" height="512" alt="Solo screen with the melody drawn as a line over an A minor chord, now at A5">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 09 of 21</div><h3>Let it improvise</h3>
+     <p>Hold 0 and press 2, or just switch on a new o3Chords. Hold a chord and push the stick. Right is busy, left is calm, up climbs and down falls.</p><p>The solo lands on notes of your chord and follows every change. Press the encoder once and turn it for Melodic, Blues, Bebop or Flow. <a class="link" href="/#stick">Try it in the browser</a>.</p>
+    </div>
+   </article>
+   <article id="harp" data-name="Harp">
+    <img src="art/oled-harp.png" width="1024" height="512" alt="Harp with three strings in motion, the string C6 and the chord Cmaj7">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 10 of 21</div><h3>Sweep the strings</h3>
+     <p>Hold 0 and press 3. Hold a chord and sweep the stick from bottom to top. Each string is a note of that chord, over about three octaves.</p><p>A faster sweep plays louder. Letting the stick spring back plays nothing. Sweep up, change the chord at the top and sweep down.</p>
     </div>
    </article>
    <article id="bass" data-name="Bass">
-    <img src="art/joy_bass.png" alt="Bass clock face with C2 at the top, Mono and O−2">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 08 of 16</div><h3>Play around the clock</h3>
-     <p>Choose Bass. Push straight up for C2 in this layout. Return to center, then aim at another note around the dial.</p><p>Mono allows one note at a time. O−2 places the line two octaves down. Alternate the top C and the bottom G under a steady pulse.</p>
+    <img src="art/oled-bass.png" width="1024" height="512" alt="Bass dial with C2 at the top and seven more notes of the scale around it">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 11 of 21</div><h3>Play around the clock</h3>
+     <p>Hold 0 and press A. Push straight up for C2 in C major. Return to center, then aim at another note around the dial.</p><p>The line sits two octaves below your chords, one note at a time. Root and fifth are straight up and straight down: alternate them under a steady pulse.</p>
     </div>
    </article>
-   <article id="drone" data-name="Drone">
-    <img src="art/joy_drone.png" alt="Drone with Degrees and Poly, showing C4 at the top">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 09 of 16</div><h3>Free up both hands</h3>
-     <p>Choose Drone. Push toward C4 and let the stick spring back. The chord keeps sounding because Drone latches each direction.</p><p>Play a second part over the sustained harmony. Revisit the same direction to release it, or hold * for Panic.</p>
+   <article id="morph" data-name="Morph">
+    <img src="art/oled-morph.png" width="1024" height="512" alt="Morph screen: C becomes Cmaj7 with the stick pushed up, and eight outcomes around the dial">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 12 of 21</div><h3>Bend the harmony</h3>
+     <p>Hold 0 and press 4. Hold 1 and push up: C becomes Cmaj7 while it sounds. Let go and it is C again. The dial names the outcome of all eight directions.</p><p>Hold 5 for G, push right for Gsus4 and let go. The suspension resolves by itself. Turn on Latch to keep a direction for every chord you play.</p>
+    </div>
+   </article>
+   <article id="pulse" data-name="Pulse">
+    <img src="art/oled-pulse.png" width="1024" height="512" alt="Pulse screen with 3-3-2 selected and its hits drawn along the bottom">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 13 of 21</div><h3>Put it in rhythm</h3>
+     <p>Hold 0 and press 5. Hold a chord and push. Up plays quarter notes, up-right eighths and down-left the 3-3-2 you see here.</p><p>The hits follow the clock, so the first one may take a moment. Push harder to play louder. With Latch on, the rhythm keeps going and you change chords with both hands free.</p>
     </div>
    </article>
    <article id="colors" data-name="Colors">
-    <img src="art/joy_colors_armed.png" alt="Colors palette with Cadd9 and add9 in the Next chord row">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 10 of 16</div><h3>Add a ninth</h3>
-     <p>Choose Colors. Move toward add9 and return to center. The Next chord line shows the armed quality. The stick alone plays no note.</p><p>Press 1 in C major to hear Cadd9. To cancel a choice before playing, move in the same direction again.</p>
+    <img src="art/oled-colors.png" width="1024" height="512" alt="Colors dial with the Classic palette and add9 armed for the next chord">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 14 of 21</div><h3>Add a ninth</h3>
+     <p>Hold 0 and press 6. Push toward add9 and return to center. The stick alone plays no note.</p><p>Press 1 in C major to hear Cadd9. Every chord takes the color until you push the same way again. Press the encoder and turn it for twelve more palettes.</p>
     </div>
    </article>
    <article id="discover" data-name="Discover">
-    <img src="art/joy_discover.png" alt="Discover with the 7THS palette and Next chord as scale">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 11 of 16</div><h3>Follow a suggestion</h3>
-     <p>Choose Discover and play a chord. Look around the dial for a suggested quality, then move toward it. The default palette is 7THS.</p><p>Check Next chord before you hit the next number. Try two choices over the same bass note and listen for the different tension.</p>
+    <img src="art/oled-discover.png" width="1024" height="512" alt="Discover dial with the Sevenths palette sorted around it and add9 armed">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 15 of 21</div><h3>Follow a suggestion</h3>
+     <p>Hold 0 and press B. Play a chord and look at the dial. The top holds the color your ear expects, the bottom the one that leads furthest away.</p><p>Push one and play the same key again. The dial sorts itself after every chord, so look before you push.</p>
     </div>
    </article>
    <article id="voicings" data-name="Voicings">
-    <img src="art/joy_voicings.png" alt="Voicings dial with Rootls highlighted and Default in the Voicing row">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 12 of 16</div><h3>Spread the voices</h3>
-     <p>Choose Voicings. Aim at Open and play 1. Then select Close and play 1 again. The same harmony takes up a different amount of space.</p><p>Read the Voicing row for the current spread. Try Rootls with a bass player, then return to Default.</p>
+    <img src="art/oled-voicings.png" width="1024" height="512" alt="Voicings dial with eight spreads and Open selected">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 16 of 21</div><h3>Spread the voices</h3>
+     <p>Hold 0 and press 7. Hold 1 and push down for Open, then up-right for Close. The same harmony takes up a different amount of space.</p><p>Try Rootless with a bass player, then push up for Default. The choice stays and is saved.</p>
+    </div>
+   </article>
+   <article id="drone" data-name="Drone">
+    <img src="art/oled-drone.png" width="1024" height="512" alt="Drone dial holding two chords, C3 at the top and B3 at the left">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 17 of 21</div><h3>Free up both hands</h3>
+     <p>Hold 0 and press 8. Push up and let the stick spring back. The chord on C3 keeps sounding.</p><p>Play the other chords over it. Push the same way again to end it, or hold * to end them all.</p>
     </div>
    </article>
    <article id="bend" data-name="Bend">
-    <img src="art/joy_bend.png" alt="Bend screen showing RECENTER, pitch bend and vibrato meters">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 13 of 16</div><h3>Shape a held note</h3>
-     <p>Choose Bend. If RECENTER appears, release the stick first. Hold a chord, move sideways to bend pitch and move vertically to add vibrato.</p><p>Match the synth’s pitch bend range to the controller, initially ±12 semitones. Return to center before starting the next phrase.</p>
+    <img src="art/oled-bend.png" width="1024" height="512" alt="Bend square with the stick to the right: pitch bend plus 7 semitones, vibrato 41">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 18 of 21</div><h3>Shape a held note</h3>
+     <p>Hold 0 and press 9. Hold a chord and lean sideways to bend it. The pitch stops at the notes of the chord. Up or down adds vibrato.</p><p>Match the synth’s pitch bend range to the controller, initially ±12 semitones. If the bottom line says “Release the stick”, let it return to the center first.</p>
     </div>
    </article>
    <article id="macro" data-name="Macro">
-    <img src="art/joy_macro.png" alt="Macro with X CC1, Y CC11, linear curve and 10 percent deadzone">
-    <div><div class="tag">Joystick &nbsp; / &nbsp; 14 of 16</div><h3>Draw an expression curve</h3>
-     <p>Choose Macro. Map CC 1 to modulation and CC 11 to expression in your synth. Hold a key and trace a slow circle.</p><p>The dot and bars follow your hand. Lin means linear response. DZ 10% ignores small movements near center.</p>
+    <img src="art/oled-macro.png" width="1024" height="512" alt="Macro square with CC 1 at 42 and CC 11 at 98">
+    <div><div class="tag">Joystick &nbsp; / &nbsp; 19 of 21</div><h3>Draw an expression curve</h3>
+     <p>Hold 0 and press C. Map CC 1 to modulation and CC 11 to expression in your synth. Hold a key and trace a slow circle.</p><p>The dot follows your hand and the numbers show what goes out. Set X CC to 74 in the menu to open and close a filter.</p>
     </div>
    </article>
    <article id="system" data-name="System">
-    <img src="art/select_system.png" alt="System menu with USB role Device, BLE On and link status along the bottom">
-    <div><div class="tag">System &nbsp; / &nbsp; 15 of 16</div><h3>Check the connection</h3>
-     <p>Hold # to open System. For a computer, set USB role to Device. If REBOOT appears, restart after the setting saves. Check the bottom row for LINK.</p><p>For wireless use, turn BLE on and connect to o3Chords in your host’s Bluetooth MIDI settings. Enable just one input per track to avoid doubled notes.</p>
+    <img src="art/oled-system.png" width="1024" height="512" alt="System menu with USB as linked device and Bluetooth on and waiting">
+    <div><div class="tag">System &nbsp; / &nbsp; 20 of 21</div><h3>Check the connection</h3>
+     <p>Hold # to open System. For a computer, set USB to Device. If “Restart needed” appears at the top, choose Restart. Look for “linked” in the USB row.</p><p>For wireless use, turn Bluetooth on and connect to o3Chords in your host’s Bluetooth MIDI settings. Enable just one input per track to avoid doubled notes.</p>
     </div>
    </article>
    <article id="calibrate" data-name="Calibration">
-    <img src="art/calibration.png" alt="Joystick calibration prompt to release the stick and confirm">
-    <div><div class="tag">System &nbsp; / &nbsp; 16 of 16</div><h3>Set the center</h3>
-     <p>In System, scroll to Calibrate joy and press CON. Put the instrument on a steady surface. Release the stick, then press CON to measure.</p><p>Leave the stick alone until sampling ends. Once saved, press CON to exit. Check Macro again for movement at rest.</p>
+    <img src="art/oled-calibration.png" width="1024" height="512" alt="Calibration page asking to let go of the stick and press to measure">
+    <div><div class="tag">System &nbsp; / &nbsp; 21 of 21</div><h3>Set the center</h3>
+     <p>In System, go to Calibrate stick in the last row and press CON. Put the instrument on a steady surface. Release the stick, then press CON to measure.</p><p>Leave the stick alone until the bar is full. The new center is saved. Check Macro again for movement at rest.</p>
     </div>
    </article>
   </div>

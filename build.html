@@ -28,7 +28,7 @@
    <a href="learn.html">First session</a>
    <a href="learn.html#controls">Controls &amp; keypad</a>
    <a href="learn.html#screens">OLED screen tour</a>
-   <a href="learn.html#lead">Joystick presets</a>
+   <a href="learn.html#presets">Joystick presets</a>
    <a href="/#modes">Playing modes</a>
    <a href="/#tech">Techniques</a>
   </div></details>
@@ -106,7 +106,7 @@
      <tr><th>Keypad</th><td>C1 → C4</td><td>GPIO 15–18</td></tr>
     </tbody>
    </table>
-   <p>Wire the encoder common to GND. Connect each normally open push switch between its GPIO and GND, including the encoder push. Leave the joystick switch disconnected. Use an SSD1315 at I²C address 0x3C.</p>
+   <p>Wire the encoder common to GND. Connect each normally open push switch between its GPIO and GND, including the encoder push. Leave the joystick switch disconnected. Use an SSD1315 at I²C address 0x3C and set the display offset <a class="link" href="#flash">before you build</a>.</p>
    <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h">Check firmware pin definitions ↗</a>
   </div>
   <figure>
@@ -130,10 +130,11 @@
   <h2>First boot</h2>
   <ol class="steps">
    <li><b>Check for shorts.</b> Verify polarity and continuity with power disconnected. Support the open panels on a nonconductive surface before connecting USB.</li>
-   <li><b>Build.</b> Install Git and <a class="link" href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. Run the first block in a terminal. The first build downloads the ESP32 toolchain.</li>
+   <li><b>Build.</b> Install Git and <a class="link" href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. Run the first block in a terminal. For the SSD1315 of the parts list, change both <code>col_offset = 2</code> lines in <code>src/main.cpp</code> to 0. The value 2 suits SH1106 panels. The first build downloads the ESP32 toolchain.</li>
    <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
-   <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then READY. Use the board’s native USB port for MIDI.</li>
+   <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.</li>
   </ol>
+  <p class="notice"><b>New firmware.</b> This site describes the new version, which has not been tested on a real device yet. The code on GitHub is still the previous one, with eight joystick presets and older screens.</p>
  </div>
  <div class="terminal">
   <h3>Get the firmware</h3>
@@ -155,20 +156,21 @@ pio device list</code></pre>
   <div>
    <h3>On the open bench</h3>
    <ol class="steps">
-    <li><b>Check the screen.</b> Look for C Major on a fresh install. Tap #, scroll to Scale, press the knob and turn it. Restore Major. Press CON and BAK to get back to Play.</li>
+    <li><b>Check the screen.</b> Look for C Major on a fresh install. Tap #, turn to Scale, press the knob and turn it. Restore Major. Press CON and BAK to get back to Play.</li>
     <li><b>Play the keys.</b> Enable the o3Chords MIDI input and monitor a piano on channel 1. With Hold, 1 should play C, E and G together and release cleanly. Test 1–7, inversions 8/9 and the A/B and C/D pairs.</li>
-    <li><b>Check the stick.</b> Press 0 for the joystick view. Try Lead in each direction and release to center. If values drift, <a class="link" href="learn.html#calibrate">calibrate the joystick</a>.</li>
-    <li><b>Close the case.</b> Wait for SAVE! to clear, unplug power and check for trapped wires. The eight 2.5 mm pilot holes are intended for 3 mm screws for plastic. Test on scrap first and tighten gently. Reconnect and repeat the sound check.</li>
+    <li><b>Check the stick.</b> Hold 0 and press C for Macro. Push in each direction and watch the dot follow. Then hold 0 and press 2 for Solo, hold a chord and push. If values drift, <a class="link" href="learn.html#calibrate">calibrate the joystick</a>.</li>
+    <li><b>Close the case.</b> Wait for the “Saved” message after your last change, unplug power and check for trapped wires. The eight 2.5 mm pilot holes are intended for 3 mm screws for plastic. Test on scrap first and tighten gently. Reconnect and repeat the sound check.</li>
    </ol>
   </div>
   <div class="fixes">
    <h3>If something is off</h3>
    <details open><summary>Blank OLED</summary><p>Unplug first. Check VCC and ground against the module labels, then SDA on 8 and SCL on 9. Verify the display type, 128 × 64 resolution and 0x3C address.</p></details>
+   <details><summary>Picture shifted by two pixels</summary><p>The display offset does not match your panel. Set both <code>col_offset</code> lines in <code>src/main.cpp</code> to 0 for an SSD1315 or SSD1306 and to 2 for an SH1106. Then build and upload again.</p></details>
    <details><summary>Key labels do not match</summary><p>Verify row and column order against the matrix. For a serial wiring test, upload the keypad test target and read the log at 115200 baud. This replaces the normal app. Close the monitor and upload esp32s3 again afterward.</p><pre><code>pio run -e esp32s3_keypadtest -t upload
 pio device monitor -b 115200</code></pre></details>
-   <details><summary>No sound or doubled notes</summary><p>Check track monitoring, a loaded instrument and the MIDI channel. Hold #, check USB role is Device and reboot if requested. If notes double, enable only one MIDI input on the track, either USB or Bluetooth.</p></details>
-   <details><summary>Joystick moves on its own</summary><p>Leave the stick untouched during System → Calibrate joy. If a direction is reversed, check X/Y wiring and the Invert X/Y settings. Check for contact with the rim after fitting the lid.</p></details>
-   <details><summary>Notes keep sounding</summary><p>Hold * for about 0.65 seconds for Panic. Check whether Drone is latching a chord. Return to Lead and try again.</p></details>
+   <details><summary>No sound or doubled notes</summary><p>Check track monitoring, a loaded instrument and the MIDI channel. Hold #, check that USB is set to Device and restart if requested. If notes double, enable only one MIDI input on the track, either USB or Bluetooth.</p></details>
+   <details><summary>Joystick moves on its own</summary><p>Leave the stick untouched during System → Calibrate stick. If a direction is reversed, check X/Y wiring and the Stick X and Stick Y settings. Check for contact with the rim after fitting the lid.</p></details>
+   <details><summary>Notes keep sounding</summary><p>Hold * for a moment to silence everything. A tag in the top line, such as DRONE or PULSE, shows that a preset is latched. Push the same direction again to end it.</p></details>
   </div>
  </div>
  <div class="more"><a href="learn.html" class="btn red">Play your first session →</a><a class="link" href="/#bom">Back to the parts list</a></div>
