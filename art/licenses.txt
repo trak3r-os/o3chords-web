@@ -278,3 +278,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+-----------------------------------------------------------
+SOUND OF THE FILM (media/o3Chords-Jam*.mp4)
+-----------------------------------------------------------
+Electric piano, vibraphone, bass and percussion were rendered with the
+MuseScore_General SoundFont by Frank Wen (2000-02), Michael Cowgill (2014-17)
+and S. Christian Collins (2018-20), released under the MIT license.

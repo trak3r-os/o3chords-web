@@ -55,7 +55,7 @@
   <div class="tag"><i class="bars"></i>MIDI instrument &nbsp; / &nbsp; ESP32-S3</div>
   <h1>o3Chords</h1>
   <p>One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.</p>
-  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link">Watch video · 0:30</a></div>
+  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link">Watch video · 0:58</a></div>
  </div>
 </section>
 <div class="radio">
@@ -75,31 +75,30 @@
 <section id="video" aria-labelledby="film-heading">
  <div class="wrap film">
   <div class="film-title">
-   <div class="tag"><i class="bars"></i>Studio &nbsp; / &nbsp; 30-second film</div>
-   <h2 id="film-heading">Build it. <br>Play it.</h2>
-   <p>Watch the controller come together, then hear keys 1, 2 and 3 play Dm7, G7 and Cmaj7. The joystick adds a melody over the chords.</p>
+   <div class="tag"><i class="bars"></i>One take &nbsp; / &nbsp; 58 seconds</div>
+   <h2 id="film-heading">One chord, <br>four ways.</h2>
+   <p>Keys 1 to 6 play the changes. Then the stick morphs a chord, plays it in rhythm, solos over it and strums it like a harp.</p>
   </div>
   <div class="projection">
    <div class="formats" role="group" aria-label="Video format" hidden>
-    <button data-src="media/o3Chords-Web.mp4" data-poster="media/o3Chords-Cover.jpg" aria-pressed="true">Landscape · 16:9</button>
-    <button data-src="media/o3Chords-Vertical.mp4" data-poster="media/vertical-cover.jpg" aria-pressed="false">Portrait · 9:16</button>
+    <button data-src="media/o3Chords-Jam.mp4" data-poster="media/jam-cover.jpg" aria-pressed="true">Landscape · 16:9</button>
+    <button data-src="media/o3Chords-Jam-Vertical.mp4" data-poster="media/jam-vertical-cover.jpg" aria-pressed="false">Portrait · 9:16</button>
    </div>
-   <video id="film" controls playsinline preload="none" width="1280" height="720"
-          aria-label="o3Chords Studio assembly and performance" aria-describedby="film-note"
-          poster="media/o3Chords-Cover.jpg" src="media/o3Chords-Web.mp4">
-    <track kind="captions" src="media/studio-en.vtt" srclang="en" label="English">
-    <a href="media/o3Chords-Web.mp4">Watch the film in MP4 format</a>
+   <video id="film" controls playsinline preload="none" width="1920" height="1080"
+          aria-label="o3Chords plays Chords, Morph, Pulse, Solo and Harp" aria-describedby="film-note"
+          poster="media/jam-cover.jpg" src="media/o3Chords-Jam.mp4">
+    <track kind="captions" src="media/jam-en.vtt" srclang="en" label="English">
+    <a href="media/o3Chords-Jam.mp4">Watch the film in MP4 format</a>
    </video>
-   <small id="film-note">3D prototype preview · Simulated piano and backing track. The controller sends MIDI.</small>
+   <small id="film-note">The firmware played every chord, rhythm and solo note in its simulator and drew every screen. Bass and percussion were added. The controller sends MIDI to your own sounds.</small>
   </div>
   <div class="film-links">
-   <div class="more"><a class="link" href="learn.html">Play the progression →</a><a class="link" href="build.html">Build guide →</a></div>
+   <div class="more"><a class="link" href="#play">Play it yourself →</a><a class="link" href="build.html#assembly-film">Watch the assembly →</a></div>
    <details>
     <summary><svg aria-hidden="true"><use href="#download"/></svg>Download the film</summary>
-    <a href="media/o3Chords-Web.mp4" download>Web MP4 <span>5.3 MB</span></a>
-    <a href="media/o3Chords-Vertical.mp4" download>Vertical MP4 <span>4.9 MB</span></a>
-    <a href="media/o3Chords-Studio.mp4" download>High-quality MP4 <span>12.3 MB</span></a>
-    <a href="media/o3Chords-Cover.jpg" download>Cover image <span>179 KB</span></a>
+    <a href="media/o3Chords-Jam.mp4" download>Landscape MP4 <span>7.5 MB</span></a>
+    <a href="media/o3Chords-Jam-Vertical.mp4" download>Portrait MP4 <span>7.6 MB</span></a>
+    <a href="media/jam-cover.jpg" download>Cover image <span>126 KB</span></a>
    </details>
   </div>
  </div>
@@ -121,7 +120,7 @@
  <div class="wrap">
   <div class="tag"><i class="bars"></i>02 / Interactive demo</div>
   <h2>Play the chords</h2>
-  <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Then push the stick: it solos over your chord, morphs it or plays it in rhythm.</p>
+  <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Turn on Beat for bass and percussion. Then push the stick: it solos over your chord, morphs it, plays it in rhythm or strums it.</p>
   <div class="console">
    <div class="settings">
     <label>Key<select id="root"></select></label>
@@ -134,6 +133,7 @@
    <div class="keys"></div>
    <div class="practice">
     <button id="phrase"><svg><use href="#playIcon"/></svg>Play phrase</button>
+    <button id="beat" class="toggle" aria-pressed="false" title="Bass and percussion that follow your chords"><i></i>Beat</button>
     <div id="score"></div>
     <label><input id="tempo" type="range" min="60" max="160" value="100" aria-label="Tempo"><span id="bpm">100 BPM</span></label>
    </div>
@@ -144,12 +144,13 @@
       <button data-stick="solo" aria-pressed="true">Solo</button>
       <button data-stick="morph" aria-pressed="false">Morph</button>
       <button data-stick="pulse" aria-pressed="false">Pulse</button>
+      <button data-stick="harp" aria-pressed="false">Harp</button>
      </div>
      <p id="stickHelp"></p>
      <div class="scope"><p id="stickNow"></p><canvas id="scope" width="128" height="40" role="img" aria-label="Melody, notes or rhythm of the joystick"></canvas></div>
      <div class="stick-options">
       <label class="solo-style">Solo style<select id="soloStyle"><option>Melodic</option><option>Blues</option><option>Bebop</option><option>Flow</option></select></label>
-      <button id="latch" aria-pressed="false" title="Keeps the effect when you let go. Solo stops with a quick flick, the others with a second push the same way."><i></i>Latch</button>
+      <button id="latch" class="toggle" aria-pressed="false" title="Keeps the effect when you let go. Solo stops with a quick flick, the others with a second push the same way."><i></i>Latch</button>
      </div>
     </div>
     <div id="pad" role="group" aria-label="Joystick. Drag it, or use the arrow keys">
@@ -158,7 +159,7 @@
     </div>
    </div>
   </div>
-  <small>Your browser synthesizes the examples. The solo comes from the firmware’s own improviser, compiled for the web. The radio tracks include accompaniment. The hardware sends MIDI only.</small>
+  <small>Your browser synthesizes the examples. The solo comes from the firmware’s own improviser, compiled for the web. Beat and the radio tracks are accompaniment for this page. The hardware sends MIDI only.</small>
  </div>
 </section>
 <section class="wrap guide" id="modes">

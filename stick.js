@@ -58,7 +58,8 @@ const stick = (() => {
   const help = {
     solo: 'Push and hold: the firmware’s own improviser plays over your chord. Left is calm, right is busy, up climbs, down falls. Change chords with 1–7 while it plays.',
     morph: 'Push to change the chord while it sounds. Notes that both chords share keep ringing. Let go and the written chord comes back.',
-    pulse: 'Push to play the chord in rhythm. Clockwise from the top it gets faster, then syncopated. Change chords with 1–7 at any time.'
+    pulse: 'Push to play the chord in rhythm. Clockwise from the top it gets faster, then syncopated. Change chords with 1–7 at any time.',
+    harp: 'Drag up and down to strum across the strings. All of them are notes of your chord, over three octaves. Change it with 1–7 and they retune.'
   };
   let preset = 'solo', latch = false;
   let x = 0, y = 0, force = 0;
@@ -67,6 +68,9 @@ const stick = (() => {
   let ignoring = false;     // a push that ended a latch does nothing more
   let pushed = false, pushedAt = 0, wasLatched = false;
   let soloing = false;
+  let finger = null;        // the pointer on the stick
+  const down = new Set();   // the keys that push it
+  const touched = () => finger !== null || down.size > 0;
 
   // --- Sound ---------------------------------------------------------------
   // A held chord, note by note, so that shared notes ring on when it changes.
@@ -109,13 +113,13 @@ const stick = (() => {
     held.clear();
   }
   const struck = new Set();
-  function strike(pitches, at, length, volume) {
+  function strike(pitches, at, length, volume, keep=.45, slope=.12) {
     for (const note of pitches) {
       const gain = context.createGain();
       gain.gain.value = 0;
       gain.gain.setValueAtTime(0, at);
       gain.gain.linearRampToValueAtTime(volume, at+.006);
-      gain.gain.setTargetAtTime(volume*.45, at+.01, .12);
+      gain.gain.setTargetAtTime(volume*keep, at+.01, slope);
       gain.connect(context.destination);
       const tone = context.createOscillator();
       tone.type = 'triangle';
@@ -244,6 +248,51 @@ const stick = (() => {
     describe();
   }
 
+  // --- Harp: harp_strings() and move_hand() of src/app/joy_live.cpp ------------
+  let hand = -1, handAt = 0, plucked = 0;   // string under the stick, last move, next pluck
+  const rings = new Map();                  // note -> when it was plucked
+  function strings() {
+    const [offset, quality] = maps[scale.value][current];
+    const key = Number(root.value);
+    const tones = new Set(qualities[quality].slice(1).map(n => (key+offset+n+120)%12));
+    tones.add((key+offset+120)%12);
+    const low = 60+Math.floor(key/2)+(tones.size >= 5 ? 12 : 0);
+    const notes = [];
+    for (let note=low; note<=120 && notes.length<12 && (note<=low+36 || notes.length<10); note++)
+      if (tones.has(note%12)) notes.push(note);
+    return notes;
+  }
+  function under(count) {
+    const spot = Math.min(count-.001, Math.max(0, (y/.94*.5+.5)*count));
+    const index = Math.floor(spot);
+    if (hand >= 0 && index > hand && spot < hand+1.2) return hand;
+    if (hand >= 0 && index < hand && spot > hand-.2) return hand;
+    return index;
+  }
+  function sweep() {
+    const notes = strings(), target = under(notes.length);
+    const at = context.currentTime, elapsed = at-handAt;
+    handAt = at;
+    if (target === hand) return;
+    // The hand comes down in the middle, where the stick rests.
+    const from = hand >= 0 ? hand+Math.sign(target-hand)
+      : target >= notes.length>>1 ? notes.length>>1 : notes.length-1>>1;
+    const step = target >= from ? 1 : -1, crossed = Math.abs(target-from)+1;
+    const gap = hand < 0 ? .009 : Math.min(.014, Math.max(.004, elapsed/crossed));
+    const volume = .04+.03*Math.min(1, crossed/Math.max(.01, elapsed)/60);
+    plucked = Math.max(plucked, at+.005);
+    for (let i=from; ; i+=step) {
+      strike([notes[i]], plucked, .9, volume, 0, .28);
+      rings.set(notes[i], plucked);
+      plucked += gap;
+      if (i === target) break;
+    }
+    hand = target;
+    const note = notes[target];
+    now.textContent = chord(current).label+' · '+pitch(note)+(Math.floor(note/12)-1);
+    animate();
+  }
+
   // --- The stick --------------------------------------------------------------
   // Up is positive y. The knob stays inside its ring, the push reaches 1 there.
   function move(nx, ny) {
@@ -253,7 +302,8 @@ const stick = (() => {
     y = ny/reach;
     knob.style.transform = `translate(${x*100}%, ${-y*100}%)`;
     const push = Math.min(1, distance);
-    const [from, to] = preset === 'solo' ? [.3, .2] : [.55, .42];
+    // The hand stays on the strings until it is lifted, across the middle too.
+    const [from, to] = preset === 'solo' ? [.3, .2] : preset === 'harp' ? [.2, touched() ? -1 : .2] : [.55, .42];
     const was = pushed;
     pushed = push > (was ? to : from);
     if (pushed) force = Math.min(1, Math.max(0, (push-.5)/.45));
@@ -263,6 +313,12 @@ const stick = (() => {
       audio.pause();
       pushedAt = performance.now();
       wasLatched = preset === 'solo' ? soloing : active >= 0;
+    }
+    if (preset === 'harp') {
+      if (pushed) sweep();
+      else hand = -1;
+      draw();
+      return;
     }
     if (preset === 'solo') {
       if (pushed && !was && !soloing) {cut(context.currentTime); startSolo();}
@@ -297,8 +353,9 @@ const stick = (() => {
 
   function describe() {
     ways.forEach((button, i) => {
-      button.hidden = preset === 'solo' && i%2 === 1;
+      button.hidden = preset === 'solo' && i%2 === 1 || preset === 'harp' && i%4 > 0;
       const words = preset === 'solo' ? ['High','','Busy','','Low','','Calm',''][i]
+        : preset === 'harp' ? ['High','','','','Low','','',''][i]
         : preset === 'pulse' ? rhythms[i][0]
         : qualities[morphed(i)][0].replace('°', 'dim') || 'maj';
       if (button.textContent !== words) button.textContent = words;
@@ -337,6 +394,16 @@ const stick = (() => {
         ink.fillRect(Math.round((bar+tick)*4/3), 34-height, Math.max(3, Math.round(gate*4/3)-1), height);
       }
       ink.fillRect(Math.round(clock.position()%96*4/3), 0, 1, 40);
+    } else if (preset === 'harp') {
+      const time = context?.currentTime ?? 0;
+      strings().forEach((note, i) => {
+        const line = 37-i*3, since = time-(rings.get(note) ?? -9), rung = since >= 0 && since < .9;
+        for (let dot=10; dot<128; dot+=rung ? 1 : 2) {
+          const sway = rung ? Math.round(Math.sin(dot*.55+since*40)*(1-since/.9)*1.4) : 0;
+          ink.fillRect(dot, line+sway, 1, 1);
+        }
+        if (i === hand) ink.fillRect(1, line-1, 5, 3);
+      });
     } else {
       // Two bars of a keyboard from A3 up; the notes that sound are marked.
       const lit = active >= 0 ? chord(current, morphed(active)).pitches : chord(current).pitches;
@@ -356,13 +423,16 @@ const stick = (() => {
       }
     }
   }
-  function animate() {      // the marker of Pulse
+  let frame = 0;
+  function animate() {      // the marker of Pulse, the strings of Harp
+    cancelAnimationFrame(frame);
     draw();
-    if (preset === 'pulse' && active >= 0) requestAnimationFrame(animate);
+    const moving = preset === 'pulse' ? active >= 0
+      : preset === 'harp' && [...rings.values()].some(at => context.currentTime-at < .95);
+    if (moving) frame = requestAnimationFrame(animate);
   }
 
   // --- Hands ------------------------------------------------------------------
-  let finger = null;
   function point(event) {
     const ring = $('#ring').getBoundingClientRect();
     move((event.clientX-ring.left-ring.width/2)/(ring.width/2),
@@ -383,7 +453,6 @@ const stick = (() => {
   // Arrow keys push the stick, two together make a diagonal. Enter and Space
   // push towards the focused direction.
   const arrows = {ArrowUp:[0,1], ArrowDown:[0,-1], ArrowLeft:[-1,0], ArrowRight:[1,0]};
-  const down = new Set();
   function steer() {
     let dx = 0, dy = 0;
     for (const key of down) {
@@ -430,7 +499,9 @@ const stick = (() => {
     clock.leave(solo);
     clock.leave(pulse);
     soloing = ending = false;
-    active = -1;
+    active = hand = -1;
+    plucked = 0;
+    rings.clear();
     ignoring = way >= 0;
     hush();
     light(-1);
@@ -450,6 +521,7 @@ const stick = (() => {
     for (const button of presets) button.setAttribute('aria-pressed', button.dataset.stick === name);
     if (manner !== undefined) style.selectedIndex = manner;
     $('.solo-style').hidden = name !== 'solo';
+    latchButton.hidden = name === 'harp';
     $('#stickHelp').textContent = help[name];
     area.dataset.preset = name;
     setLatch(false);
@@ -461,6 +533,7 @@ const stick = (() => {
   return {
     choose, stop, describe,
     engaged: () => soloing || active >= 0,
+    touched, strings,
     // A chord key was pressed at audio time `at` while the stick is at work.
     follow(at) {
       if (preset === 'solo') {

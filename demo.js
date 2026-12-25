@@ -124,9 +124,84 @@ const clock = {
   }
 };
 
+// Bass and percussion to play along with: root and fifth of the chord in force
+// under a son clave. `Beat` turns them on; they belong to the page, not to the
+// instrument.
+const groove = (() => {
+  const button = $('#beat');
+  let out, noise;
+  function tone(at, type, from, to, length, volume) {
+    const gain = context.createGain(), voice = context.createOscillator();
+    gain.gain.value = 0;
+    gain.gain.setValueAtTime(0, at);
+    gain.gain.linearRampToValueAtTime(volume, at+.004);
+    gain.gain.exponentialRampToValueAtTime(.0001, at+length);
+    voice.type = type;
+    voice.frequency.value = from;
+    voice.frequency.setValueAtTime(from, at);
+    voice.frequency.exponentialRampToValueAtTime(to, at+Math.min(.06, length));
+    voice.connect(gain).connect(out);
+    voice.start(at);
+    voice.stop(at+length);
+  }
+  function shake(at, volume) {
+    if (!noise) {
+      noise = context.createBuffer(1, context.sampleRate*.06, context.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i=0; i<samples.length; i++) samples[i] = (Math.random()*2-1)*(1-i/samples.length)**2;
+    }
+    const gain = context.createGain(), filter = context.createBiquadFilter(), voice = context.createBufferSource();
+    filter.type = 'highpass';
+    filter.frequency.value = 6000;
+    gain.gain.value = volume;
+    voice.buffer = noise;
+    voice.connect(filter).connect(gain).connect(out);
+    voice.start(at);
+  }
+  function part(tick, at) {
+    if (tick%6) return;
+    const step = tick%96/6;       // sixteenths of the bar
+    shake(at, [.022,.014,.034,.014][step%4]);
+    if ([0,3,6,10,12].includes(step)) tone(at, 'triangle', 1750, 1600, .035, .05);
+    if ([0,6,8,14].includes(step)) tone(at, 'sine', 125, 48, .17, step%8 ? .09 : .14);
+    if (step%2 === 0) step < 12 ? tone(at, 'sine', 345, 310, .06, step === 4 ? .06 : .03) : tone(at, 'sine', 235, 220, .22, .07);
+    if ([0,6,8,14].includes(step)) {
+      const [offset, quality] = maps[scale.value][current];
+      const low = 33+(Number(root.value)+offset+12-9)%12;
+      const inside = qualities[quality].slice(1).map(n => n%12);
+      const fifth = [7,6,8].find(n => inside.includes(n)) || 7;
+      const note = step%8 ? low+(low+fifth > 45 ? fifth-12 : fifth) : low;
+      tone(at, 'triangle', frequency(note), frequency(note), clock.length()*(step%8 ? 12 : 34), .13);
+    }
+  }
+  function set(on) {
+    if (on === api.on || (on && !ready())) return;
+    api.on = on;
+    button.setAttribute('aria-pressed', on);
+    if (on) {
+      out = context.createGain();
+      out.connect(context.destination);
+      clock.join(part);
+    } else {
+      clock.leave(part);
+      const last = out;
+      last.gain.setTargetAtTime(0, context.currentTime, .01);
+      setTimeout(() => last.disconnect(), 250);
+    }
+  }
+  button.onclick = () => {
+    film.pause();
+    audio.pause();
+    set(!api.on);
+  };
+  const api = {on:false, set};
+  return api;
+})();
+
 function stop() {
   clock.round++;
   endPhrase();
+  groove.set(false);
   silence();
   stick.stop();
 }
@@ -186,8 +261,10 @@ function play(i, at) {
   timer = setTimeout(silence, 1000*(start-context.currentTime+duration+delay*(pitches.length-1)+.04));
 }
 function tune() {
+  const going = groove.on;
   current = 0;
   stop();
+  groove.set(going);
   keys.replaceChildren();
   maps[scale.value].forEach((_,i) => {
     const button = document.createElement('button');
@@ -246,11 +323,16 @@ $('#phrase').onclick = () => {
   endPhrase();
   if (!ready()) return;
   const {pads,beats} = phrase();
-  let index = 0, wait = 0;
+  // With the beat running it comes in on the next one.
+  let index = 0, wait = groove.on ? (24-clock.tick%24)%24 : 0, entered = false;
   const part = phrasePart = (tick, time) => {
     if (wait-- > 0) return;
-    // It goes round for as long as the joystick plays along.
-    if (index === pads.length && stick.engaged()) index = 0;
+    if (!entered) {           // the downbeat, also for what plays already
+      entered = true;
+      clock.tick = 0;
+    }
+    // It goes round for as long as something plays along.
+    if (index === pads.length && (groove.on || stick.engaged() || stick.touched())) index = 0;
     if (index === pads.length) return endPhrase();
     const number = index++;
     wait = beats[number]*24-1;
@@ -261,7 +343,6 @@ $('#phrase').onclick = () => {
       $('#score').children[number].classList.add('hot');
     });
   };
-  clock.tick = 0;           // the downbeat, for a joystick already at work
   clock.join(part);
 };
 names.forEach((n,i)=>root.add(new Option(n,i)));
@@ -298,7 +379,7 @@ function chooseFormat(button) {
   film.classList.toggle('portrait', button === formats[1]);
   film.poster = button.dataset.poster;
   film.src = button.dataset.src;
-  if (position && position < 30) film.currentTime = position;
+  if (position) film.currentTime = position;
   if (resume) film.play().catch(() => { /* Keep native controls available. */ });
 }
 for (const button of formats) button.onclick = () => chooseFormat(button);
