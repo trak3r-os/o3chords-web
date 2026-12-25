@@ -26,15 +26,22 @@ const maps = {
 const $ = selector => document.querySelector(selector);
 const parts = [...document.querySelectorAll('.bom-qty input')];
 let saved = [];
-try { saved = JSON.parse(localStorage.getItem('o3-parts-v1')) || []; } catch {}
+try {
+  saved = JSON.parse(localStorage.getItem('o3-parts-v2'));
+  // The list had the OLED, the encoder and its buttons as three parts.
+  if (!saved) {
+    const [board, keypad, , joystick, , , ...rest] = JSON.parse(localStorage.getItem('o3-parts-v1')) || [];
+    saved = [board, keypad, joystick, false, ...rest];
+  }
+} catch {}
 function countParts() {
   const values = parts.map(box => box.checked);
   $('#count').textContent = values.filter(Boolean).length + ' / ' + values.length +
     ' collected';
-  try { localStorage.setItem('o3-parts-v1', JSON.stringify(values)); } catch {}
+  try { localStorage.setItem('o3-parts-v2', JSON.stringify(values)); } catch {}
 }
 parts.forEach((box, i) => {
-  box.checked = Boolean(saved[i]);
+  box.checked = Boolean(saved?.[i]);
   box.setAttribute('aria-label', box.closest('article').querySelector('h3').textContent);
   box.onchange = countParts;
 });

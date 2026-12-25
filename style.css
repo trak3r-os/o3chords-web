@@ -298,6 +298,7 @@ nav details a:hover,nav details a:focus-visible{color:var(--sea)}
 #pad button:nth-of-type(6){left:20%;top:80%}
 #pad button:nth-of-type(7){left:11%;top:50%}
 #pad button:nth-of-type(8){left:20%;top:20%}
+.textlink{text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .notice{margin-top:22px;padding:12px 18px;border-left:6px solid var(--fire);background:#ff502517;font-size:16px}
 @media(max-width:920px){#pad button{font-size:18px;min-width:52px}}
 @media(max-width:740px){

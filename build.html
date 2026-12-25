@@ -62,6 +62,7 @@
  <div class="tag"><i class="bars"></i>01 / On the bench</div>
  <h2>Fit the parts</h2>
  <p>The Studio design has been checked in CAD. A physical test fit is still pending. Measure your modules before ordering fasteners or printing the full case. The electronics carrier is a separate part you supply or adapt.</p>
+ <p class="notice"><b>The case does not fit the screen module yet.</b> The module is 65.2 mm wide and the left side of the case has 64 mm inside. These notes are for separate parts: a bare 0.96″ OLED, an encoder and two buttons on the same pins. You can still wire the module and play it on the bench.</p>
  <div class="duo mount">
   <div>
    <h3>Before you print</h3>
@@ -105,17 +106,17 @@
    <table>
     <thead><tr><th>Part</th><th>Lead</th><th>Board pin</th></tr></thead>
     <tbody>
-     <tr><th>OLED + stick</th><td>VCC / GND</td><td>3V3 / GND</td></tr>
-     <tr><th>OLED</th><td>SDA / SCL</td><td>GPIO 8 / 9</td></tr>
+     <tr><th>Screen module + stick</th><td>VCC / GND</td><td>3V3 / GND</td></tr>
+     <tr><th>Module, screen</th><td>SDA / SCL</td><td>GPIO 8 / 9</td></tr>
+     <tr><th>Module, encoder</th><td>TRA / TRB</td><td>GPIO 4 / 5</td></tr>
+     <tr><th>Module, encoder</th><td>PSH</td><td>GPIO 6</td></tr>
+     <tr><th>Module, buttons</th><td>CON / BAK</td><td>GPIO 7 / 14</td></tr>
      <tr><th>Joystick</th><td>VRx / VRy</td><td>GPIO 1 / 2</td></tr>
-     <tr><th>Encoder</th><td>A / B</td><td>GPIO 4 / 5</td></tr>
-     <tr><th>Encoder</th><td>Push</td><td>GPIO 6</td></tr>
-     <tr><th>Buttons</th><td>CON / BAK</td><td>GPIO 7 / 14</td></tr>
      <tr><th>Keypad</th><td>R1 → R4</td><td>GPIO 10–13</td></tr>
      <tr><th>Keypad</th><td>C1 → C4</td><td>GPIO 15–18</td></tr>
     </tbody>
    </table>
-   <p>Wire the encoder common to GND. Connect each normally open push switch between its GPIO and GND, including the encoder push. Leave the joystick switch disconnected. Use an SSD1315 at I²C address 0x3C and set the display offset <a class="link" href="#flash">before you build</a>.</p>
+   <p>The screen, encoder and buttons share one board, so it needs nine wires: power, ground and seven signals. The firmware switches on the pull-up resistors for the encoder and the buttons. The screen should answer at I²C address 0x3C. Leave the joystick switch disconnected.</p>
    <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h">Check firmware pin definitions ↗</a>
   </div>
   <figure>
@@ -139,11 +140,11 @@
   <h2>First boot</h2>
   <ol class="steps">
    <li><b>Check for shorts.</b> Verify polarity and continuity with power disconnected. Support the open panels on a nonconductive surface before connecting USB.</li>
-   <li><b>Build.</b> Install Git and <a class="link" href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. Run the first block in a terminal. For the SSD1315 of the parts list, change both <code>col_offset = 2</code> lines in <code>src/main.cpp</code> to 0. The value 2 suits SH1106 panels. The first build downloads the ESP32 toolchain.</li>
+   <li><b>Build.</b> Install Git and <a class="link" href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. Run the first block in a terminal. The 1.3″ screen of the parts list works as it is. For a 0.96″ one, change both <code>col_offset = 2</code> lines in <code>src/main.cpp</code> to 0. The first build downloads the ESP32 toolchain.</li>
    <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
    <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.</li>
   </ol>
-  <p class="notice"><b>New firmware.</b> This site describes the new version, which has not been tested on a real device yet. The code on GitHub is still the previous one, with eight joystick presets and older screens.</p>
+  <p class="notice"><b>New firmware.</b> This site describes the new version, on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. It has not been tested on a real device yet. To try it, run <code>git checkout feature/live-joystick</code> before the build. Without that you get the previous one, with eight joystick presets and older screens.</p>
  </div>
  <div class="terminal">
   <h3>Get the firmware</h3>
