@@ -73,6 +73,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
 #test{border-top:2px solid}
 .assembly{margin-top:34px;scroll-margin-top:20px}
 .assembly video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px var(--fire)}
+.assembly video.portrait{aspect-ratio:4/5}
 .assembly figcaption{margin:20px 0 8px;text-align:left}
 .assembly p{font-size:16px}
 @media print{.assembly{display:none}}
