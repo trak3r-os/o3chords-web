@@ -13,6 +13,7 @@
   <link rel="preload" href="art/havana.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script defer src="navigation.js"></script>
+  <script defer src="film.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="stick.js"></script>
 </head>
@@ -55,7 +56,7 @@
   <div class="tag"><i class="bars"></i>MIDI instrument &nbsp; / &nbsp; ESP32-S3</div>
   <h1>o3Chords</h1>
   <p>One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.</p>
-  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link">Watch video · 0:58</a></div>
+  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link" data-film="film">Watch video · 0:58</a></div>
  </div>
 </section>
 <div class="radio">
@@ -80,16 +81,20 @@
    <p>Keys 1 to 6 play the changes. Then the stick morphs a chord, plays it in rhythm, solos over it and strums it like a harp.</p>
   </div>
   <div class="projection">
-   <div class="formats" role="group" aria-label="Video format" hidden>
-    <button data-src="media/o3Chords-Jam.mp4?v=3" data-poster="media/jam-cover.jpg?v=3" aria-pressed="true">Landscape · 16:9</button>
-    <button data-src="media/o3Chords-Jam-Phone.mp4?v=3" data-poster="media/jam-vertical-cover.jpg?v=3" aria-pressed="false">Portrait · 9:16</button>
+   <div class="formats" data-for="film" role="group" aria-label="Video format" hidden>
+    <button data-cut="wide" aria-pressed="true">Landscape · 16:9</button>
+    <button data-cut="tall" aria-pressed="false">Portrait · 9:16</button>
    </div>
-   <video id="film" controls playsinline preload="none" width="1920" height="1080"
-          aria-label="o3Chords plays Chords, Morph, Pulse, Solo and Harp" aria-describedby="film-note"
-          poster="media/jam-cover.jpg?v=3" src="media/o3Chords-Jam.mp4?v=3">
-    <track kind="captions" src="media/jam-en.vtt" srclang="en" label="English">
-    <a href="media/o3Chords-Jam.mp4">Watch the film in MP4 format</a>
-   </video>
+   <div class="screen">
+    <video id="film" controls playsinline preload="none" width="1920" height="1080"
+           aria-label="o3Chords plays Chords, Morph, Pulse, Solo and Harp" aria-describedby="film-note"
+           poster="media/jam-cover.jpg?v=4" src="media/o3Chords-Jam.mp4?v=4" data-spare="media/o3Chords-Jam.webm?v=4"
+           data-tall="media/o3Chords-Jam-Phone.mp4?v=4" data-tall-poster="media/jam-vertical-cover.jpg?v=4" data-tall-spare="media/o3Chords-Jam-Small.mp4?v=4">
+     <track kind="captions" src="media/jam-en.vtt" srclang="en" label="English">
+     <a href="media/o3Chords-Jam.mp4">Watch the film in MP4 format</a>
+    </video>
+    <button type="button" class="btn red" hidden><svg aria-hidden="true"><use href="#playIcon"/></svg>Play with sound</button>
+   </div>
    <small id="film-note">The firmware played every chord, rhythm and solo note in its simulator and drew every screen. Bass and percussion were added. The controller sends MIDI to your own sounds.</small>
   </div>
   <div class="film-links">
@@ -166,7 +171,7 @@
  <div class="tag"><i class="bars"></i>03 / Field guide</div>
  <h2>Playing modes</h2>
  <p>Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.</p>
- <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. It is on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch and has not been tested on a real device yet. The main branch has the previous one, with eight presets and older screens.</p>
+ <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. It is on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. The main branch has the previous one, with eight presets and older screens.</p>
  <div class="screens">
   <figure><img src="art/oled-play.png" width="1024" height="512" alt="Play screen with the chord C, its degree I, the notes C E G and a keyboard"><figcaption>Play</figcaption><p>C, E and G make C major, the first degree of the key. The keyboard marks the notes that sound. The bottom bar holds the value on the knob.</p></figure>
   <figure><img src="art/oled-presets.png" width="1024" height="512" alt="Twelve preset names in the places of the keys, 120 BPM and a Tap box"><figcaption>Presets</figcaption><p>Hold 0 and press a key to choose what the joystick does. Tap D for the tempo or turn the knob.</p></figure>
@@ -221,7 +226,7 @@
         <div><b>05 &nbsp; Button cap, print two</b><a href="cad/button.stl" download>STL</a><a href="cad/button.step" download>STEP</a></div>
       </div>
       <details open><summary>Before you print</summary>
-        <p>This case is new and nobody has printed it yet. We checked it in CAD, and we took the heights of the module from photos. So print the fit test first: it is the part of the lid around the module and uses about 8 g. The picture should sit centred, the knob should turn freely and both buttons should click.</p>
+        <p>Print the fit test first: it is the part of the lid around the module and uses about 8 g. The picture should sit centred, the knob should turn freely and both buttons should click.</p>
         <p>Print both lids face down. Only the shallow recess of the keypad panel needs supports. The base measures 169 × 120 × 56 mm.</p>
         <p>Building with a separate 0.96″ OLED, encoder and buttons? <a class="textlink" href="o3Chords-studio.zip" download>The previous case</a> is for those.</p>
       </details>

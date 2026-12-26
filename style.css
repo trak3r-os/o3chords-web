@@ -240,8 +240,13 @@ nav details a:hover,nav details a:focus-visible{color:var(--sea)}
 .formats button{border-bottom:3px solid transparent;padding:8px 0;font:700 18px Barlow;letter-spacing:.04em;text-transform:uppercase}
 .formats button[aria-pressed=true]{border-color:var(--fire)}
 .formats button:hover{color:var(--sea)}
-#film{width:100%;height:auto;aspect-ratio:16/9;display:block;margin:auto;background:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px var(--fire)}
-#film.portrait{aspect-ratio:9/16;width:min(100%,360px,37svh)}
+.screen{position:relative;cursor:pointer}
+.screen video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:auto;background:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px var(--fire)}
+.screen .btn{position:absolute;left:50%;bottom:22px;translate:-50%;white-space:nowrap}
+.screen .btn[hidden]{display:none}
+.no-film{position:absolute;inset:auto 4px 4px;padding:14px;background:var(--paper);font-size:15px}
+.no-film a{text-decoration:underline;font-weight:750}
+#film.portrait{aspect-ratio:9/16;width:min(100%,380px,48svh)}
 .projection small{display:block;font-size:14px;line-height:1.45;margin:22px auto 0}
 .film-links .more{gap:12px 20px}
 .film-links .link{font-size:15px}

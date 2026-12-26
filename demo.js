@@ -377,21 +377,6 @@ document.addEventListener('visibilitychange', () => {if (document.hidden) stop()
 const waves = [[126, 118, 81, 60, 19, 82, 112, 86, 37, 77, 58, 116, 115, 56, 86, 90, 82, 66, 53, 58, 118, 110, 41, 66, 32, 103, 94, 79, 67, 107, 93, 67, 39, 16, 122, 103, 71, 52, 60, 83, 93, 89, 42, 125, 100, 75, 61, 36, 94, 104, 47, 31, 80, 55, 103, 107, 65, 107, 125, 87, 81, 23, 62, 122, 99, 42, 77, 50, 117, 117, 75, 69, 92, 89, 76, 64, 47, 117, 118, 57, 56, 51, 89, 94, 94, 50, 120, 95, 80, 50, 16, 102, 110, 89, 42, 78, 77, 95, 94, 42, 115, 107, 83, 71, 54, 72, 116, 62, 23, 80, 49, 104, 107, 93, 76, 77, 60, 47, 33, 24, 17, 4, 1, 0], [117, 95, 57, 28, 16, 36, 58, 96, 99, 83, 56, 42, 49, 75, 81, 112, 94, 46, 46, 15, 70, 69, 100, 90, 61, 33, 8, 73, 70, 118, 111, 73, 31, 43, 44, 55, 77, 101, 91, 52, 36, 31, 95, 98, 111, 81, 42, 39, 14, 59, 64, 117, 105, 73, 42, 25, 71, 104, 119, 99, 77, 33, 24, 24, 62, 84, 106, 91, 72, 55, 40, 84, 63, 122, 99, 61, 62, 23, 65, 73, 105, 89, 81, 44, 13, 48, 83, 100, 118, 90, 41, 55, 41, 66, 62, 103, 97, 62, 45, 31, 86, 88, 123, 91, 50, 54, 26, 51, 75, 105, 111, 92, 53, 33, 50, 106, 102, 76, 56, 36, 24, 15, 6, 1], [123, 104, 82, 111, 91, 91, 98, 49, 22, 117, 109, 46, 59, 118, 118, 121, 108, 91, 85, 82, 113, 100, 47, 86, 118, 91, 26, 94, 70, 111, 97, 100, 116, 80, 107, 115, 74, 42, 99, 94, 35, 83, 83, 114, 95, 91, 88, 70, 70, 107, 86, 25, 103, 102, 68, 45, 113, 114, 117, 86, 103, 107, 75, 117, 74, 30, 74, 121, 89, 25, 113, 113, 125, 120, 102, 89, 87, 99, 109, 80, 42, 121, 117, 58, 60, 70, 104, 98, 88, 129, 107, 79, 124, 106, 41, 79, 101, 70, 30, 115, 87, 112, 98, 90, 82, 60, 101, 106, 57, 59, 109, 96, 38, 89, 101, 106, 65, 56, 38, 27, 19, 9, 1, 0]];
 const tracks = ['Boardwalk 84', 'Ipanema Light', 'Sun Street'];
 const film = $('#film');
-const formats = [...document.querySelectorAll('.formats button')];
-function chooseFormat(button) {
-  if (film.getAttribute('src') === button.dataset.src) return;
-  const resume = !film.paused;
-  const position = film.currentTime;
-  for (const option of formats) option.setAttribute('aria-pressed', option === button);
-  film.classList.toggle('portrait', button === formats[1]);
-  film.poster = button.dataset.poster;
-  film.src = button.dataset.src;
-  if (position) film.currentTime = position;
-  if (resume) film.play().catch(() => { /* Keep native controls available. */ });
-}
-for (const button of formats) button.onclick = () => chooseFormat(button);
-if (matchMedia('(max-width: 600px) and (orientation: portrait)').matches) chooseFormat(formats[1]);
-$('.formats').hidden = false;
 
 const audio = $('#audio'), seek = $('#seek'), listen = $('#listen');
 let track = 0;
@@ -432,10 +417,12 @@ function loadTrack(n) {
 listen.onclick = () => audio.paused ? start() : audio.pause();
 $('#prev').onclick = () => loadTrack(track-1);
 $('#next').onclick = () => loadTrack(track+1);
-film.addEventListener('play', () => {
+// The silent preview leaves other sounds alone.
+film.onplay = film.onvolumechange = () => {
+  if (film.paused || film.muted) return;
   audio.pause();
   stop();
-});
+};
 audio.onplay = audio.onpause = state;
 audio.onloadedmetadata = audio.ontimeupdate = progress;
 audio.volume = .7;

@@ -10,7 +10,7 @@
   <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="navigation.js"></script>
-  <script defer src="build.js"></script>
+  <script defer src="film.js"></script>
   <link rel="stylesheet" href="book.css">
 </head>
 <body id="top" class="book">
@@ -53,16 +53,33 @@
    <div class="tag"><i class="bars"></i>Side B &nbsp; / &nbsp; Build guide</div>
    <h1>Build it</h1>
    <p>One base, two panels and an ESP32-S3. Start with a fit check, wire the controls, then play a chord before you close the case.</p>
-   <div class="more"><a class="btn red" href="/#bom">Parts checklist →</a><a class="link" href="o3Chords-case.zip" download>STL + STEP ↓</a></div>
+   <div class="more"><a class="btn red" href="/#bom">Parts checklist →</a><a class="link" href="o3Chords-case.zip" download>STL + STEP ↓</a><a class="link" href="#assembly-film" data-film="assembly-video">Watch the assembly · 0:45</a></div>
   </div>
   <figure><img src="case-exploded.webp" width="1030" height="950" alt="Exploded view with the control panel on the left, the keypad panel on the right and the base below"><figcaption>3D render &nbsp; / &nbsp; 169 × 120 mm</figcaption></figure>
  </div>
 </section>
 <div class="contents"><div class="wrap"><a href="#assembly">01 &nbsp; Assembly</a><a href="#wiring">02 &nbsp; Wiring</a><a href="#flash">03 &nbsp; Firmware</a><a href="#test">04 &nbsp; Test &amp; close</a><button class="print-guide">Print guide</button></div></div>
+<section class="wrap assembly" id="assembly-film">
+ <div>
+  <div class="tag"><i class="bars"></i>3D preview &nbsp; / &nbsp; 45 seconds</div>
+  <h2>See it go together</h2>
+  <p>Every part and screw in order, with the case and screens of this guide.</p>
+  <a class="link" href="media/o3Chords-Assembly.mp4" download>Download the film, 12.5 MB</a>
+ </div>
+ <div class="screen">
+  <video id="assembly-video" controls playsinline preload="none" width="1920" height="1080" aria-label="3D preview of the assembly, in six steps"
+         poster="media/assembly-cover.jpg?v=2" src="media/o3Chords-Assembly.mp4?v=2" data-spare="media/o3Chords-Assembly.webm?v=2"
+         data-tall="media/o3Chords-Assembly-Phone.mp4?v=2" data-tall-poster="media/assembly-phone-cover.jpg?v=2" data-tall-spare="media/o3Chords-Assembly-Small.mp4?v=2">
+   <track kind="captions" src="media/assembly-en.vtt" srclang="en" label="English">
+   <a href="media/o3Chords-Assembly.mp4">Watch the assembly in MP4 format</a>
+  </video>
+  <button type="button" class="btn red" hidden><svg aria-hidden="true"><use href="#playIcon"/></svg>Play with sound</button>
+ </div>
+</section>
 <section class="wrap chapter" id="assembly">
  <div class="tag"><i class="bars"></i>01 / On the bench</div>
  <h2>Fit the parts</h2>
- <p>The case has been checked in CAD and nobody has printed it yet. Print the fit test, try your screen module on it, and only then print the rest. The electronics carrier is a separate part you supply or adapt.</p>
+ <p>Print the fit test, try your screen module on it, and only then print the rest. The electronics carrier is a separate part you supply or adapt.</p>
  <p class="notice"><b>Building with separate parts?</b> For a bare 0.96″ OLED, an encoder and two buttons, use <a class="textlink" href="o3Chords-studio.zip" download>the previous case</a>. It comes with its own notes. The wiring is the same.</p>
  <div class="duo mount">
   <div>
@@ -70,7 +87,7 @@
    <dl class="legend">
     <dt>Module</dt><dd>65.2 × 35.1 mm board with 3.2 mm holes at 59.5 × 29.5 mm. The lid leaves 7 mm above the board, for an encoder body up to 5.4 mm high.</dd>
     <dt>Buttons</dt><dd>The caps are made for switches 2.5 mm high. If yours are different, change <code>mod_btn_h</code> in the CAD file.</dd>
-    <dt>Joystick</dt><dd>32 × 24 mm board. Verify the estimated 27 × 19 mm mounting pitch and full travel through the 27 mm opening.</dd>
+    <dt>Joystick</dt><dd>32 × 24 mm board. Check the 27 × 19 mm mounting pitch and full travel through the 27 mm opening.</dd>
     <dt>Keypad</dt><dd>Adafruit 3844. Check the 69.4 × 65.9 mm recess and 60.5 × 57 mm M3 hole spacing.</dd>
     <dt>Carrier</dt><dd>70 × 80 mm with 40.6 × 76 mm mounting pitch. Align the native USB connector with the rear 13 × 6 mm opening, centered 16 mm above the floor.</dd>
    </dl>
@@ -85,15 +102,6 @@
     <li><b>Seat the keypad.</b> Feed its wires through the right panel from above. Check that 1 is at the top left and D at the bottom right. Check access to all four M3 mounting points.</li>
     <li><b>Leave both lids loose.</b> Route wires through the divider, keeping them clear of screw posts. Leave enough slack to lift each lid for testing.</li>
    </ol>
-   <figure class="assembly" id="assembly-film">
-    <video controls playsinline preload="none" width="1920" height="1080" aria-label="3D preview of the assembly, in six steps"
-           poster="media/assembly-cover.jpg" src="media/o3Chords-Assembly.mp4">
-     <track kind="captions" src="media/assembly-en.vtt" srclang="en" label="English">
-     <a href="media/o3Chords-Assembly.mp4">Watch the assembly in MP4 format</a>
-    </video>
-    <figcaption>Assembly &nbsp; / &nbsp; 3D preview &nbsp; / &nbsp; 0:45</figcaption>
-    <p>Every part and screw in order, with the case and screens of this guide. <a class="link" href="media/o3Chords-Assembly.mp4" download>Download the film, 13.8 MB</a></p>
-   </figure>
   </div>
  </div>
 </section>
@@ -145,7 +153,7 @@
    <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
    <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.</li>
   </ol>
-  <p class="notice"><b>New firmware.</b> This site describes the new version, on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. It has not been tested on a real device yet. To try it, run <code>git checkout feature/live-joystick</code> before the build. Without that you get the previous one, with eight joystick presets and older screens.</p>
+  <p class="notice"><b>New firmware.</b> This site describes the new version, on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. To try it, run <code>git checkout feature/live-joystick</code> before the build. Without that you get the previous one, with eight joystick presets and older screens.</p>
  </div>
  <div class="terminal">
   <h3>Get the firmware</h3>
