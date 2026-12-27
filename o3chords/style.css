@@ -1,6 +1,6 @@
-@font-face{font-family:Fugaz;src:url(art/fugazone.ttf);font-display:swap}
-@font-face{font-family:Barlow;src:url(art/barlowcondensed.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:DM;src:url(art/dmsans.ttf);font-weight:100 1000;font-display:swap}
+@font-face{font-family:Fugaz;src:url(../art/fugazone.ttf);font-display:swap}
+@font-face{font-family:Barlow;src:url(../art/barlowcondensed.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(../art/dmsans.ttf);font-weight:100 1000;font-display:swap}
 :root{--ink:#191720;--cream:#ffebc5;--paper:#fff3d8;--fire:#ff5025;--sun:#ffb900;--sea:#006e69;--line:#23202950}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:10px}
@@ -30,7 +30,7 @@ nav a:hover,.link:hover,.docs a:hover,.files a:hover{color:#bd2c09}
 .git:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 #menu{display:none}
 .hero{background:var(--cream);isolation:isolate;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;inset:0 0 0 auto;width:84%;background:url(art/havana.webp) right center/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 24%)}
+.hero:before{content:'';position:absolute;inset:0 0 0 auto;width:84%;background:url(../art/havana.webp) right center/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 24%)}
 .hero .wrap{min-height:42vw;display:flex;align-items:flex-start;justify-content:center;padding-block:4.7vw 5.2vw}
 .hero .wrap{flex-direction:column}
 .tag,.check,.bom-qty,figcaption,.settings label{font:700 16px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.105em}

@@ -1,0 +1,18 @@
+// One thread in the browser: PanelWorker::start() is never called, the player
+// calls PanelWorker::step() itself.
+#pragma once
+#include_next <thread>
+#include <chrono>
+#if !_LIBCPP_HAS_THREADS
+namespace std {
+struct thread {
+    thread() = default;
+    template <typename F> explicit thread(F&&) {}
+    bool joinable() const { return false; }
+    void join() {}
+};
+namespace this_thread {
+template <typename D> void sleep_for(const D&) {}
+} // namespace this_thread
+} // namespace std
+#endif

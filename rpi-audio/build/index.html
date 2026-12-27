@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build an rpi-audio</title>
+<meta name="description" content="Parts list, printed case, wiring, assembly in eight pictures, installation and first start of an rpi-audio hub.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b3123f'/><circle cx='16' cy='16' r='10' fill='%23f7edf0'/><path d='M16 8v6' stroke='%23b3123f' stroke-width='3'/></svg>">
+<link rel="canonical" href="https://o3chords.com/rpi-audio/build/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="o3chords.com">
+<meta property="og:title" content="Build an rpi-audio">
+<meta property="og:description" content="Parts list, printed case, wiring, assembly in eight pictures, installation and first start of an rpi-audio hub.">
+<meta property="og:url" content="https://o3chords.com/rpi-audio/build/">
+<meta property="og:image" content="https://o3chords.com/rpi-audio/media/overview.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="The rpi-audio front panel, with its display and knob">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../family.css">
+<style>@font-face { font-family:"Titillium Web"; font-weight:400; font-display:swap; src:url(../fonts/TitilliumWeb-Regular.ttf); }
+@font-face { font-family:"Titillium Web"; font-weight:600; font-display:swap; src:url(../fonts/TitilliumWeb-SemiBold.ttf); }
+/* The look of the project's three pages: docs/index.html, docs/manual/ and docs/build/ (tools/build-manual.py). */
+:root { color-scheme:light dark; --paper:light-dark(#ffffff,#160c10); --ink:light-dark(#1c1115,#f5ecef);
+ --quiet:light-dark(#66535a,#bda8af); --tint:light-dark(#f7edf0,#24151b); --line:light-dark(#e6d5da,#402a32);
+ --link:light-dark(#a50f39,#ff8fab); --berry:light-dark(#b3123f,#8f0f34); --night:#140a0e; --ice:#d5f5ff; }
+:root[data-theme=light] { color-scheme:light; }
+:root[data-theme=dark] { color-scheme:dark; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); overflow-x:clip;
+ font:17px/1.6 "Titillium Web",system-ui,-apple-system,"Segoe UI",sans-serif; }
+h1,h2,h3 { font-weight:600; line-height:1.12; text-wrap:balance; margin:0; }
+a { color:var(--link); text-underline-offset:3px; }
+button { font:inherit; color:inherit; cursor:pointer; }
+:focus-visible { outline:3px solid var(--ice); outline-offset:3px; }
+main :focus-visible, .bar :focus-visible { outline-color:light-dark(#1c1115,#d5f5ff); }
+code { font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+pre { overflow-x:auto; margin:0; padding:18px 20px; border-radius:10px; background:var(--night); color:#f7eef1;
+ font-size:15px; line-height:1.6; }
+pre code { overflow-wrap:normal; }
+.wrap { width:min(1240px,100% - 40px); margin-inline:auto; }
+.unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.bar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar .wrap { display:flex; align-items:center; gap:4px 26px; min-height:60px; }
+.bar a { color:inherit; text-decoration:none; padding:10px 0; }
+.bar a:hover { text-decoration:underline; }
+.bar .name { font-size:22px; font-weight:600; margin-right:auto; }
+footer { background:var(--berry); color:#fff; padding:44px 0 52px; }
+footer a { color:#fff; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:14px 48px; justify-content:space-between; }
+footer p { margin:0; max-width:62ch; }
+footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+section.part { padding:clamp(48px,7vw,92px) 0; }
+.part h2 { font-size:clamp(30px,3.4vw,42px); }
+.part .intro { max-width:62ch; margin:14px 0 30px; font-size:19px; }
+.go { display:flex; flex-wrap:wrap; gap:12px; margin:0; }
+.go a { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:8px; font-weight:600;
+ text-decoration:none; background:#fff; color:#8d0c30; }
+.go a + a { background:none; color:#fff; box-shadow:inset 0 0 0 2px #fff; }
+.go.dark a { background:var(--berry); color:#fff; }
+.go.dark a + a { background:none; color:var(--link); box-shadow:inset 0 0 0 2px currentColor; }
+.go a:hover { text-decoration:underline; }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; }
+figcaption { margin-top:12px; color:var(--quiet); font-size:15px; line-height:1.4; }
+@media (max-width:600px) { .wrap { width:calc(100% - 32px); } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { .bar,footer { display:none; } }
+.opening { background:var(--berry); color:#fff; padding-top:clamp(28px,4vw,52px); }
+.opening .wrap:first-child { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px clamp(28px,5vw,72px);
+ align-items:center; padding-bottom:clamp(24px,4vw,48px); }
+.opening h1 { font-size:clamp(44px,6vw,76px); }
+.opening p { font-size:clamp(18px,1.6vw,21px); max-width:34em; margin:18px 0 26px; }
+.opening .go { font-size:17px; }
+.opening figure img { max-height:620px; object-fit:contain; }
+.opening figcaption { color:#ffe3ea; text-align:center; }
+/* The seven chapters, as a strip that closes the opening. */
+.path { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; }
+.path a { display:flex; gap:9px; align-items:baseline; padding:14px 16px 16px; background:#171316; color:#fff;
+ text-decoration:none; }
+.path a:first-child { border-top-left-radius:10px; } .path a:last-child { border-top-right-radius:10px; }
+.path a:hover { background:#352d31; }
+.path { counter-reset:chapter; } .path a { counter-increment:chapter; }
+.path a::before { content:counter(chapter); color:#ff9db4; font-weight:600; }
+.opening :focus-visible { outline-color:#d5f5ff; }
+
+/* Two sizes of build: the whole box, or only the hub. */
+.hub, [data-kind=hub] .box { display:none; }
+[data-kind=hub] .hub { display:revert; }
+.quiet { max-width:74ch; }
+.part h3 { font-size:22px; }
+.part p { max-width:70ch; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px clamp(32px,6vw,84px); align-items:start; }
+
+/* The parts. */
+.tally { position:sticky; top:60px; z-index:3; display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px;
+ padding:12px 0; background:var(--paper); border-bottom:2px solid var(--ink); }
+.tally p { margin:0 0 0 auto; font-weight:600; }
+.tally fieldset { display:flex; margin:0; padding:0; border:0; }
+.tally fieldset[hidden] { display:none; }
+.tally label { cursor:pointer; padding:8px 18px; border:2px solid var(--ink); font-weight:600; }
+.tally label:first-of-type { border-radius:8px 0 0 8px; } .tally label:last-of-type { border-radius:0 8px 8px 0; border-left:0; }
+.tally label:has(:checked) { background:var(--ink); color:var(--paper); }
+.tally label:has(:focus-visible) { outline:3px solid var(--link); outline-offset:3px; }
+.tally input { position:absolute; opacity:0; }
+.tally button { min-height:44px; padding:0; border:0; background:none; color:var(--link); text-decoration:underline;
+ text-underline-offset:3px; }
+.shelf { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:8px clamp(28px,4vw,60px); padding:38px 0 8px; }
+.shelf > div { position:sticky; top:146px; align-self:start; }
+.shelf > div p { margin:6px 0 0; color:var(--quiet); line-height:1.45; max-width:26ch; }
+.shelf ul { list-style:none; margin:0; padding:0; }
+.shelf li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,210px); gap:4px 28px; padding:16px 0 18px;
+ border-bottom:1px solid var(--line); }
+.shelf li:first-child { padding-top:0; }
+.shelf label { grid-column:1/-1; display:grid; grid-template-columns:26px 46px minmax(0,1fr); gap:0 10px; align-items:center;
+ min-height:32px; font-size:20px; line-height:1.3; cursor:pointer; }
+.shelf label b { color:var(--link); font-weight:600; }
+.shelf label span { font-weight:600; }
+.shelf label i { margin-left:8px; padding:2px 9px; border-radius:5px; background:var(--tint); color:var(--quiet); font-size:15px;
+ font-style:normal; font-weight:400; }
+.shelf li > p { margin:0; padding-left:92px; line-height:1.5; }
+.shelf li > p b { font-weight:600; }
+.shelf .where { padding:0; font-size:16px; }
+.where a { display:block; padding:2px 0; }
+input[type=checkbox] { appearance:none; flex:none; display:grid; place-content:center; width:24px; height:24px; margin:0;
+ border:2px solid var(--ink); border-radius:5px; background:var(--paper); cursor:pointer; }
+input[type=checkbox]:checked { background:var(--berry); border-color:var(--berry); }
+input[type=checkbox]:checked::after { content:""; width:12px; height:7px; margin-top:-4px; border:solid #fff;
+ border-width:0 0 3px 3px; rotate:-45deg; }
+.shelf li:has(:checked) label span { text-decoration:line-through; text-decoration-thickness:1px; }
+.tools { margin:34px 0 0; }
+
+/* The case. */
+.print { background:var(--tint); }
+.print figure { align-self:center; }
+.warn { margin:0 0 26px; padding:16px 20px; border-radius:10px; background:#171316; color:#fff; }
+.warn p { margin:0; } .warn a { color:#ff9db4; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; line-height:1.4; }
+th, td { padding:12px 20px 12px 0; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+th { font-weight:600; border-bottom:2px solid var(--ink); }
+td b { font-weight:600; }
+.files { margin:36px 0 48px; }
+.files td:nth-child(2), .files td:nth-child(3), .files td:last-child { white-space:nowrap; }
+.settings { margin:14px 0 0; }
+.settings div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,5fr); gap:2px 18px; padding:12px 0;
+ border-top:1px solid var(--line); }
+.settings dt { font-weight:600; } .settings dd { margin:0; }
+.ticks { list-style:none; margin:0; padding:0; }
+.ticks label { display:grid; grid-template-columns:24px minmax(0,1fr); gap:14px; padding:12px 0; cursor:pointer;
+ border-top:1px solid var(--line); line-height:1.5; }
+.ticks b, .steps b, .plain b, .starts b { font-weight:600; }
+
+/* Eight steps, each with its picture. */
+.first { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:8px clamp(28px,4vw,60px); }
+.steps { list-style:none; margin:26px 0 30px; padding:0; counter-reset:step; }
+.steps li { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:20px clamp(28px,5vw,64px); align-items:center;
+ padding:34px 0; border-top:1px solid var(--line); scroll-margin-top:60px; }
+.steps img { display:block; width:100%; height:auto; max-height:560px; object-fit:contain; padding:clamp(12px,2vw,28px);
+ border-radius:14px; background:var(--tint); }
+.steps h3 { display:flex; align-items:baseline; gap:14px; font-size:28px; }
+.steps h3::before { counter-increment:step; content:counter(step); color:var(--link); font-size:44px; line-height:1; }
+.steps p { margin:12px 0 0; }
+.steps .uses { padding-top:12px; border-top:1px solid var(--line); color:var(--quiet); font-size:16px; }
+.done { display:inline-flex; align-items:center; gap:12px; margin-top:12px; min-height:44px; cursor:pointer; font-weight:600; }
+.steps .pause { margin-top:16px; padding:14px 18px; border-radius:10px; background:#171316; color:#fff; }
+.pause a { color:#ff9db4; }
+details { border-top:1px solid var(--line); }
+details:last-of-type { border-bottom:1px solid var(--line); }
+summary { padding:13px 0; font-weight:600; font-size:18px; cursor:pointer; }
+summary::marker { color:var(--link); }
+details p { margin:0 0 16px; } details pre { margin:0 0 18px; }
+
+/* The wiring, on the black of the front panel. */
+.wire { background:var(--night); color:#f7eef1; }
+.wire .intro, .wire p { color:#eadde1; }
+.wire .diagram { grid-template-columns:minmax(0,7fr) minmax(0,6fr); }
+.wire figure { position:sticky; top:84px; }
+.wire svg { display:block; width:100%; height:auto; max-height:calc(100vh - 170px); min-height:420px; color:#f7eef1; }
+.wire svg text { font-size:15px; fill:#f7eef1; } .wire svg .t { font-size:18px; font-weight:600; }
+.wire svg .n { font-size:12.5px; font-weight:600; fill:#171316; }
+.wire svg rect { fill:#0c2a1b; stroke:#2b5a41; stroke-width:1.5; }
+.wire svg .w path { fill:none; stroke-width:4.5; stroke-linecap:round; }
+.wire svg .free { fill:none; stroke:#a98f4d; stroke-width:2; }
+.wire figcaption { color:#d8c6cc; }
+.wire th, .wire td { border-color:#4a3a40; padding-top:8px; padding-bottom:8px; }
+.wire th { border-bottom-color:#d8c6cc; }
+.wire h3 + table { margin-top:10px; } .wire table + p { margin:14px 0 34px; }
+.pins td:first-child { white-space:nowrap; }
+.pins i { display:inline-block; width:12px; height:12px; margin-right:12px; border-radius:50%; background:var(--wire); }
+.wire :focus-visible { outline-color:#d5f5ff; }
+
+/* Power, installation and checks. */
+.halves { margin-top:24px; }
+.halves h3 { margin-bottom:10px; } .halves p + h3 { margin-top:30px; }
+.halves > div > :first-child { margin-top:0; }
+.views { margin:44px 0 34px; align-items:end; }
+.views img { max-height:340px; object-fit:contain; }
+.views figcaption { text-align:center; }
+.install { background:var(--tint); }
+.plain { margin:0; padding-left:1.3em; } .plain li { padding:0 0 10px 6px; }
+.plain li::marker { color:var(--link); font-weight:600; }
+.install pre { margin:10px 0 18px; } .install p > code { white-space:nowrap; }
+.code { position:relative; }
+.code pre { padding-top:58px; }
+.code button { position:absolute; top:10px; right:10px; min-height:40px; padding:0 14px; border:0; border-radius:7px;
+ background:#352d31; color:#fff; }
+.starts ol { list-style:none; margin:0; padding:0; }
+.starts li { display:grid; grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:20px; align-items:center; padding:0 0 18px; }
+.starts img { display:block; width:100%; height:auto; border-radius:6px; border:7px solid #02090d; }
+.starts p { margin:0; }
+
+@media (max-width:900px) {
+ .bar .wide { display:none; }
+ .opening .wrap:first-child, .two, .wire .diagram, .first { grid-template-columns:minmax(0,1fr); }
+ .opening figure img { max-height:none; }
+ .path { display:flex; flex-wrap:wrap; } .path a { flex:1 1 22%; }
+ .path a:first-child, .path a:last-child { border-radius:0; }
+ .shelf { grid-template-columns:minmax(0,1fr); gap:16px; } .shelf > div { position:static; } .shelf > div p { max-width:none; }
+ .steps li { grid-template-columns:minmax(0,1fr); }
+ .wire figure { position:static; } .wire svg { max-height:none; }
+}
+@media (max-width:600px) {
+ .path a { flex-direction:column; gap:0; padding:10px 12px; line-height:1.3; }
+ .tally { gap:4px 18px; } .tally fieldset { width:100%; } .tally fieldset label { flex:1; padding:6px 8px; text-align:center; }
+ .tally p { margin:0; } .tally button { margin-left:auto; }
+ .shelf li { grid-template-columns:minmax(0,1fr); } .shelf li > p, .shelf .where { padding-left:36px; }
+ .shelf label { grid-template-columns:26px auto minmax(0,1fr); }
+ .shelf label b::after { content:" ×"; }
+ .shelf label { align-items:start; }
+ .settings div { grid-template-columns:minmax(0,1fr); }
+ .starts li { grid-template-columns:minmax(0,1fr); gap:10px; }
+ .files thead { display:none; }
+ .files tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 14px; padding:14px 0; border-bottom:1px solid var(--line); }
+ .files td { padding:0; border:0; }
+ .files td:nth-child(2) { text-align:end; } .files td:nth-child(2):not(.or)::before { content:"Print "; }
+ .files td:nth-child(4) { grid-column:1/-1; }
+ .files td:nth-child(3) { order:5; } .files td:last-child { order:6; text-align:end; }
+ .ports td, .ports th { padding-right:12px; }
+}
+@media print {
+ :root { color-scheme:light; --paper:#fff; }
+ body { font-size:10.5pt; line-height:1.4; }
+ .opening, .wire, .print, .install { background:none; color:#000; }
+ .opening .wrap:first-child { grid-template-columns:1fr 1fr; padding:0; } .opening h1 { font-size:30pt; }
+ .path, .go, .code button, .tally fieldset, #clear { display:none; }
+ .tally, .shelf > div, .wire figure { position:static; }
+ section.part { padding:18pt 0 0; } .part h2 { break-after:avoid; font-size:20pt; }
+ .part .intro { font-size:12pt; margin:6pt 0 12pt; }
+ .shelf { display:block; padding:10pt 0 0; } .shelf > div { break-after:avoid; padding-bottom:6pt; }
+ h3 { break-after:avoid; } .print figure img { max-height:210pt; width:auto; }
+ .shelf li, .steps li, tr, .ticks li, .starts li { break-inside:avoid; }
+ .shelf li { padding:6pt 0; } .shelf label { font-size:12pt; min-height:0; }
+ .shelf .where a { font-size:9pt; }
+ .steps li { grid-template-columns:2fr 3fr; padding:10pt 0; } .steps img { max-height:170pt; padding:0; background:none; }
+ .steps h3 { font-size:15pt; } .steps h3::before { font-size:22pt; }
+ .warn, .steps .pause { background:none; color:#000; border:1.5pt solid #000; } .warn a, .pause a { color:#000; }
+ .wire { break-before:page; } .wire .diagram { grid-template-columns:1fr 1fr; gap:20pt; }
+ .wire th, .wire td { padding:3pt 8pt 3pt 0; } .wire table + p { margin:8pt 0 14pt; } .wire .intro, .wire p, .wire figcaption { color:#000; }
+ .wire svg { max-height:none; print-color-adjust:exact; background:#171316; border-radius:8pt; }
+ .pins i { print-color-adjust:exact; } .wire th, .wire td { border-color:#bbb; }
+ pre { background:none; color:#000; border:1pt solid #999; white-space:pre-wrap; } .code pre { padding-top:12pt; }
+ input[type=checkbox] { print-color-adjust:exact; }
+ .starts img, .how img { print-color-adjust:exact; }
+}
+</style></head><body>
+<nav class="family" style="--mark:#f0446f" aria-label="Projects"><ul><li><a href="../../"><i></i><b>o3chords.com</b></a></li>
+<li><a href="../../o3chords/">o3Chords</a></li>
+<li><a href="../../rpi-audio/" aria-current="true">rpi-audio</a></li>
+<li><a href="../../zero-synth/">zero-synth</a></li></ul></nav>
+<header class="bar"><div class="wrap"><a class="name" href="../index.html">rpi-audio</a>
+<a class="wide" href="../index.html#how">How it works</a><a href="../index.html#panel">Try the display</a>
+<a href="../manual/index.html">Guide</a><a href="https://github.com/trak3r-os/rpi5-audioface">GitHub</a></div></header>
+<main id="top">
+
+<section class="opening"><div class="wrap">
+<div><h1>Build one</h1>
+<p>A Raspberry Pi 5, a small DAC and a display with a knob, in a printed case of 133 × 118 × 52 mm. There is no circuit
+board to make: ready-made modules, 15 jumper wires and 18 screws.</p>
+<p class="go"><a href="#parts">Start with the parts</a><a href="#print">Get the case files</a></p></div>
+<figure><img src="img/exploded.webp" width="900" height="1034" srcset="img/exploded.webp 900w, ../case/exploded.webp 1600w" sizes="(max-width:900px) 92vw, 600px" fetchpriority="high" alt="The box taken apart: the lid with its four screws on top; below it the Raspberry Pi with its cooler, the DAC, the splitter and the short cable; around the open tub, the side plate, the hatch, the clamp, the display module, the front panel and the knob"><figcaption>Render of
+the parts. The jumper wires are left out</figcaption></figure>
+</div>
+<nav class="wrap path" aria-label="Chapters"><a href="#parts">Parts</a><a class="box" href="#print">Print</a>
+<a class="box" href="#assemble">Assemble</a><a class="box" href="#wire">Wire</a><a href="#power">Power</a>
+<a href="#install">Install</a><a href="#check">Check</a></nav></section>
+
+<section class="part" id="parts"><div class="wrap">
+<h2>Parts for one box</h2>
+<p class="intro">Tick what you have. The ticks stay in this browser, so you can close the page and come back.</p>
+<div class="tally"><fieldset id="kind" hidden><legend class="unseen">What are you building?</legend>
+<label><input type="radio" name="kind" value="box" checked>The whole box</label>
+<label><input type="radio" name="kind" value="hub">Only the USB hub</label></fieldset>
+<p id="count" role="status"></p><button id="clear" hidden>Clear the ticks</button></div>
+<p class="hub quiet">The hub alone has no DAC, display or case. It joins your USB gear for a computer or sampler and starts by
+itself. You can add the rest later. This page now shows only what the hub needs.</p>
+
+<div class="shelf"><div><h3>The hub</h3><p>What joins your USB gear and shows it to the computer.</p></div><ul>
+<li><label><input type="checkbox" id="bom-pi"><b>1</b><span>Raspberry Pi 5</span></label><p>The memory size does not matter much:
+the reference one has 1 GB. A Pi 4 runs the same software<span class="box">, but this case is drawn for the Pi 5</span>.</p>
+<p class="where"><a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 5</a></p></li>
+<li><label><input type="checkbox" id="bom-cooler"><b>1</b><span>Active Cooler</span></label><p>Do not skip it. Without a fan the Pi 5
+reaches 80 °C while a computer streams, slows down and the sound can break up.<span class="box"> The case is drawn around this one.</span></p>
+<p class="where"><a href="https://www.raspberrypi.com/products/active-cooler/">Active Cooler</a></p></li>
+<li><label><input type="checkbox" id="bom-card"><b>1</b><span>microSD card</span></label><p>32 GB is plenty. Raspberry Pi asks for at
+least 8 GB for the system without a desktop, which is the one to use. You also need a card reader once.</p>
+<p class="where"><a href="https://www.raspberrypi.com/products/sd-cards/">Raspberry Pi cards</a></p></li>
+<li><label><input type="checkbox" id="bom-supply"><b>1</b><span>USB-C power supply</span></label><p>The official 27 W one (5.1 V, 5 A).
+The splitter is made for the official supplies and may not suit other chargers.</p>
+<p class="where"><a href="https://www.raspberrypi.com/products/27w-power-supply/">27 W supply</a></p></li>
+<li><label><input type="checkbox" id="bom-splitter"><b>1</b><span>USB-C power and data splitter</span></label><p>The Pi has a single USB-C
+port for its power and for the computer. This board gives each its own socket. The reference is the 8086 USB-C/PWR
+Splitter. A headphone adapter or a Y cable is not the same thing.</p>
+<p class="where"><a href="https://www.lectronz.com/products/usb-c_pwr-splitter">Lectronz, the maker’s shop</a>
+<a href="https://www.tiendatec.es/raspberry-pi/raspberry-pi-alimentacion/1765-splitter-usb-c-datos-alimentacion-5065012371161.html">Tiendatec, Spain</a></p></li>
+<li><label><input type="checkbox" id="bom-link"><b>1</b><span>Short USB-C to USB-C cable</span></label><p>From the splitter to the Pi. It
+must carry data.<span class="box"> For this case: straight plugs no longer than 30 mm and no thicker than 12 × 7.5 mm, and about 15 cm in
+all.</span></p></li>
+<li><label><input type="checkbox" id="bom-host"><b>1</b><span>USB cable to the computer or sampler</span></label><p>USB-C at the box, and
+whatever your computer has at the other end. A data cable: many cables only charge.</p>
+<p class="where"><a href="https://www.adafruit.com/product/4474">A-to-C example</a></p></li>
+<li><label><input type="checkbox" id="bom-hub"><b>1</b><span>Powered USB hub <i>optional</i></span></label><p>For gear that takes its power from
+USB. Behind the splitter, the Pi gives 600 mA to all its USB sockets together. See <a href="#power">Power</a>.</p></li>
+</ul></div>
+
+<div class="shelf box"><div><h3>Sound without a computer</h3><p>A line output of its own, which also keeps the clock.</p></div><ul>
+<li><label><input type="checkbox" id="bom-dac"><b>1</b><span>Pimoroni pHAT DAC</span></label><p>Stereo line output, with a PCM5102A chip. Its
+40-pin socket comes loose and has to be soldered. Pimoroni no longer sells it, so look for old stock or a second-hand
+one. Another PCM5102A board that works with the <code>hifiberry-dac</code> overlay may do, but none has been tried and
+the case would not fit it.</p>
+<p class="where"><a href="https://shop.pimoroni.com/products/phat-dac">Pimoroni, retired</a>
+<a href="https://pinout.xyz/pinout/phat_dac">Its pins</a></p></li>
+<li><label><input type="checkbox" id="bom-rca"><b>1</b><span>Dual RCA block <i>optional</i></span></label><p>Kobiconn 161-4218-E, soldered to the
+DAC. Without it, use the 3.5 mm jack and print the side plate with a single hole.</p>
+<p class="where"><a href="https://shop.pimoroni.com/products/dual-phono-connector-for-phat-dac">Pimoroni, retired</a>
+<a href="https://www.electrokit.com/upload/product/41015/41015551/41015551.pdf">Drawing (PDF)</a></p></li>
+<li><label><input type="checkbox" id="bom-line"><b>1</b><span>Stereo line cable</span></label><p>3.5 mm jack or RCA at this end, and what your
+mixer or active speakers take at the other. The output does not drive headphones or passive speakers.</p></li>
+</ul></div>
+
+<div class="shelf box"><div><h3>Front panel</h3><p>The display and everything you turn and press.</p></div><ul>
+<li><label><input type="checkbox" id="bom-panel"><b>1</b><span>Display module with knob and two keys</span></label><p>One board with a 128 × 64
+<b>SH1106</b> display on I²C, an EC11 encoder with a push switch, and the keys CONFIRM and BACK. It has nine pins and
+runs on 3.3 V. Modules with an SSD1306 or an SPI display will not work. The case is drawn for a board of 66 × 36 mm
+with holes 59.2 × 29.2 mm apart; the linked one is listed as 65.2 × 35.1 mm, so print the fit test first.</p>
+<p class="where"><a href="https://www.bitsandparts.nl/en/display-oled-128x160-1.3-inch-i2c-white-with-ec11-rotary-encoder-p1931809">Bits &amp;
+Parts, example</a></p></li>
+</ul></div>
+
+<div class="shelf box"><div><h3>Wires and screws</h3><p>Every machine screw is M3, straight into the plastic. No inserts.</p></div><ul>
+<li><label><input type="checkbox" id="bom-mf"><b>6</b><span>Jumper wires, male to female, 5 or 10 cm</span></label><p>From the Pi’s pins to the
+DAC’s socket.</p>
+<p class="where"><a href="https://shop.pimoroni.com/products/jumper-jerky-junior">10 cm, choose Pin to Socket</a></p></li>
+<li><label><input type="checkbox" id="bom-ff"><b>9</b><span>Jumper wires, female to female, 10 cm</span></label><p>From the display module to the
+Pi.</p>
+<p class="where"><a href="https://shop.pimoroni.com/products/jumper-jerky-junior">10 cm, choose Socket to Socket</a></p></li>
+<li><label><input type="checkbox" id="bom-csk"><b>6</b><span>M3 × 8 screws, countersunk</span></label><p>Four for the lid, two for the side
+hatch. ISO 10642 or DIN 7991.</p></li>
+<li><label><input type="checkbox" id="bom-cap"><b>7</b><span>M3 × 8 screws, button or cap head</span></label><p>Five for the clips, two for the
+clamp behind the display. ISO 7380 or 912. No washers.</p></li>
+<li><label><input type="checkbox" id="bom-self"><b>4</b><span>Self-tapping screws, 2.5 to 3 mm × 5 to 6 mm</span></label><p>For the display
+module. The kind made for circuit boards and plastic.</p></li>
+<li><label><input type="checkbox" id="bom-lug"><b>1</b><span>M3 countersunk screw, 8 to 10 mm <i>with the RCA block</i></span></label><p>It holds the
+side plate to the block’s lug. Check the lug’s thread and depth first.</p></li>
+<li><label><input type="checkbox" id="bom-feet"><b>4</b><span>Stick-on rubber feet <i>optional</i></span></label><p>The floor is flat, so any size
+will do.</p></li>
+</ul></div>
+
+<div class="shelf box"><div><h3>The case</h3><p>Yours to print, or to have printed.</p></div><ul>
+<li><label><input type="checkbox" id="bom-case"><b>1</b><span>Set of printed parts</span></label><p>12 pieces from 8 files. Printed solid they
+would take 160 cm³: just under 200 g of PLA.</p>
+<p class="where"><a href="#print">Files and settings</a></p></li>
+</ul></div>
+
+<p class="tools"><b>Tools:</b> a computer that reads microSD cards.
+<span class="box">Also a small screwdriver for each kind of screw, a soldering iron for the DAC’s socket, and a multimeter to look for shorts.</span> Links were checked on 27 December 2026.
+They show what each part is. Shops run out of them.</p>
+</div></section>
+
+<section class="part print box" id="print"><div class="wrap">
+<div class="two"><div><h2>Print the case</h2>
+<p class="intro">Every part lies flat on a 180 × 180 mm bed, already turned the right way. No supports.</p>
+<div class="warn"><p><b>Nobody has printed this case yet.</b> It was checked on screen only, and some sizes come from photos. Print the
+fit test, measure your own parts, and tell us <a href="https://github.com/trak3r-os/rpi5-audioface/issues">what did not fit</a>.</p></div>
+<p class="go dark"><a href="../cad/rpi-audio-case.zip" download>Download everything (zip)</a><a href="https://github.com/trak3r-os/rpi5-audioface/tree/main/hardware/enclosure">See the files on GitHub</a></p></div>
+<figure><img src="img/print-parts.webp" width="900" height="615" srcset="img/print-parts.webp 900w, ../case/print-parts.webp 1600w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="The printed parts laid out as they go on the bed: tub, lid, front panel, side plate, clamp, hatch, five clips and the knob"><figcaption>Render of
+the printed parts</figcaption></figure></div>
+<div class="scroll"><table class="files"><thead><tr><th>Part</th><th>How many</th><th>Size on the bed</th><th>Good to know</th><th>File</th></tr></thead><tbody>
+<tr><td><b>Fit test</b></td><td>1, first</td><td>70 × 44 × 5 mm</td><td>The left part of the front panel. Screw the display module to it before you print the rest.</td><td><a href="../cad/fit_test.stl" download>STL, 615 KB</a></td></tr>
+<tr><td><b>Tub</b></td><td>1</td><td>133 × 118 × 49 mm</td><td>Floor down. The longest print.</td><td><a href="../cad/tub.stl" download>STL, 2.2 MB</a></td></tr>
+<tr><td><b>Lid</b></td><td>1</td><td>133 × 118 × 5 mm</td><td>Top face down. It has the grille over the fan.</td><td><a href="../cad/lid.stl" download>STL, 1.3 MB</a></td></tr>
+<tr><td><b>Front panel</b></td><td>1</td><td>128 × 49 × 28 mm</td><td>Front face down, dark. Its thin rod presses the Pi’s power button.</td><td><a href="../cad/fascia.stl" download>STL, 1021 KB</a></td></tr>
+<tr><td><b>Side plate</b></td><td>1</td><td>49 × 54 × 3 mm</td><td>Outer face down, dark. Holes for the jack and the RCA block.</td><td><a href="../cad/audio_plate.stl" download>STL, 361 KB</a></td></tr>
+<tr><td><b>Side plate, jack only</b></td><td class="or">or this one</td><td>49 × 54 × 2 mm</td><td>For a DAC without the RCA block.</td><td><a href="../cad/audio_plate_norca.stl" download>STL, 104 KB</a></td></tr>
+<tr><td><b>Hatch</b></td><td>1</td><td>30 × 45 × 2 mm</td><td>Outer face down. It covers the Pi’s own USB-C.</td><td><a href="../cad/hatch.stl" download>STL, 698 KB</a></td></tr>
+<tr><td><b>Hatch with a notch</b></td><td class="or">or this one</td><td>30 × 45 × 2 mm</td><td>For a cable straight into the Pi.</td><td><a href="../cad/hatch_bypass.stl" download>STL, 713 KB</a></td></tr>
+<tr><td><b>Clamp</b></td><td>1</td><td>68 × 15 × 40 mm</td><td>Base down and solid. It presses the display against its window.</td><td><a href="../cad/oled_clamp.stl" download>STL, 243 KB</a></td></tr>
+<tr><td><b>Clip</b></td><td>5</td><td>14 × 7 × 3 mm</td><td>Flat. Two for the Pi, two for the DAC, one for the splitter.</td><td><a href="../cad/clip.stl" download>STL, 53 KB</a></td></tr>
+<tr><td><b>Knob</b></td><td>1</td><td>13 × 13 × 14 mm</td><td>Back face down. For a 6 mm shaft with a flat.</td><td><a href="../cad/knob.stl" download>STL, 174 KB</a></td></tr></tbody></table></div>
+<div class="two halves"><div><h3>Settings</h3>
+<dl class="settings"><div><dt>Material</dt><dd>PLA or PETG. The front panel and the side plate look best in a dark colour.</dd></div>
+<div><dt>Nozzle and layers</dt><dd>0.4 mm nozzle, 0.2 mm layers.</dd></div>
+<div><dt>Walls and infill</dt><dd>3 walls, 15 to 20 % infill.</dd></div>
+<div><dt>Supports</dt><dd>Off, even if the slicer warns about the tub. What it sees are the tops of the openings: bridges
+of 23 mm at most.</dd></div>
+<div><dt>The clamp</dt><dd>Solid: 4 walls, 100 % infill, in PETG if you can. It works as a spring.</dd></div></dl></div>
+<div><h3>Measure these before the long prints</h3>
+<p>If yours differ, change the number in the <a href="../cad/rpi-audio-enclosure.scad">OpenSCAD source</a> and export the part again. The
+<a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/hardware/enclosure/README.md">case’s own page</a> lists all of them and the commands.</p>
+<ul class="ticks">
+<li><label><input type="checkbox" id="fit-module"><span><b>The display module, with the fit test.</b> The glass should rest on the window frame, the
+four holes meet the posts, and both keys click. Loose glass: lower <code>mod_gap</code> by 0.2.</span></label></li>
+<li><label><input type="checkbox" id="fit-header"><span><b>The module’s nine pins.</b> The case expects a row along the top edge, left of the
+middle seen from the front (<code>hdr_c</code>).</span></label></li>
+<li><label><input type="checkbox" id="fit-splitter"><span><b>The splitter.</b> The pocket is for a board of 27 × 20 mm with its three sockets where the
+photos show them (<code>spl_w</code>, <code>spl_d</code>, <code>spl_data</code>, <code>spl_pwr</code>).</span></label></li>
+<li><label><input type="checkbox" id="fit-plug"><span><b>The short cable’s plugs.</b> At most 30 mm long and 12 × 7.5 mm thick
+(<code>usbc_head</code>, <code>usbc_body</code>).</span></label></li>
+<li><label><input type="checkbox" id="fit-jack"><span><b>The DAC’s jack.</b> Its centre should be 14.7 mm from the edge next to pin 1
+(<code>jack</code>).</span></label></li>
+<li><label><input type="checkbox" id="fit-knob"><span><b>The encoder.</b> The knob fits a 6 mm shaft with a flat, on a body that stands 6.5 mm above the
+board (<code>enc_h</code>).</span></label></li>
+</ul></div></div>
+</div></section>
+
+<section class="part box" id="assemble"><div class="wrap">
+<h2>Put it together</h2>
+<p class="intro">Keep the power off until the end of step 7. In the pictures, what each step adds is red.</p>
+<div class="first"><h3>First, on the table</h3><ul class="ticks">
+<li><label><input type="checkbox" id="pre-card"><span><b>Write the card now.</b> Once the box is closed, the card is behind the front panel. In
+<a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> choose Raspberry Pi OS Lite, 64-bit, and in its
+settings a user, a password, your WiFi if you need it, and SSH turned on.</span></label></li>
+<li><label><input type="checkbox" id="pre-solder"><span><b>Solder the DAC’s socket</b>, on the side without components, and the RCA block if you use
+it. Do it with the board connected to nothing.</span></label></li>
+<li><label><input type="checkbox" id="pre-cooler"><span><b>Fit the Active Cooler on the Pi</b> and plug its cable into the fan socket. Put the card
+in.</span></label></li></ul></div>
+<ol class="steps">
+<li id="step1"><img src="img/step-1.webp" width="900" height="761" srcset="img/step-1.webp 900w, ../case/step-1.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the splitter in its pocket at the back right corner of the empty tub, held by one clip"><div>
+<h3>Splitter</h3><p>Drop it into the pocket at the back right, with its sockets against the openings marked PWR and HOST. Hold it
+with one clip.</p><p class="uses">1 clip, 1 M3 × 8 button head</p><label class="done"><input type="checkbox" id="step-1">Done</label></div></li>
+<li id="step2"><img src="img/step-2.webp" width="900" height="761" srcset="img/step-2.webp 900w, ../case/step-2.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the Raspberry Pi with its cooler in the middle of the tub, its USB and network sockets through the back wall, two clips on its front corners"><div>
+<h3>Raspberry Pi</h3><p>Rest it on the back posts with the front a little raised. Slide it back until the USB and network sockets are in
+their windows, then lower the front. Fit two clips on the front corners.</p>
+<p class="uses">2 clips, 2 M3 × 8 button heads</p><label class="done"><input type="checkbox" id="step-2">Done</label></div></li>
+<li id="step3"><img src="img/step-3.webp" width="900" height="761" srcset="img/step-3.webp 900w, ../case/step-3.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: a short USB-C cable that leaves the splitter, turns round in the right-hand channel and enters the side of the Raspberry Pi"><div>
+<h3>Short cable</h3><p>Plug one end into the splitter’s third socket, DATA POWER. Lay the cable in a U along the right wall and plug the
+other end into the Pi. The opening in the side wall lets you push the plug straight in.</p>
+<p class="uses">1 short USB-C cable</p><label class="done"><input type="checkbox" id="step-3">Done</label></div></li>
+<li id="step4"><img src="img/step-4.webp" width="900" height="756" srcset="img/step-4.webp 900w, ../case/step-4.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the DAC upside down along the left wall, fixed to the side plate, with two clips and six jumper wires that cross to the Raspberry Pi’s header"><div>
+<h3>DAC</h3><p>Push its jack and RCAs through the side plate, and screw the plate to the RCA block’s lug. Lower both together: the
+plate slides down the slots of the left wall and the board, upside down, lands on its posts. Fit two clips.</p>
+<p>Then the six jumpers, each from a pin of the Pi to the same pin of the DAC: 2, 4, 6, 12, 35 and 40. Pin 1 is at the front
+on both. <a href="#wire">See the drawing</a>.</p>
+<p class="uses">Side plate, 1 M3 countersunk for the lug, 2 clips, 2 M3 × 8 button heads, 6 male to female wires</p>
+<label class="done"><input type="checkbox" id="step-4">Done</label></div></li>
+<li id="step5"><img src="img/step-5.webp" width="900" height="594" srcset="img/step-5.webp 900w, ../case/step-5.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the front panel lying face down, the display module above its four posts, and a screw over each corner of the module"><div>
+<h3>Display on the front panel</h3><p>Rest the panel face down on two books, because the encoder’s shaft will stick out through the front.
+Set the module on the four posts: glass in the window, encoder through its hole.
+Drive the four screws in turns, crosswise, until they are snug. They bite straight into the plastic, so stop there.</p>
+<p>Leave its wires for step 7.</p>
+<p class="uses">Front panel, 4 self-tapping screws</p><label class="done"><input type="checkbox" id="step-5">Done</label></div></li>
+<li id="step6"><img src="img/step-6.webp" width="900" height="760" srcset="img/step-6.webp 900w, ../case/step-6.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the front panel in its slots at the front of the tub, and the clamp standing behind the display module"><div>
+<h3>Front panel and clamp</h3><p>Slide the panel down into the slots at both sides. The thin rod behind it, which presses the Pi’s power button, drops into
+its fork.</p>
+<p>Lower the clamp behind the module, held back about 1 mm. Push it forward by hand until its four pads touch the board, and
+only then fit and tighten its two screws, without washers. They pull it forward and press the glass against the window.</p>
+<p class="uses">Clamp, 2 M3 × 8 button heads</p><label class="done"><input type="checkbox" id="step-6">Done</label></div></li>
+<li id="step7"><img src="img/step-7.webp" width="900" height="760" srcset="img/step-7.webp 900w, ../case/step-7.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: nine jumper wires from the pins at the top left of the display module, back over the clamp to the inner row of the Raspberry Pi’s header"><div>
+<h3>Display wires</h3><p>Nine wires, from the module’s pins to the inner row of the Pi’s header. Follow the names printed on the module, not the
+order of the drawing. Lead them back and down, clear of the fan. <a href="#wire">See the drawing</a>.</p>
+<p>With the multimeter, make sure that 3.3 V, 5 V and ground do not touch each other.</p>
+<p class="uses">9 female to female wires</p><label class="done"><input type="checkbox" id="step-7">Done</label>
+<p class="pause"><b>Stop here and try it with the lid off.</b> Do <a href="#power">Power</a>, <a href="#install">Install</a> and
+<a href="#check">Check</a>, unplug it, and come back.</p></div></li>
+<li id="step8"><img src="img/step-8.webp" width="900" height="802" srcset="img/step-8.webp 900w, ../case/step-8.webp 1200w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render: the lid above the box with its four screws, the hatch at the right side with two, and the knob in front of its shaft"><div>
+<h3>Lid, hatch and knob</h3><p>Check that no wire is caught and none touches the fan. Fit the lid: its lip covers the top of the front panel. Then
+the hatch at the side, and push the knob on.</p>
+<p class="uses">Lid, hatch and knob, 6 M3 × 8 countersunk</p><label class="done"><input type="checkbox" id="step-8">Done</label></div></li>
+</ol>
+<details><summary>Getting the card out later</summary><p>Take off the lid. Unplug the display’s wires from the module, undo the
+clamp’s two screws and lift the clamp out, then lift the front panel with its module. The card slides out towards you.</p></details>
+<details><summary>Building without the printed case</summary><p>The DAC can sit straight on the Pi’s header, with spacers under it. It then
+covers the pins, so the display needs a stacking header or a breakout; the reference unit has its wires soldered to the
+pads on top of the DAC. Pin 6 is free in that case and is as good a ground as pin 9. A bare SH1106 display, an encoder and
+two buttons work as well as the module. Chapter 16 of the
+<a href="../manual/index.html#16-build-your-own-device">guide</a> has the details.</p></details>
+</div></section>
+
+<section class="part wire box" id="wire"><div class="wrap">
+<h2>Wiring</h2>
+<p class="intro">Fifteen wires, all on the Pi’s 40-pin header. Do it with nothing plugged in.</p>
+<div class="two diagram"><figure><svg viewBox="0 0 480 664" role="img" aria-label="Wiring. DAC pin 2 to Pi pin 2, 5 V supply; DAC pin 4 to Pi pin 4, 5 V supply; DAC pin 6 to Pi pin 6, Ground; DAC pin 12 to Pi pin 12, I²S bit clock; DAC pin 35 to Pi pin 35, I²S left and right clock; DAC pin 40 to Pi pin 40, I²S data; module VCC to Pi pin 1, 3.3 V supply; module SDA to Pi pin 3, Display data; module SCL to Pi pin 5, Display clock; module GND to Pi pin 9, Ground; module TRA to Pi pin 11, Encoder A; module TRB to Pi pin 13, Encoder B; module PUSH to Pi pin 15, Pressing the knob; module CONFIRM to Pi pin 29, Confirm key; module BACK to Pi pin 31, Back key."><rect x="6" y="50" width="118" height="572" rx="8"/><rect x="186" y="50" width="67" height="572" rx="8"/><rect x="318" y="169" width="156" height="453" rx="8"/><text x="62" y="34" class="t" text-anchor="middle">DAC</text><text x="220" y="34" class="t" text-anchor="middle">Pi 5</text><text x="396" y="153" class="t" text-anchor="middle">Display module</text><text x="240" y="650" class="" text-anchor="middle">▼ Front of the case</text><g class="w"><path d="M104 598H206" stroke="#ff7d5c"/><path d="M104 571H206" stroke="#ff7d5c"/><path d="M104 544H206" stroke="#b7aeb2"/><path d="M104 463H206" stroke="#7ddc9a"/><path d="M77 139C89 124 104 126 124 126H186C206 126 221 124 233 139" stroke="#7ddc9a"/><path d="M104 85H206" stroke="#7ddc9a"/><path d="M233 598H338" stroke="#ffc24d"/><path d="M233 571H338" stroke="#7cc8ff"/><path d="M233 544H338" stroke="#7cc8ff"/><path d="M233 490H338" stroke="#b7aeb2"/><path d="M233 463H338" stroke="#d5f5ff"/><path d="M233 436H338" stroke="#d5f5ff"/><path d="M233 409H338" stroke="#d5f5ff"/><path d="M233 220H338" stroke="#d5f5ff"/><path d="M233 193H338" stroke="#d5f5ff"/></g><text x="58" y="603" class="" text-anchor="end">5 V</text><text x="58" y="576" class="" text-anchor="end">5 V</text><text x="58" y="549" class="" text-anchor="end">GND</text><text x="58" y="468" class="" text-anchor="end">BCLK</text><text x="58" y="144" class="" text-anchor="end">LRCLK</text><text x="58" y="90" class="" text-anchor="end">DATA</text><circle cx="338" cy="598" r="7" fill="#ffc24d"/><text x="354" y="603" class="" text-anchor="start">VCC</text><circle cx="338" cy="571" r="7" fill="#7cc8ff"/><text x="354" y="576" class="" text-anchor="start">SDA</text><circle cx="338" cy="544" r="7" fill="#7cc8ff"/><text x="354" y="549" class="" text-anchor="start">SCL</text><circle cx="338" cy="490" r="7" fill="#b7aeb2"/><text x="354" y="495" class="" text-anchor="start">GND</text><circle cx="338" cy="463" r="7" fill="#d5f5ff"/><text x="354" y="468" class="" text-anchor="start">TRA</text><circle cx="338" cy="436" r="7" fill="#d5f5ff"/><text x="354" y="441" class="" text-anchor="start">TRB</text><circle cx="338" cy="409" r="7" fill="#d5f5ff"/><text x="354" y="414" class="" text-anchor="start">PUSH</text><circle cx="338" cy="220" r="7" fill="#d5f5ff"/><text x="354" y="225" class="" text-anchor="start">CONFIRM</text><circle cx="338" cy="193" r="7" fill="#d5f5ff"/><text x="354" y="198" class="" text-anchor="start">BACK</text><circle cx="77" cy="598" r="5" class="free"/><circle cx="104" cy="598" r="11" fill="#ff7d5c"/><text x="104" y="602.5" class="n" text-anchor="middle">2</text><circle cx="77" cy="571" r="5" class="free"/><circle cx="104" cy="571" r="11" fill="#ff7d5c"/><text x="104" y="575.5" class="n" text-anchor="middle">4</text><circle cx="77" cy="544" r="5" class="free"/><circle cx="104" cy="544" r="11" fill="#b7aeb2"/><text x="104" y="548.5" class="n" text-anchor="middle">6</text><circle cx="77" cy="517" r="5" class="free"/><circle cx="104" cy="517" r="5" class="free"/><circle cx="77" cy="490" r="5" class="free"/><circle cx="104" cy="490" r="5" class="free"/><circle cx="77" cy="463" r="5" class="free"/><circle cx="104" cy="463" r="11" fill="#7ddc9a"/><text x="104" y="467.5" class="n" text-anchor="middle">12</text><circle cx="77" cy="436" r="5" class="free"/><circle cx="104" cy="436" r="5" class="free"/><circle cx="77" cy="409" r="5" class="free"/><circle cx="104" cy="409" r="5" class="free"/><circle cx="77" cy="382" r="5" class="free"/><circle cx="104" cy="382" r="5" class="free"/><circle cx="77" cy="355" r="5" class="free"/><circle cx="104" cy="355" r="5" class="free"/><circle cx="77" cy="328" r="5" class="free"/><circle cx="104" cy="328" r="5" class="free"/><circle cx="77" cy="301" r="5" class="free"/><circle cx="104" cy="301" r="5" class="free"/><circle cx="77" cy="274" r="5" class="free"/><circle cx="104" cy="274" r="5" class="free"/><circle cx="77" cy="247" r="5" class="free"/><circle cx="104" cy="247" r="5" class="free"/><circle cx="77" cy="220" r="5" class="free"/><circle cx="104" cy="220" r="5" class="free"/><circle cx="77" cy="193" r="5" class="free"/><circle cx="104" cy="193" r="5" class="free"/><circle cx="77" cy="166" r="5" class="free"/><circle cx="104" cy="166" r="5" class="free"/><circle cx="77" cy="139" r="11" fill="#7ddc9a"/><text x="77" y="143.5" class="n" text-anchor="middle">35</text><circle cx="104" cy="139" r="5" class="free"/><circle cx="77" cy="112" r="5" class="free"/><circle cx="104" cy="112" r="5" class="free"/><circle cx="77" cy="85" r="5" class="free"/><circle cx="104" cy="85" r="11" fill="#7ddc9a"/><text x="104" y="89.5" class="n" text-anchor="middle">40</text><circle cx="233" cy="598" r="11" fill="#ffc24d"/><text x="233" y="602.5" class="n" text-anchor="middle">1</text><circle cx="206" cy="598" r="11" fill="#ff7d5c"/><text x="206" y="602.5" class="n" text-anchor="middle">2</text><circle cx="233" cy="571" r="11" fill="#7cc8ff"/><text x="233" y="575.5" class="n" text-anchor="middle">3</text><circle cx="206" cy="571" r="11" fill="#ff7d5c"/><text x="206" y="575.5" class="n" text-anchor="middle">4</text><circle cx="233" cy="544" r="11" fill="#7cc8ff"/><text x="233" y="548.5" class="n" text-anchor="middle">5</text><circle cx="206" cy="544" r="11" fill="#b7aeb2"/><text x="206" y="548.5" class="n" text-anchor="middle">6</text><circle cx="233" cy="517" r="5" class="free"/><circle cx="206" cy="517" r="5" class="free"/><circle cx="233" cy="490" r="11" fill="#b7aeb2"/><text x="233" y="494.5" class="n" text-anchor="middle">9</text><circle cx="206" cy="490" r="5" class="free"/><circle cx="233" cy="463" r="11" fill="#d5f5ff"/><text x="233" y="467.5" class="n" text-anchor="middle">11</text><circle cx="206" cy="463" r="11" fill="#7ddc9a"/><text x="206" y="467.5" class="n" text-anchor="middle">12</text><circle cx="233" cy="436" r="11" fill="#d5f5ff"/><text x="233" y="440.5" class="n" text-anchor="middle">13</text><circle cx="206" cy="436" r="5" class="free"/><circle cx="233" cy="409" r="11" fill="#d5f5ff"/><text x="233" y="413.5" class="n" text-anchor="middle">15</text><circle cx="206" cy="409" r="5" class="free"/><circle cx="233" cy="382" r="5" class="free"/><circle cx="206" cy="382" r="5" class="free"/><circle cx="233" cy="355" r="5" class="free"/><circle cx="206" cy="355" r="5" class="free"/><circle cx="233" cy="328" r="5" class="free"/><circle cx="206" cy="328" r="5" class="free"/><circle cx="233" cy="301" r="5" class="free"/><circle cx="206" cy="301" r="5" class="free"/><circle cx="233" cy="274" r="5" class="free"/><circle cx="206" cy="274" r="5" class="free"/><circle cx="233" cy="247" r="5" class="free"/><circle cx="206" cy="247" r="5" class="free"/><circle cx="233" cy="220" r="11" fill="#d5f5ff"/><text x="233" y="224.5" class="n" text-anchor="middle">29</text><circle cx="206" cy="220" r="5" class="free"/><circle cx="233" cy="193" r="11" fill="#d5f5ff"/><text x="233" y="197.5" class="n" text-anchor="middle">31</text><circle cx="206" cy="193" r="5" class="free"/><circle cx="233" cy="166" r="5" class="free"/><circle cx="206" cy="166" r="5" class="free"/><circle cx="233" cy="139" r="11" fill="#7ddc9a"/><text x="233" y="143.5" class="n" text-anchor="middle">35</text><circle cx="206" cy="139" r="5" class="free"/><circle cx="233" cy="112" r="5" class="free"/><circle cx="206" cy="112" r="5" class="free"/><circle cx="233" cy="85" r="5" class="free"/><circle cx="206" cy="85" r="11" fill="#7ddc9a"/><text x="206" y="89.5" class="n" text-anchor="middle">40</text></svg><figcaption>Looking down into the case, with its front towards you. Pin 1 is at the front.
+The DAC lies upside down, so its rows are the other way round.</figcaption></figure>
+<div><h3>Display module to the Pi</h3>
+<table class="pins"><thead><tr><th>Module</th><th>Pi pin</th><th>Signal</th></tr></thead><tbody>
+<tr><td><i style="--wire:#ffc24d"></i>VCC</td><td><b>1</b></td><td>3.3 V supply</td></tr>
+<tr><td><i style="--wire:#7cc8ff"></i>SDA</td><td><b>3</b></td><td>Display data, GPIO&nbsp;2</td></tr>
+<tr><td><i style="--wire:#7cc8ff"></i>SCL</td><td><b>5</b></td><td>Display clock, GPIO&nbsp;3</td></tr>
+<tr><td><i style="--wire:#b7aeb2"></i>GND</td><td><b>9</b></td><td>Ground</td></tr>
+<tr><td><i style="--wire:#d5f5ff"></i>TRA</td><td><b>11</b></td><td>Encoder A, GPIO&nbsp;17</td></tr>
+<tr><td><i style="--wire:#d5f5ff"></i>TRB</td><td><b>13</b></td><td>Encoder B, GPIO&nbsp;27</td></tr>
+<tr><td><i style="--wire:#d5f5ff"></i>PUSH</td><td><b>15</b></td><td>Pressing the knob, GPIO&nbsp;22</td></tr>
+<tr><td><i style="--wire:#d5f5ff"></i>CONFIRM</td><td><b>29</b></td><td>Confirm key, GPIO&nbsp;5</td></tr>
+<tr><td><i style="--wire:#d5f5ff"></i>BACK</td><td><b>31</b></td><td>Back key, GPIO&nbsp;6</td></tr></tbody></table>
+<p>Use 3.3 V for the module, never 5 V: its switches may be tied to its supply, and 5 V can damage the Pi’s inputs. Some
+modules shorten the names to PSH, CON and BAK. If the knob turns the wrong way there is a setting for it, so you need not swap
+A and B.</p>
+<h3>DAC to the Pi</h3>
+<table class="pins"><thead><tr><th>DAC pin</th><th>Pi pin</th><th>Signal</th></tr></thead><tbody>
+<tr><td><i style="--wire:#ff7d5c"></i>2</td><td><b>2</b></td><td>5 V supply</td></tr>
+<tr><td><i style="--wire:#ff7d5c"></i>4</td><td><b>4</b></td><td>5 V supply</td></tr>
+<tr><td><i style="--wire:#b7aeb2"></i>6</td><td><b>6</b></td><td>Ground</td></tr>
+<tr><td><i style="--wire:#7ddc9a"></i>12</td><td><b>12</b></td><td>I²S bit clock, GPIO&nbsp;18</td></tr>
+<tr><td><i style="--wire:#7ddc9a"></i>35</td><td><b>35</b></td><td>I²S left and right clock, GPIO&nbsp;19</td></tr>
+<tr><td><i style="--wire:#7ddc9a"></i>40</td><td><b>40</b></td><td>I²S data, GPIO&nbsp;21</td></tr></tbody></table>
+<p>If your DAC board also needs 3.3 V, add pin 17.</p></div></div>
+</div></section>
+
+<section class="part" id="power"><div class="wrap">
+<h2>Power and the computer</h2>
+<div class="two halves"><div>
+<div class="scroll"><table class="ports"><thead><tr><th>Splitter socket</th><th class="box">On the case</th><th>Goes to</th></tr></thead><tbody>
+<tr><td>POWER</td><td class="box">PWR, at the back</td><td>The USB-C power supply</td></tr>
+<tr><td>USB2 DATA</td><td class="box">HOST, at the back</td><td>Your computer or sampler. It carries data and no power, in either direction</td></tr>
+<tr><td>DATA POWER</td><td class="box">Inside</td><td>The Pi’s USB-C, with the short cable</td></tr></tbody></table></div>
+<p>Your mixers, instruments and keyboards go in the Pi’s USB-A sockets.<span class="box"> The DAC’s output, at the left side, goes to
+a line input of your mixer or active speakers. Start with them turned down.</span></p>
+<p>Connect the box straight to the computer or sampler, without a hub in between.</p></div>
+<div><h3>How much your USB gear can draw</h3><p>The splitter has no USB-PD, so the Pi 5 cannot tell what your supply can give and
+counts on 3 A. It then allows <b>600 mA for all four USB-A sockets together</b>. Gear with a supply of its own takes nothing from that. For the
+rest, use a powered hub.</p>
+<h3>The fan</h3><p>With a computer streaming, the Pi 5 ran at 79 to 81 °C without a fan and at 49 to 53 °C with one. It lowers its speed
+at 80 °C. The fan follows the temperature by itself.</p></div></div>
+<div class="two views box"><figure><img src="img/rear.webp" width="900" height="568" srcset="img/rear.webp 900w, ../case/rear.webp 1600w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render of the back of the box: network socket, four USB-A sockets, and the openings marked HOST and PWR"><figcaption>Back:
+USB and network from the Pi, HOST and PWR from the splitter</figcaption></figure>
+<figure><img src="img/side-audio.webp" width="900" height="528" srcset="img/side-audio.webp 900w, ../case/side-audio.webp 1600w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="Render of the left side of the box: the dark plate with the line output jack and two RCA sockets, marked LINE, R and L"><figcaption>Left
+side: the DAC’s line output, as a 3.5 mm jack and two RCAs</figcaption></figure></div>
+<details class="box"><summary>Going round the splitter</summary><p>To power the Pi directly, or if the splitter fails: unplug PWR and
+HOST, take off the side hatch, pull the short cable out of the Pi and plug your own in. The hatch with a notch closes around
+it. One cable then does everything: with a power supply there is no computer, and with a computer its port must be able to
+feed a Pi 5.</p></details>
+</div></section>
+
+<section class="part install" id="install"><div class="wrap">
+<h2>Install and first start</h2>
+<div class="two halves"><div><ol class="plain">
+<li><b>Power it</b> with the computer still unplugged, and wait for the Pi to join your network.</li>
+<li><b>Connect to it</b> from another computer: <code>ssh YOUR-USER@YOUR-PI.local</code>, with the names you chose in Imager.</li>
+<li><b>Run these commands.</b> It needs the Internet and may take several minutes.</li></ol>
+<div class="code"><pre><code id="commands">sudo apt update
+sudo apt install -y git
+git clone https://github.com/trak3r-os/rpi5-audioface.git
+cd rpi5-audioface
+<span class="box">sudo ./install.sh --hat --network</span><span class="hub">sudo ./install.sh</span>
+sudo reboot</code></pre><button id="copy">Copy</button></div>
+<p class="box"><code>--hat</code> sets up the DAC and the display. <code>--network</code> adds sound over the network; leave it out if you
+will not use it. The restart is what turns the DAC and the display on.</p>
+<p class="hub">Run it again with <code>--hat</code> when you add the DAC and the display.</p>
+<p>After the restart, connect again and check:</p>
+<pre><code>rpi-audiod doctor
+rpi-audiod status</code></pre>
+<p><code>doctor</code> prints one line for each thing it looks at.</p></div>
+<div class="box starts"><h3>What you should see</h3><ol>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIAAQMAAAAmA4z6AAAABlBMVEXV9f8CCQ0Vsv4VAAACT0lEQVR42u3dSY6DMBAF0PpR7n/l6oWBkFYidUsZEH5eQIZFnvRFxQZj0vXddikAAIAvt2tVqscmVbXu6ml9SHWqRQAAcEpAqntUgXUvAgCAWfoDd+1Pf/QtAgCAM9eBB8OAMVbo29Bhe9UiAAA4WR3orMf2/hjvqqRvQ4d9KUiLAADgZP2BruWY3x/7EQEAwOyAVLcIAAAAAAAApgEkIgAAmBKQrnX+0ON5RPsP153rBQAAp6sDIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYHpCkUlURAQDAtIDe5hSLAABgakBHBAAAAAAAALMCtvWIPtghyO33WgQAAEcCtAgAAObtD+TTNx/3vu6IAADA+gMiAAAAAAAAAAAAADju84xedPmgRQAA4PyACAAAAAAAAAAAAAAAAAAAAAAAAA4PuFZVqno82Gid9C8CAIDJ6sCoAONtf/wCgggAAAAAAAAAAAAAjjuf8I3N+gMAAAAAAADHAqSX6wXL1nlCAIA564AIAAAAAAAAAAAAAOYGWH8AAADA+QEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDLmCmwny2wvE+Ssdk+vW8RAQDAOQDXejKHINvTSN87xUAEAACHqAOdru1+w6dtf1diqjqVV6xkKAIAgOPMK86vf/6+uxt57Rlk2y7VQwQAACepA/1oqD/qwsNxQed1axqLAADgIID/HtXdEQEAwPnGBb2NAMar1K9xwf13/apegQgAANxvKAIAAAAAAAAAAACArwN+AOogexNYhncsAAAAAElFTkSuQmCC" width="1024" height="512" alt="Display: live screen with the input and output meters at rest, and the line No USB host"><p>The live screen, first of all. A fresh box is in
+<b>USB host only</b> mode, so it waits for a computer.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIAAQMAAAAmA4z6AAAABlBMVEXV9f8CCQ0Vsv4VAAAC7UlEQVR42u3dW27CMBAF0JmK/W95+uGEmIcoKWlxwolUigytjnSVwTZOnBXvPb4CAABgAEBm9k0Z+fBPUgQAAMcCnCKy2s9ylAgAAD6sDkyf8q0a5PQ852qQc2XI+TFieVUEAAAHqQNdRz+nU73rI1RkRVZraa8vr6YIAACOUQdq9fmc240gRAAAMM64YNVRIgAAOGIdqFwe2+/Lk721dO8qEQAAHASQ1g8AAAAAAAAAAAAAAAAAAHw84LT1OuF1R4kAAOD9gHjzPGGJAADg/d8XnKtBRlRk1D/3D0QAALAfQNVzbSIAANgpoHUERAAA8JmA0+OZg5zHCjVdcHTbNr1PBAAA+wZU5G2HoCK7tozIjLjTVtf3MREBAAAAAADAPscFL0wOZL30FYMIAABGAbzStc+X5hhFAAAAAAAAMMY6ouoXEVW3tuh8I8Lp5oTd84s24wIAgD0D1h1VIgAAAAAAADggwHVGAADmB8p1xwAA6oAIAAAAAAAAAGLawSgiM7M9xNx61Xm416H4qcMhAgCA0QGnmyFCbTtYKBEAAOyoDtz7KO/3N63losRp2dG8oOhR6chu05NlL9VlI1URAACMVAeqP+/PPYNlf9Oo+WSfzudnew5X72srEOdGEQAADNUfeHB214b3K2r/K0UAALCHccHlZ/p2kwY1lRsRAAAMVAeqH+9f7XBa3Wh+7hX0u6BWVj27Eqm9cdkw1bgAAGAIwFaf8r/+PyIAANjNuOBxEXjhhkYiAACwrlgEAAAAAAAAAAAAAGPMD1x8U3B3sP93wwcRAAAMMk94tXLwPycNRAAAMOb3BfPy4eevIhABAMBB6kDejgVWXEUgAgCAI9SBijfco0wEAABjAlIEAACf1x+4uF5gfv7bqwhEAACwM8C6ob95QgCAo88P/FQEIkoEAAAf3x8QAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAEQHf6bjCFtKQb68AAAAASUVORK5CYII=" width="1024" height="512" alt="Display: Audio mode, with All outputs, USB host only (in use) and DAC only"><p>To hear it through the DAC, open <b>System</b>, then <b>Audio
+mode</b>, and choose <b>All outputs</b>.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIAAQMAAAAmA4z6AAAABlBMVEXV9f8CCQ0Vsv4VAAADSElEQVR42u3d25KbMAwAUKnT//9l9QHMrZBsIO2azeFhJySGnBkNwvJiJyu+d/sVAAAAAAAAAAAAAAAAAAAA37z93n87IyIqMq4MHyyOzoiDUwkBAECngIyqGpLBW7aMw9MJAQBAr/2BOLx/n9pKCAAA7pkHWoe+Wrd+LBbmomG6wHNxweei0aOCQAgAAO4CGPrzrUqoihw6+du+ftXy051GaXwAAOCu/YHN/f7KCIEQAADcOQ9k7I7y5deOFQIAgB/RHzioGV5oVEIAAHBHQOYbv+fwZEIAANBpf6ByNc5fq6t43Nu0WX1aTxoJAQBAT4A895RAvu3pAiEAAAAAAAC45Tjh02eDhAAA4BPqAiEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4cYDMzHxllYE8eH3UaH65/R4hAADo5HnC+tfPE80LF5cQAAD0mQfmu3a1v9N+tjSRtV56cGyQbZmSWixNWIvjK6NyajHMUBrOJwQAAP3lgeFiny7RXF+xqwbzzX06IGv+fNF8cbKs0h8AAOg8D2xq+Xo2u3i/wfbdejiMIAQAAD3mgVq8ejJssN/g6F0hAAC4Sx6oaVrxuLBQ+7tqsBhPqIyqxdDCZnzhr9NGZc3nEAIAgJ817/i1kxknBADoty74P/mndQ6EAADAOiRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0MX8gjx57PxI8oUzCAEAQA/zC05PMZgOzNNfX0IAANAD4PxMo7aIwPk0ECkEAAAd9AfiyoTDYQVDIQAAuP/4QKzr/DqfN6o1SSEAALgpIKOqLlX7ma92MIQAAKDH9QkvVxpCAABw9zzQruWaqoR578s5Yv41k1yseTrtphAAAHQPaOVBjb9AVBUZr5QMQ3nQqoTMqKjIMaGsSgchAADouD/whq2EAADgtnlgf8Q/X08D+793JAQAAHfoD5y+u3+pZhACAIDeAXmxKCj/NwQAuHN/oMaRvFrlgsqMqPGzygfPIWet/hmQq5Qw7m3aCAEAwKc9V7wz7CAEAADfD6i8mAaujRuUEAAAfNK8472+g3nHAACd/L6hdUgAAOQBIQAA+GzAH5ug8RO3ClJvAAAAAElFTkSuQmCC" width="1024" height="512" alt="Display: Change mode? The sound stops briefly. Cancel, Change"><p>It asks before it does anything that stops the sound. Turn to
+<b>Change</b> and press.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIAAQMAAAAmA4z6AAAABlBMVEXV9f8CCQ0Vsv4VAAADiElEQVR42u3d25KqMBSE4dW7fP9X7n1BOIgxBAbKJf5eeBgd/aq6WCYxCXKEon5xnHVpfMK/+PAFAAAAjwi9O951ViFofQIRAACQAPD+aLcuLgNhEQEAAJ8HqNn6P6VF0HwTEQEAABn6BfUOvIkAAIDfqgOVr2xdVQhWb0wEAADkANSO+bMGB147IkQAAEDOfsF4eHoYMdBl3QKt2wREAADArwFKGVi0CogAAIA07YFFhyCuGSRUvc9BBAAAJKwD9ePXB497EwEAAF9TB0wEAADQHthozO8eOdRLb4AIAABIXgc09No933k9sL27ChABAAA3ANie+w06UAamNyACAAC+tV+wqAih3iaBysvXbxDz74ZEAADAV9WB6dC3ujoHKv9UfeHwi6GZRwQAQMY6MM0aaEwfcGgYSNjqEDReYK1eQAQAAOSoA+5dZzS09t+VAsVWFYjXdQtEAABAkvaAu9cdl23MXktBVxGovIIIAADI0i/YMzlgLgWdtYMIAADIDZAbGw1ocySgqwg0P4EIAABIUAfYpxQAAOoA+5YDAEAdIAIAAAAAAAAAAAAAAAAAAAAAQJkMICIAAOBXAY+IkHX2hkRlFUHHDREAAJAC4OHHwzJJUFKEQmc2EMouBLUbIgAAINO6Y8tlVlFrchERAABwzzrgqRDE8f2JiQAAgBu0B8pagwvPXVC7IQIAADLVATksW2e0Btx9QwQAANx1XrG6+xZEAAAAAAAAALDOiAgAAAAAAAAAAAAAAEj0e4GGjQc9bkI6zid0eXa8r8XJjUwEAADcqg6sL16dtcQRmkcTtHrcPyDx9I5EAABAToAqJyWrP+s/lYHhPhEAAJChPXBWC39fGRibE0QAAEAOgMt5iqTyhf++QdB+dlcZGN6HCAAASDU+4PjAbiREAABAynFCdffwiQAAgLsC3Bz/s4+PJfipmojzFwAAkLY9sKO7v7ckzCdUHZc1EgEAADnqQNf2hM/rka1j65PN/AEAANIB5APf6kQAAAAAAAAAAAAAAMDd+gVEAAAAAAAAAAAo84nbzYbGIyIAAODLAY8Yz1xCBAAA/HAdiIhp95FhUoAWfwlFWONyYzOvGACA29aBqVWwuNZ0Xc6AOP+VCAAAuGUd2BwUuGgxIhEAAJClDlTHB7zxmAgAALhNHbAiXK6fDntFhKdnPT8mAgAAbgVgHhEAAAAAAAAA4D/PkO8bB6fqOAAAAABJRU5ErkJggg==" width="1024" height="512" alt="Display: a cable drawn from Mixer to pHAT DAC, on"><p>In <b>Audio</b>, press a source and then an output. Now it plays.</p></li></ol></div>
+<div class="hub"><h3>With the computer</h3><p>Plug in the splitter’s USB2 DATA side. The computer lists an audio interface and MIDI ports
+called <b>rpi-audio</b>. Choose it in your music program: each device on the Pi has channels of its own.</p></div></div>
+</div></section>
+
+<section class="part" id="check"><div class="wrap">
+<h2>Check it, one thing at a time</h2>
+<div class="two halves"><div><ul class="ticks">
+<li><label><input type="checkbox" id="ok-power"><span><b>Power.</b> The Pi starts and stays on.</span></label></li>
+<li class="box"><label><input type="checkbox" id="ok-screen"><span><b>Display.</b> The live screen appears, all of it, inside the window.</span></label></li>
+<li class="box"><label><input type="checkbox" id="ok-knob"><span><b>Knob and keys.</b> Each click of the knob moves one place. Pressing it and CONFIRM
+do the same; BACK returns.</span></label></li>
+<li class="box"><label><input type="checkbox" id="ok-dac"><span><b>DAC.</b> With <b>All outputs</b>, a USB source connected to <b>pHAT DAC</b> is heard.</span></label></li>
+<li><label><input type="checkbox" id="ok-host"><span><b>Computer.</b> It lists <b>rpi-audio</b>, and a track set to the right channels records your
+gear.</span></label></li>
+<li><label><input type="checkbox" id="ok-heat"><span><b>Temperature.</b> <span class="box">After an hour, look at <b>System</b>, <b>Diagnostics</b>,
+<b>Machine</b>.</span><span class="hub">Run <code>cat /sys/class/thermal/thermal_zone0/temp</code> after an
+hour: it is in thousandths of a degree.</span> It should stay well below 80 °C.</span></label></li></ul>
+<p class="box">All ticked? Switch it off with <b>Power</b>, <b>Shut down</b>, wait until the green light on the Pi stops blinking,
+unplug it and go back to <a href="#step8">step 8</a> to close the box. Then look at the temperature once more: nobody has measured it
+with the lid on.</p></div>
+<div><h3>If something is wrong</h3>
+<details class="box"><summary>The display stays dark</summary><p>Unplug everything first. Check 3.3 V and ground at the module, then SDA on
+pin 3 and SCL on pin 5. The display has to be an SH1106 at address 0x3C. If it still stays dark, run the test from the
+folder you installed from:</p><pre><code>sudo systemctl stop rpi-audio-ui
+sudo python3 tools/oled-test.py --hold 5
+sudo systemctl start rpi-audio-ui</code></pre></details>
+<details class="box"><summary>The knob turns the wrong way</summary><p>Turn on <b>System</b>, <b>Display</b>, <b>Knob reversed</b>. No need to
+touch the wires.</p></details>
+<details class="box"><summary>A key does nothing</summary><p>The first touch only wakes a dark screen. Then check pins 15, 29 and 31 and
+ground. This prints every turn and press for 20 seconds:</p><pre><code>sudo systemctl stop rpi-audio-ui
+sudo python3 tools/panel-test.py --seconds 20
+sudo systemctl start rpi-audio-ui</code></pre></details>
+<details class="box"><summary>No sound from the DAC</summary><p>Press the knob: if something stops the sound, it opens on <b>Check</b>, which
+says what and how to fix it. If the DAC is not listed by <code>aplay -l</code> as <code>sndrpihifiberry</code>, look at its six
+wires and restart.</p></details>
+<details><summary>The computer does not see it</summary><p>Try another cable at HOST: a cable that only charges is the usual reason. Check that
+the short cable goes from DATA POWER to the Pi’s USB-C, not to a USB-A socket, and that there is no hub on the way to
+the computer.</p></details>
+<details><summary>A device does not start</summary><p>Older and simpler USB gear shares a small allowance on each socket.
+<span class="box"><b>Check</b> says <b>USB port full</b> when it runs out.</span> Move the device to another USB-A socket, without a hub.</p></details>
+<details><summary>Clicks, or sound that breaks up</summary><p>Look at the temperature first, then at the power: <code>vcgencmd
+get_throttled</code> says <code>0x0</code> when neither has been a problem.</p></details>
+<p>The <a href="../manual/index.html#11-if-something-is-not-working">guide</a> goes through every message of the display.</p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>The case and everything else here are free software under the GPL-3.0-or-later licence. Print it, change it,
+share your changes.</p><ul><li><a href="../index.html">Front page</a></li><li><a href="../manual/index.html">User guide</a></li>
+<li><a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/hardware/enclosure/README.md">Case notes</a></li><li><a href="https://github.com/trak3r-os/rpi5-audioface/issues">Issues</a></li></ul></div></footer>
+<script>// What is ticked and what is being built stay in this browser.
+{
+const KEY = "rpi-audio-build";
+const root = document.documentElement, $ = id => document.getElementById(id);
+const boxes = [...document.querySelectorAll("input[type=checkbox]")], kinds = [...document.querySelectorAll("[name=kind]")];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { }
+const ticked = new Set(saved.ticked);
+
+function count() {
+  // The parts that carry a label ("optional") are not missed.
+  const parts = boxes.filter(b => b.id.startsWith("bom-") && b.offsetParent && !b.parentNode.querySelector("i"));
+  const have = parts.filter(b => b.checked).length;
+  $("count").textContent = have === parts.length ? "You have all you need" : `${have} of ${parts.length} needed parts`;
+  $("clear").hidden = !boxes.some(b => b.checked);
+}
+
+function keep() {
+  try { localStorage.setItem(KEY, JSON.stringify({kind: root.dataset.kind, ticked: boxes.filter(b => b.checked).map(b => b.id)})); }
+  catch { }
+  count();
+}
+
+function choose(kind) {
+  root.dataset.kind = kind;
+  kinds.forEach(k => k.checked = k.value === kind);
+}
+
+boxes.forEach(b => { b.checked = ticked.has(b.id); b.onchange = keep; });
+kinds.forEach(k => k.onchange = () => { choose(k.value); keep(); });
+choose(location.search === "?hub" || saved.kind === "hub" ? "hub" : "box");
+$("kind").hidden = false;
+count();
+$("clear").onclick = () => {
+  boxes.forEach(b => b.checked = false);
+  keep();
+  $("kind").querySelector(":checked").focus();
+};
+addEventListener("storage", e => { if (e.key === KEY) location.reload(); });
+
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("commands").innerText.trim() + "\n");
+    $("copy").textContent = "Copied";
+  } catch { getSelection().selectAllChildren($("commands")); }
+};
+
+// On paper there is nothing to open.
+let closed = [];
+addEventListener("beforeprint", () => {
+  closed = [...document.querySelectorAll("details:not([open])")];
+  closed.forEach(d => d.open = true);
+});
+addEventListener("afterprint", () => closed.forEach(d => d.open = false));
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+</script>
+</body></html>

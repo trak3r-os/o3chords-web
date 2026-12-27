@@ -404,7 +404,7 @@ function start() {
 function loadTrack(n) {
   const resume = !audio.paused;
   track = (n+tracks.length)%tracks.length;
-  audio.src = 'art/track'+track+'.mp3';
+  audio.src = '../art/track'+track+'.mp3';
   $('#trackTitle').textContent = tracks[track];
   $('#counter').textContent = '0'+(track+1)+' — 03';
   $('#peaks').replaceChildren(...waves[track].map(value=>{

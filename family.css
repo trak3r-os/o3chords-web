@@ -1,0 +1,14 @@
+/* The strip above every page of o3chords.com: it joins the three projects. Nothing here touches the page below it. */
+.family{all:initial;display:block;background:#17151f;color:#fff3d8;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative;z-index:9}
+.family *{all:unset;box-sizing:border-box}
+.family ul{display:flex;align-items:stretch;width:min(88%,1330px);margin:auto}
+.family li{display:block}
+.family a{display:flex;align-items:center;height:44px;padding:0 16px;cursor:pointer;color:#fff3d8;box-shadow:inset 0 0 0 #fff}
+.family li:first-child{margin-right:auto}
+.family li:first-child a{padding-left:0;gap:10px}
+.family i{display:block;width:26px;height:12px;transform:skew(-24deg);background:linear-gradient(90deg,#ff5025 0 28%,transparent 0 36%,#ffb900 0 64%,transparent 0 72%,#02968c 0)}
+.family a:hover{color:#ffb900}
+.family a:focus-visible{outline:2px solid #ffb900;outline-offset:-2px}
+.family a[aria-current]{box-shadow:inset 0 -4px var(--mark,#ffb900)}
+@media(max-width:560px){.family ul{width:100%}.family{font-size:14px}.family a{padding:0 11px}.family li:first-child a{padding-left:16px}.family b{display:none}}
+@media print{.family{display:none}}

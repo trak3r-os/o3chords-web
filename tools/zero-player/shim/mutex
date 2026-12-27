@@ -1,0 +1,12 @@
+// One thread in the browser: a mutex has nothing to do.
+#pragma once
+#include_next <mutex>
+#if !_LIBCPP_HAS_THREADS
+namespace std {
+struct mutex {
+    void lock() {}
+    void unlock() {}
+    bool try_lock() { return true; }
+};
+} // namespace std
+#endif

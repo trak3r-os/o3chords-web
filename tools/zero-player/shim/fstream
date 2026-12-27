@@ -1,0 +1,22 @@
+// The toolchain's libc++ declares the file streams but has none for WASI. The
+// firmware reads whole small text files with std::ifstream; this one reads the
+// file with stdio when it is opened.
+#pragma once
+#include_next <fstream>
+#include <cstdio>
+#include <sstream>
+#include <string>
+namespace std {
+template <> class basic_ifstream<char, char_traits<char>> : public istringstream {
+public:
+    explicit basic_ifstream(const string& path) {
+        FILE* f = fopen(path.c_str(), "rb");
+        if (!f) { setstate(ios::failbit); return; }
+        string text;
+        char block[2048];
+        for (size_t n; (n = fread(block, 1, sizeof(block), f)) > 0;) text.append(block, n);
+        fclose(f);
+        str(text);
+    }
+};
+} // namespace std

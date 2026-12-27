@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rpi-audio user guide</title>
+<meta name="description" content="How to connect, use, fix and build an rpi-audio hub, with a picture of every screen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b3123f'/><circle cx='16' cy='16' r='10' fill='%23f7edf0'/><path d='M16 8v6' stroke='%23b3123f' stroke-width='3'/></svg>">
+<link rel="canonical" href="https://o3chords.com/rpi-audio/manual/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="o3chords.com">
+<meta property="og:title" content="rpi-audio user guide">
+<meta property="og:description" content="How to connect, use, fix and build an rpi-audio hub, with a picture of every screen.">
+<meta property="og:url" content="https://o3chords.com/rpi-audio/manual/">
+<meta property="og:image" content="https://o3chords.com/rpi-audio/media/overview.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="The rpi-audio front panel, with its display and knob">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../family.css">
+<style>@font-face { font-family:"Titillium Web"; font-weight:400; font-display:swap; src:url(../fonts/TitilliumWeb-Regular.ttf); }
+@font-face { font-family:"Titillium Web"; font-weight:600; font-display:swap; src:url(../fonts/TitilliumWeb-SemiBold.ttf); }
+/* The look of the project's three pages: docs/index.html, docs/manual/ and docs/build/ (tools/build-manual.py). */
+:root { color-scheme:light dark; --paper:light-dark(#ffffff,#160c10); --ink:light-dark(#1c1115,#f5ecef);
+ --quiet:light-dark(#66535a,#bda8af); --tint:light-dark(#f7edf0,#24151b); --line:light-dark(#e6d5da,#402a32);
+ --link:light-dark(#a50f39,#ff8fab); --berry:light-dark(#b3123f,#8f0f34); --night:#140a0e; --ice:#d5f5ff; }
+:root[data-theme=light] { color-scheme:light; }
+:root[data-theme=dark] { color-scheme:dark; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--ink); overflow-x:clip;
+ font:17px/1.6 "Titillium Web",system-ui,-apple-system,"Segoe UI",sans-serif; }
+h1,h2,h3 { font-weight:600; line-height:1.12; text-wrap:balance; margin:0; }
+a { color:var(--link); text-underline-offset:3px; }
+button { font:inherit; color:inherit; cursor:pointer; }
+:focus-visible { outline:3px solid var(--ice); outline-offset:3px; }
+main :focus-visible, .bar :focus-visible { outline-color:light-dark(#1c1115,#d5f5ff); }
+code { font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+pre { overflow-x:auto; margin:0; padding:18px 20px; border-radius:10px; background:var(--night); color:#f7eef1;
+ font-size:15px; line-height:1.6; }
+pre code { overflow-wrap:normal; }
+.wrap { width:min(1240px,100% - 40px); margin-inline:auto; }
+.unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.bar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar .wrap { display:flex; align-items:center; gap:4px 26px; min-height:60px; }
+.bar a { color:inherit; text-decoration:none; padding:10px 0; }
+.bar a:hover { text-decoration:underline; }
+.bar .name { font-size:22px; font-weight:600; margin-right:auto; }
+footer { background:var(--berry); color:#fff; padding:44px 0 52px; }
+footer a { color:#fff; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:14px 48px; justify-content:space-between; }
+footer p { margin:0; max-width:62ch; }
+footer ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+section.part { padding:clamp(48px,7vw,92px) 0; }
+.part h2 { font-size:clamp(30px,3.4vw,42px); }
+.part .intro { max-width:62ch; margin:14px 0 30px; font-size:19px; }
+.go { display:flex; flex-wrap:wrap; gap:12px; margin:0; }
+.go a { display:inline-flex; align-items:center; min-height:48px; padding:0 22px; border-radius:8px; font-weight:600;
+ text-decoration:none; background:#fff; color:#8d0c30; }
+.go a + a { background:none; color:#fff; box-shadow:inset 0 0 0 2px #fff; }
+.go.dark a { background:var(--berry); color:#fff; }
+.go.dark a + a { background:none; color:var(--link); box-shadow:inset 0 0 0 2px currentColor; }
+.go a:hover { text-decoration:underline; }
+figure { margin:0; }
+figure img { display:block; width:100%; height:auto; }
+figcaption { margin-top:12px; color:var(--quiet); font-size:15px; line-height:1.4; }
+@media (max-width:600px) { .wrap { width:calc(100% - 32px); } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { .bar,footer { display:none; } }
+.band { background:var(--berry); color:#fff; padding:clamp(30px,5vw,60px) 0; }
+.band h1 { font-size:clamp(36px,4.6vw,56px); }
+.band p { font-size:clamp(18px,1.6vw,21px); margin:14px 0 22px; max-width:46em; }
+.find { position:relative; max-width:560px; }
+.find input { width:100%; min-height:52px; padding:0 18px; border:0; border-radius:8px; font:inherit; font-size:18px;
+ background:#fff; color:#1c1115; }
+.find input::placeholder { color:#66535a; }
+#found { position:absolute; z-index:4; inset-inline:0; top:58px; margin:0; padding:6px; list-style:none; border-radius:10px;
+ max-height:60vh; overflow-y:auto; background:light-dark(#fff,#24151b); color:var(--ink); box-shadow:0 18px 40px -12px #000a; }
+#found a { display:block; padding:10px 12px; border-radius:6px; color:inherit; text-decoration:none; line-height:1.35; }
+#found a:hover, #found a:focus { background:light-dark(#f7edf0,#402a32); }
+#found b { display:block; font-weight:600; }
+#found span { color:var(--quiet); font-size:15px; }
+#found p { margin:0; padding:12px; font-size:16px; }
+.layout { display:grid; grid-template-columns:250px minmax(0,1fr); gap:clamp(28px,5vw,72px); padding:34px 0 90px; }
+nav.chapters { position:sticky; top:76px; align-self:start; max-height:calc(100vh - 96px); overflow-y:auto; font-size:16px;
+ line-height:1.35; }
+.chapters a { display:block; padding:7px 12px; border-radius:6px; color:inherit; text-decoration:none; }
+.chapters a:hover { background:var(--tint); }
+.chapters a[aria-current] { background:var(--berry); color:#fff; }
+details.chapters { display:none; }
+.text h2 { margin:72px 0 18px; font-size:clamp(27px,3vw,36px); }
+.text h3 { margin:40px 0 10px; font-size:22px; }
+.text p, .text li { max-width:74ch; }
+.text p:has(img) { max-width:none; }
+.text li { margin:6px 0; }
+.text > :first-child { margin-top:0; }
+.text img { display:block; width:100%; height:auto; margin:26px 0; border-radius:10px; }
+.text blockquote { margin:24px 0; padding:4px 22px; border-radius:10px; background:var(--tint); }
+.text table { display:block; overflow-x:auto; border-collapse:collapse; margin:22px 0; font-size:16px; line-height:1.45; }
+.text th, .text td { text-align:start; vertical-align:top; padding:11px 18px 11px 0; border-bottom:1px solid var(--line);
+ min-width:7em; }
+.text th { font-weight:600; border-bottom:2px solid var(--ink); }
+.text :not(pre) > code { padding:2px 5px; border-radius:4px; background:var(--tint); }
+.text pre { margin:20px 0; }
+:target { scroll-margin-top:76px; }
+@media (max-width:900px) {
+ .layout { grid-template-columns:minmax(0,1fr); padding-top:20px; }
+ nav.chapters { display:none; }
+ details.chapters { display:block; margin-bottom:26px; padding:4px 14px; border-radius:10px; background:var(--tint); }
+ details.chapters summary { padding:12px 0; font-weight:600; cursor:pointer; }
+ details.chapters a { padding:10px 0; }
+}
+@media print { nav.chapters, details.chapters, .find { display:none; } .layout { display:block; }
+ .band { background:none; color:#000; } .text h2 { break-before:page; } .text img, .text table { break-inside:avoid; } }
+</style></head><body>
+<nav class="family" style="--mark:#f0446f" aria-label="Projects"><ul><li><a href="../../"><i></i><b>o3chords.com</b></a></li>
+<li><a href="../../o3chords/">o3Chords</a></li>
+<li><a href="../../rpi-audio/" aria-current="true">rpi-audio</a></li>
+<li><a href="../../zero-synth/">zero-synth</a></li></ul></nav>
+<header class="bar"><div class="wrap"><a class="name" href="../index.html">rpi-audio</a>
+<a href="../index.html#panel">Try the display</a><a href="../build/index.html">Build</a><a href="https://github.com/trak3r-os/rpi5-audioface">GitHub</a></div></header>
+<div class="band"><div class="wrap"><h1>User guide</h1>
+<p>Connect your gear, choose where the sound goes, and check that it is working.</p>
+<div class="find" id="finder" hidden><label class="unseen" for="find">Find in the guide</label>
+<input id="find" type="search" autocomplete="off" placeholder="Find in the guide: mute, WiFi, no sound…">
+<ul id="found" hidden></ul></div></div></div>
+<div class="wrap layout"><nav class="chapters" aria-label="Chapters"><a href="#1-what-the-box-does">1. What the box does</a>
+<a href="#2-connect-the-cables">2. Connect the cables</a>
+<a href="#3-use-the-controls">3. Use the controls</a>
+<a href="#4-read-the-live-screen">4. Read the live screen</a>
+<a href="#5-see-devices-and-host-channels">5. See devices and host channels</a>
+<a href="#6-record-over-usb">6. Record over USB</a>
+<a href="#7-listen-through-the-phat">7. Listen through the pHAT</a>
+<a href="#8-levels-mute-and-midi">8. Levels, mute and MIDI</a>
+<a href="#9-save-and-load-scenes">9. Save and load scenes</a>
+<a href="#10-display-clock-and-wifi">10. Display, clock and WiFi</a>
+<a href="#11-if-something-is-not-working">11. If something is not working</a>
+<a href="#12-network-audio">12. Network audio</a>
+<a href="#13-menu-reference">13. Menu reference</a>
+<a href="#14-administrator-notes">14. Administrator notes</a>
+<a href="#15-wiring-and-plain-language-glossary">15. Wiring and plain-language glossary</a>
+<a href="#16-build-your-own-device">16. Build your own device</a></nav>
+<main class="text"><details class="chapters"><summary>Chapters</summary><a href="#1-what-the-box-does">1. What the box does</a>
+<a href="#2-connect-the-cables">2. Connect the cables</a>
+<a href="#3-use-the-controls">3. Use the controls</a>
+<a href="#4-read-the-live-screen">4. Read the live screen</a>
+<a href="#5-see-devices-and-host-channels">5. See devices and host channels</a>
+<a href="#6-record-over-usb">6. Record over USB</a>
+<a href="#7-listen-through-the-phat">7. Listen through the pHAT</a>
+<a href="#8-levels-mute-and-midi">8. Levels, mute and MIDI</a>
+<a href="#9-save-and-load-scenes">9. Save and load scenes</a>
+<a href="#10-display-clock-and-wifi">10. Display, clock and WiFi</a>
+<a href="#11-if-something-is-not-working">11. If something is not working</a>
+<a href="#12-network-audio">12. Network audio</a>
+<a href="#13-menu-reference">13. Menu reference</a>
+<a href="#14-administrator-notes">14. Administrator notes</a>
+<a href="#15-wiring-and-plain-language-glossary">15. Wiring and plain-language glossary</a>
+<a href="#16-build-your-own-device">16. Build your own device</a></details>
+<p>Edition: 27 December 2026 · Raspberry Pi 5 (a Pi 4 also works), pHAT DAC, OLED and rotary encoder.</p>
+
+<p>The screen images are generated by the actual display renderer using example data. Names and channel numbers may differ on your equipment. Connection drawings are diagrams, not photographs of the assembled board.</p>
+<blockquote>
+<p><strong>Start here:</strong> to record on a computer or sampler, use <a href="#6-record-over-usb">Record over USB</a>. To listen without a computer, use <a href="#7-listen-through-the-phat">Listen through the pHAT</a>. To listen here and also send to USB or the network, choose <strong>System → Audio mode → All outputs</strong>. Something is silent? Open <strong>Check</strong>: see <a href="#11-if-something-is-not-working">If something is not working</a>.</p>
+</blockquote>
+<p>Building the hardware yourself? The <a href="../build/index.html">build guide</a> goes step by step, with a printed case and a picture of each step. <a href="#16-build-your-own-device">Chapter 16</a> has the reference: what each part must do, and how to build without that case.</p>
+<p><img alt="USB, local and network listening" src="img/01-uses.png" width="1440" height="880" loading="lazy" /></p>
+<h2 id="1-what-the-box-does">1. What the box does</h2>
+<p>The Pi brings audio and MIDI devices together. You might connect a guitar processor, a mixer and a keyboard, then choose where their signals go.</p>
+<p>There are three audio modes. Choose one in <strong>System → Audio mode</strong>; changing it asks first, because the sound stops briefly.</p>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Choose on the screen</th>
+<th>Command-line name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listen here and send to USB and/or the network together</td>
+<td><strong>All outputs</strong></td>
+<td><code>hub</code></td>
+</tr>
+<tr>
+<td>Use only the USB host, with its clock and channel plan</td>
+<td><strong>USB host only</strong> (fresh-install default)</td>
+<td><code>host</code></td>
+</tr>
+<tr>
+<td>Use the local DAC without the USB audio bridge</td>
+<td><strong>DAC only</strong></td>
+<td><code>standalone</code></td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this guide also calls <strong>All outputs</strong> by its other name, <strong>Hub</strong>.</p>
+<p><strong>Host</strong> means the computer or sampler using the Pi as its USB audio interface. A <strong>source</strong> produces a signal; an <strong>output</strong> receives it. A <strong>connection</strong> (or route) joins the two. Audio and MIDI connections are separate.</p>
+<p>In Hub mode the pHAT provides a continuous 48 kHz engine. USB and network adapters join that engine independently. Disconnecting the USB host leaves local listening running. The 26-channel link between the USB host and that engine goes through a bridge that follows the host's sample rate; see <a href="#the-usb-host-bridge-and-latency">the USB host bridge</a>. There are two stereo network output choices: standard RTP/PCM with an SDP description, and Ableton Link Audio. Both start disabled.</p>
+<p>Network audio is <strong>send-only</strong> in this implementation. Full AES67, Dante, network input and SonoBus/AOO adapters are not implemented. See <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/OUTPUTS.md">implementation details</a> and <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/NETWORK_RESEARCH.md">project research</a>.</p>
+<blockquote>
+<p>A WiFi connection allows administration and clock synchronization. It does not turn on network audio. Seeing <strong>pHAT DAC</strong> in <strong>Check → Devices</strong> means the card is detected; it does not mean that audio is connected to it.</p>
+</blockquote>
+<h2 id="2-connect-the-cables">2. Connect the cables</h2>
+<p><img alt="Cabling for a USB host and a standalone setup" src="img/02-connections.png" width="1440" height="680" loading="lazy" /></p>
+<ol>
+<li>Connect your audio and MIDI devices to the Pi's large rectangular <strong>USB-A</strong> sockets.</li>
+<li>Power the Pi using a suitable supply. The tested host setup uses a USB-C power/data splitter.</li>
+<li>For host operation, connect the splitter's data side to the computer or Force.</li>
+<li>For pHAT listening, connect its <strong>line output</strong> to a line input on an amplifier, mixer or powered speakers. It does not drive passive speakers directly.</li>
+<li>Turn the system on and wait for the live screen (two meters).</li>
+</ol>
+<p>On the splitter used in this project, the supply connects to <strong>POWER</strong>, <strong>DATA POWER</strong> connects to the Pi, and <strong>USB2 DATA</strong> connects to the host. On the printed case, POWER is the opening marked <strong>PWR</strong> and USB2 DATA the one marked <strong>HOST</strong>; the third is inside. Other splitters may use different labels and wiring.</p>
+<p>Turn the Pi off before moving GPIO or display wires. The wiring appendix identifies the pins used by this particular assembly.</p>
+<p>Ethernet connects the Pi to a router or switch by cable; WiFi is wireless. Both may be connected. An IP address is not an audio destination by itself.</p>
+<h2 id="3-use-the-controls">3. Use the controls</h2>
+<p><img alt="Encoder and buttons" src="img/03-controls.png" width="1440" height="470" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn the knob (encoder)</td>
+<td>Moves through what is on the screen; on a level page, changes the level</td>
+</tr>
+<tr>
+<td>Press the knob (PUSH), or the CONFIRM button</td>
+<td>Opens or does what is highlighted</td>
+</tr>
+<tr>
+<td>BACK button</td>
+<td>Goes back one screen. It never changes the sound</td>
+</tr>
+</tbody>
+</table>
+<p>The display rests on the <strong>live screen</strong>. To do anything:</p>
+<ol>
+<li>Turn or press. <strong>Home</strong> opens. This first touch changes nothing.</li>
+<li>Turn to one of the seven places, then press.</li>
+<li>Press BACK to go back.</li>
+</ol>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/05-connections.png"><img alt="Home and the list of audio sources" src="img/05-connections.png" width="1440" height="450" loading="lazy" /></picture></p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audio</strong></td>
+<td>Connect sources to outputs</td>
+</tr>
+<tr>
+<td><strong>Levels</strong></td>
+<td>Level and mute of every input and output</td>
+</tr>
+<tr>
+<td><strong>Scenes</strong></td>
+<td>Save or load the whole setup</td>
+</tr>
+<tr>
+<td><strong>MIDI</strong></td>
+<td>Connect MIDI devices</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>What is wrong and how to fix it</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>Network, USB host, audio mode, display, diagnostics</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>Shut down or restart</td>
+</tr>
+</tbody>
+</table>
+<p>Each place on Home has one line under it with its current state, such as <strong>5 active</strong> or <strong>Nothing muted</strong>. Home goes round: after <strong>Power</strong> comes <strong>Audio</strong> again.</p>
+<p>If the screen was dark or showing its screensaver, the <strong>first touch only wakes it</strong>. After five minutes without a touch, or once it has gone dark, the display is back on the live screen. Long names scroll when highlighted.</p>
+<p><strong>Messages</strong> appear over the lower half of the screen. "Done" messages go away after two seconds, plug and unplug messages after three. An error stays until you touch a control, and that touch only closes it. An hourglass in the corner means a command is still running. A change is shown at once and confirmed within a couple of seconds; if it is refused, the screen goes back to what is really set.</p>
+<p>Anything that replaces, deletes or interrupts asks first, with two buttons.</p>
+<p>If CONFIRM does not respond, check the button and its wiring. The current default is GPIO 5; older notes using GPIO 23 describe an earlier wiring arrangement.</p>
+<h3 id="shut-down-or-restart">Shut down or restart</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/23-power.png"><img alt="Power menu and the confirmation with Cancel highlighted" src="img/23-power.png" width="1440" height="450" loading="lazy" /></picture></p>
+<ol>
+<li>On <strong>Home</strong>, turn to <strong>Power</strong> and press.</li>
+<li>Choose <strong>Shut down</strong> or <strong>Restart</strong>.</li>
+<li>The question starts on <strong>Cancel</strong>. Turn to the other button and press. BACK cancels.</li>
+</ol>
+<p>Both actions stop audio. Shut down lets Linux stop services and finish filesystem writes. Wait for the Pi to finish halting before unplugging; watch the Pi's activity LED rather than treating the OLED going dark as confirmation. The display service stops before all shutdown work ends. Restart boots the Pi again and keeps saved settings; leave power connected. Restart is not a factory reset.</p>
+<p>The <a href="https://magazines-static.raspberrypi.org/books/full_pdfs/000/000/026/original/000_RPi_BeginnersGuide_DIGITAL.pdf">official Raspberry Pi Beginner's Guide</a> describes waiting for the flashing green activity light to go off before disconnecting the supply after shutdown. A dark OLED by itself is not that signal.</p>
+<p>After you confirm, more turns and presses do nothing. If it fails, the screen shows an error and BACK returns to <strong>Power</strong>. Avoid unplugging a running Pi, since interrupting SD-card writes can corrupt its filesystem.</p>
+<h2 id="4-read-the-live-screen">4. Read the live screen</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/04-overview.png"><img alt="The live screen without a host and with a host playing" src="img/04-overview.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p>From top to bottom:</p>
+<ol>
+<li><strong>The loaded scene.</strong> With no scene, it shows the audio mode: <strong>Audio hub</strong>, <strong>USB audio</strong> or <strong>DAC only</strong>.</li>
+<li><strong>IN and OUT meters</strong>, with the peak in dBFS.</li>
+<li><strong>One line about the host</strong>, or, if something stops the sound, what it is. A warning triangle means that something connected is silent now: turn or press, and Home opens on <strong>Check</strong>.</li>
+<li><strong>The sample rate</strong>, on the right, when there is room.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Meter reading</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--</code></td>
+<td>No audio measurement is available</td>
+</tr>
+<tr>
+<td><code>-inf</code></td>
+<td>Digital silence was actually measured</td>
+</tr>
+<tr>
+<td>A number such as <code>-12</code></td>
+<td>A measured peak in dBFS; closer to zero means louder</td>
+</tr>
+<tr>
+<td><code>CLIP</code></td>
+<td>The peak reaches or exceeds digital full scale; lower the source or mix level</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Bottom line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No USB host</strong></td>
+<td>No computer or sampler is connected</td>
+</tr>
+<tr>
+<td><strong>Host starting</strong></td>
+<td>The connection is not ready yet</td>
+</tr>
+<tr>
+<td><strong>Host audio off</strong></td>
+<td>Connected, but the host is not using the sound</td>
+</tr>
+<tr>
+<td><strong>Host audio on</strong></td>
+<td>Sound is flowing to or from the host</td>
+</tr>
+<tr>
+<td><strong>Host gets silence</strong></td>
+<td>The Pi is sending silence to the host</td>
+</tr>
+<tr>
+<td><strong>Host asleep</strong></td>
+<td>The host has suspended the connection</td>
+</tr>
+<tr>
+<td><strong>Host unknown</strong></td>
+<td>The connection state could not be read</td>
+</tr>
+<tr>
+<td><strong>Not used</strong></td>
+<td><strong>DAC only</strong> mode</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>All outputs</strong> and <strong>DAC only</strong>, IN is what the devices send and OUT is what plays on the outputs. In <strong>USB host only</strong>, IN goes from the Pi to the host and OUT comes from the host to the Pi. Each meter shows the highest peak in its group, not one particular device.</p>
+<p>Meters fall smoothly, hold the peak mark briefly and keep <strong>CLIP</strong> for 1.5 seconds. Seeing <code>--</code> with no active audio engine is normal. The Pi reads real JACK samples only while a screen with meters is visible and awake; it never starts an audio server to obtain a meter reading. The pictures use example data.</p>
+<h2 id="5-see-devices-and-host-channels">5. See devices and host channels</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/06-mappings.png"><img alt="The device list and the host channel list" src="img/06-mappings.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p><strong>What is plugged in:</strong> open <strong>Check → Devices</strong>. Each device says <strong>on</strong>, <strong>idle</strong> or <strong>stopped</strong>; one that is not plugged in but still has connections says <strong>unplugged</strong>. Press a device for its page:</p>
+<ul>
+<li><strong>Kind</strong> and <strong>State</strong>: what it does (audio in, audio out, MIDI) and whether it runs.</li>
+<li><strong>Input stopped</strong> / <strong>Output stopped</strong>: why it cannot start, when that happens.</li>
+<li><strong>Sends</strong> and <strong>Plays</strong>: channels and sample rate.</li>
+<li><strong>To host</strong> and <strong>From host</strong>: which host channels it uses. <strong>no</strong> means none are connected; <strong>no free channels</strong> means the host has none left.</li>
+<li><strong>MIDI port 1 … host cable 2</strong>: the host's MIDI port for it.</li>
+<li><strong>USB port</strong>, <strong>USB speed</strong> and load, then its <strong>ID</strong>.</li>
+</ul>
+<h3 id="what-the-host-sees">What the host sees</h3>
+<p>The host only sees numbers: "Input 7", "rpi-audio MIDI 3". USB cannot carry the names of the devices behind them. <strong>System → USB host → Channels</strong> lists what is behind each number:</p>
+<pre><code>In 1-2      reserved
+In 3-4      Tracker 1-2
+In 5-10     free
+In 11-12    Mixer
+Out 1-2     Mixer
+MIDI 1      remote control
+MIDI 2      Tracker
+MIDI 3-8    free
+</code></pre>
+<p><strong>In</strong> and <strong>Out</strong> are seen from the host. A <code>+</code> between two names means that their sound is mixed on that pair. <strong>(unplugged)</strong> marks a device that keeps its place while it is away. A similar list, with channel names, comes from <code>rpi-audiod map</code> on the Pi.</p>
+<p>A <strong>virtual MIDI cable is not a musical MIDI channel</strong>. Cable 2 may still carry MIDI channels 1–16. Audio blocks are remembered so a returning device can keep its host channels. If you change a device's USB mode or channel count, check its page and the host's track inputs again.</p>
+<h2 id="6-record-over-usb">6. Record over USB</h2>
+<p><img alt="Audio to the host and return audio" src="img/07-usb.png" width="1440" height="470" loading="lazy" /></p>
+<ol>
+<li>Choose <strong>System → Audio mode → All outputs</strong> (or <strong>USB host only</strong>).</li>
+<li>Connect the USB data cable to the host.</li>
+<li>Select <strong>rpi-audio</strong> in the host application's audio settings.</li>
+<li>In <strong>All outputs</strong>, open <strong>Audio</strong>, press your source (then its channel pair, if it has several), turn to <strong>USB host</strong> and press. The switch turns on. In <strong>USB host only</strong>, there is nothing to do: every device goes to the host by itself.</li>
+<li>Create or select an audio track on the host and choose those inputs. The screen says which: <strong>On 11-12</strong>, for example.</li>
+<li>Play the instrument. Check the track meter, then listen.</li>
+</ol>
+<p><strong>To use other host channels</strong>, press <strong>USB host</strong> again. <strong>To host channels</strong> lists every pair and what is already on it. Switch the new pair on and the old one off. If no pair is free, this list opens at once.</p>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/25-host-channels.png"><img alt="The cable to the USB host and the list of host channels" src="img/25-host-channels.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p><strong>To get sound back from the host</strong> in <strong>All outputs</strong>, open <strong>Audio → USB host</strong>, press the host's channel pair, turn to <strong>pHAT DAC</strong> or another output and press. In <strong>USB host only</strong>, <strong>System → USB host → Channels</strong> shows which host outputs reach which device; not every device receives the host's main output 1–2.</p>
+<p>In <strong>All outputs</strong>, the Pi opens a device's playback stream when a saved audio connection targets it, and closes it when the last one is removed. Recording from that device to the DAC does not open its playback.</p>
+<p>The USB interface is configured for <strong>26 inputs and 26 outputs at 44.1 kHz, 16-bit</strong>. Scenes and host setups change assignments, reservations and connections, not the number of USB channels advertised to the host. They can use fewer channels without reconnecting USB. The local pHAT and each network output are stereo; 26 does not describe their channel count. A 32-channel USB interface is not implemented: the <a href="https://github.com/raspberrypi/linux/blob/rpi-6.18.y/drivers/usb/gadget/function/f_uac2.c">stock gadget driver</a> supports at most 27 channels per direction, and going beyond that needs a separate module change and host tests.</p>
+<p>For the Force, the tested sample rate is 44.1 kHz. After booting, you may need to select rpi-audio again. If it is missing after reconnecting, leave Preferences and reopen it. The add-ons that restore the Force's internal audio are optional and have separate installation instructions.</p>
+<p>Physical tests of <strong>USB host only</strong> mode are recorded for Linux and the Force. Hub USB supervision and independent rates have automated tests; physical Hub USB interoperability is not yet verified with a host in this session. Equivalent Windows/macOS hardware tests are not recorded here; check their channel visibility and actual operation before relying on them.</p>
+<blockquote>
+<p>Do not reboot the Pi while the host is using its audio. Stop host playback and recording before changing the audio mode.</p>
+</blockquote>
+<h3 id="save-and-choose-a-host-profile">Save and choose a host profile</h3>
+<p>A <strong>host profile</strong> is called a <strong>setup</strong> on the screen: what the Pi should do for one particular host.</p>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/17-host-profiles.png"><img alt="Saving a setup and the details of one linked to a scene" src="img/17-host-profiles.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p><strong>Save what you have now:</strong></p>
+<ol>
+<li>Open <strong>System → USB host → Setups → Save as new</strong>.</li>
+<li>Choose <strong>Everything</strong> or <strong>Channel plan only</strong>.</li>
+<li>The Pi saves it as the next free <code>host-1</code>, <code>host-2</code>, etc. You do not need to type a name.</li>
+</ol>
+<p><strong>Use one:</strong> open <strong>Setups</strong>, press its name, choose <strong>Use it</strong>, then <strong>Use</strong>. The one in use says <strong>in use</strong>; one that cannot be loaded says <strong>broken</strong>. <strong>default</strong> follows the installation's configured setup or reservations.</p>
+<table>
+<thead>
+<tr>
+<th>What it holds</th>
+<th>What <strong>Use it</strong> does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Channel plan only</strong> (the reserved USB channel numbers)</td>
+<td>Reserves those channels; keeps your current connections, levels and names</td>
+</tr>
+<tr>
+<td><strong>Everything</strong></td>
+<td>Restores reserved channels, channel assignments, device/channel names, levels, mute, audio/MIDI connections and output switches</td>
+</tr>
+<tr>
+<td>A linked scene</td>
+<td>Applies the reservations and loads that scene as it is saved now</td>
+</tr>
+</tbody>
+</table>
+<p>Each setup also offers:</p>
+<ul>
+<li><strong>Details</strong>: where it comes from (<strong>From</strong>), what it holds (<strong>Holds</strong>), its <strong>State</strong> and reserved channels.</li>
+<li><strong>Link to a scene</strong>: choose a saved scene, or <strong>No scene</strong> to remove the scene or the saved "everything" copy and keep only the channel plan. This does not load anything until you choose <strong>Use it</strong>.</li>
+<li><strong>Save over it</strong> and <strong>Delete it</strong>, for your own setups. Both ask first. Saving over with <strong>Channel plan only</strong> removes a saved "everything" copy.</li>
+</ul>
+<p>An <strong>Everything</strong> copy lives inside the setup and uses none of the eight scene slots. Overwriting or deleting a scene does not change that copy. A linked setup deliberately follows scene changes. If its scene is empty, the setup will not load and the current one stays intact.</p>
+<p>Factory setups (<code>akai-force</code>, <code>generic</code>) remain in <code>/etc/rpi-audio/hosts.d/</code>. Linking a scene to one creates your own override in <code>hosts.json</code>; the factory file stays untouched. Deleting that override reveals the factory version again. Deployments preserve your setups in <code>/var/lib/rpi-audio/hosts.json</code>, alongside <code>slots.json</code> and <code>presets.json</code>.</p>
+<p>Use these same commands from a terminal or the MIDI control port:</p>
+<pre><code class="language-sh">rpi-audiod host save studio reserve_in=25,26 reserve_out=1,2
+rpi-audiod host save live full
+rpi-audiod host preset akai-force 3
+rpi-audiod host rename host-1 rehearsal
+rpi-audiod host rehearsal
+</code></pre>
+<p><code>host save studio preset=3</code> creates a profile with the current reservations and a scene link. <code>host preset NAME none</code> keeps only its reservations. Older <code>in=</code> / <code>out=</code> spellings still work. Saving replaces an existing user profile of that name; selecting it is a separate action. <code>host rename</code> works on your saved profiles, including your overrides, and keeps an active selection pointing at its new name. It refuses to overwrite another profile.</p>
+<p>Local users in the <strong>audio</strong> group can save and rename without <code>sudo</code> after installation. A host profile never changes WiFi, engine mode, display preferences or RTP transport settings. Loading a full setup or scene can change sound immediately. In Hub, reservations update preferred USB allocations; your explicit route pairs stay as saved unless the profile loads a complete setup or scene.</p>
+<h2 id="7-listen-through-the-phat">7. Listen through the pHAT</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/08-routes.png"><img alt="Turning to the pHAT DAC and plugging it in" src="img/08-routes.png" width="1440" height="450" loading="lazy" /></picture></p>
+<ol>
+<li>Choose <strong>System → Audio mode → All outputs</strong> or <strong>DAC only</strong>, then <strong>Change</strong>. The pHAT overlay must already be installed.</li>
+<li>Connect the pHAT line output to your listening equipment.</li>
+<li>Open <strong>Audio</strong> and press the source, for example <strong>Mixer</strong>. If it has several channel pairs, press the pair.</li>
+<li>Turn to <strong>pHAT DAC</strong> and press. The cable plugs in and it says <strong>Connected</strong>. Press again to unplug.</li>
+<li>Play the instrument and gradually raise the listening level.</li>
+</ol>
+<p>A dotted line in the list, or an hourglass on the cable, means the connection is waiting; the bottom line says why. In the <strong>Audio</strong> list, the lines beside the highlighted source show where it goes.</p>
+<p>In <strong>All outputs</strong> you can also connect the same source to <strong>USB host</strong>, <strong>Network RTP</strong> and <strong>Link Audio</strong>. Turn network streams on first (see <a href="#12-network-audio">Network audio</a>). Several sources on the same output are mixed; reduce source levels if the mix clips.</p>
+<p>The listening level is <strong>Levels → To pHAT DAC</strong>: turn to change it. This changes local listening only, not what goes to USB or the network. Pressing on that page mutes the pHAT, while the local engine goes on driving the other outputs.</p>
+<h2 id="8-levels-mute-and-midi">8. Levels, mute and MIDI</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/09-levels-midi.png"><img alt="All levels at once, and a MIDI connection" src="img/09-levels-midi.png" width="1440" height="450" loading="lazy" /></picture></p>
+<h3 id="change-a-level-or-mute">Change a level or mute</h3>
+<ol>
+<li>Open <strong>Levels</strong>. Each strip is one input (<strong>IN</strong>, what a device sends) or output (<strong>OUT</strong>, what it gets). It starts on the pHAT DAC.</li>
+<li>Turn to a strip; its full name is at the top. Press.</li>
+<li>Turn to change the level. You hear it at once.</li>
+<li>Press to mute (<strong>MUTED</strong>), press again to unmute.</li>
+<li>BACK returns to the strips.</li>
+</ol>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/19-output-levels.png"><img alt="Changing the pHAT level and muting it" src="img/19-output-levels.png" width="1440" height="450" loading="lazy" /></picture></p>
+<ul>
+<li><strong>Not set yet. Turn to set it:</strong> the device has no stored level. Turn to propose one, then press to apply it.</li>
+<li><strong>Level is fixed:</strong> the device has no level control; you can only mute it.</li>
+<li>This setting is different from a measured signal meter.</li>
+</ul>
+<h3 id="output-levels">Output levels</h3>
+<p>Each main output has its own level: <strong>To pHAT DAC</strong>, <strong>To USB host</strong>, <strong>To Network RTP</strong> and <strong>To Link Audio</strong>. A network stream appears among the strips only while it is on; its level is also under <strong>System → Network</strong>. Muting a stream switches its <strong>Send</strong> off. Its strip stays until you leave <strong>Levels</strong>; after that, switch it on again under <strong>System → Network</strong>. Zero produces silence, 100% is unity, and 50% halves the signal amplitude (about −6 dB). Changes use a short ramp to avoid abrupt steps.</p>
+<p>These controls act on the output's mix, after the sources are mixed. Lowering the pHAT leaves USB recording and network levels unchanged. The USB-host level affects the Pi's audio sent to the host. The strips of physical USB devices change their own hardware controls. Mute and level are separate settings.</p>
+<p>New scenes and complete host profiles save these levels. Older scenes/profiles without an output-level field retain the current levels. A saved level is installed before the source is connected at startup. <strong>USB host only</strong> mode also sends through the USB level stage; its continuous silence/keepalive behavior remains in place.</p>
+<p>Equivalent CLI/MIDI command: <code>output local-dac level 50</code>, <code>output usb-host level 100</code>, <code>output network-rtp level 80</code>, or <code>output network-link level 80</code>.</p>
+<h3 id="connect-midi-devices">Connect MIDI devices</h3>
+<ol>
+<li>Open <strong>MIDI</strong>.</li>
+<li>Press the sending device, for example a keyboard.</li>
+<li>Turn to the receiving device and press. It says <strong>Connected</strong>. Press again to unplug.</li>
+<li>BACK returns to the list.</li>
+</ol>
+<p>Each port also has its own cable to the USB host, <strong>Always connected</strong>. The <strong>USB host</strong> row in the sender list shows the map of those cables. In <strong>USB host only</strong> mode the host does the MIDI, so there is nothing to connect here; MIDI still passes through its assigned cables.</p>
+<p>MIDI sends notes and commands, not recorded sound. An instrument needs an audio connection as well. Start with one MIDI and one audio connection so you can check them separately.</p>
+<h2 id="9-save-and-load-scenes">9. Save and load scenes</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/10-presets.png"><img alt="The eight scene pads, and Load or Save" src="img/10-presets.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p>Open <strong>Scenes</strong>. There are eight pads: a number is a saved scene, a dash is empty, and a triangle marks the loaded one. Turn to a pad to see its name.</p>
+<p><strong>Save in an empty pad:</strong> press it, then press <strong>Save</strong>.</p>
+<p><strong>Load:</strong> press a saved pad, then <strong>Load</strong>. Loading can change the sound at once.</p>
+<p><strong>Save over a scene:</strong> press the pad, choose <strong>Save</strong>, then turn to <strong>Replace</strong> and press. It starts on <strong>Cancel</strong>.</p>
+<p>If the setup has changed since the scene was loaded, the pad says <strong>Loaded, then changed</strong> and offers <strong>Reload</strong> and <strong>Save</strong>. The other pads then warn that loading loses your unsaved changes. Plugging in a device can also count as a change.</p>
+<p>A new scene stores audio and MIDI connections, channel assignments, device/channel names, output switches, independent output levels, mutes and device levels. It does <strong>not</strong> change WiFi, engine mode, host-profile selection or RTP address/port settings. Old scenes created before name capture preserve your current names when loaded. The loaded scene is remembered across restarts and follows command-line and MIDI commands too. The command-line name for a scene is <code>preset</code>.</p>
+<h2 id="10-display-clock-and-wifi">10. Display, clock and WiFi</h2>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/11-settings.png"><img alt="Display settings and example WiFi details" src="img/11-settings.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p>In <strong>System → Display</strong>, each press steps a row to its next value and wraps round. A change applies at once and is kept after restarts.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sleep</strong></td>
+<td>When the screen goes dark without a touch; <strong>never</strong> leaves it on</td>
+</tr>
+<tr>
+<td><strong>Screensaver</strong></td>
+<td>When the screensaver starts; <strong>off</strong> disables it</td>
+</tr>
+<tr>
+<td><strong>Saver shows</strong></td>
+<td>A moving <strong>name</strong>, the <strong>clock</strong> or <strong>status</strong> pages</td>
+</tr>
+<tr>
+<td><strong>Brightness</strong></td>
+<td>How bright the screen is</td>
+</tr>
+<tr>
+<td><strong>Upside down</strong></td>
+<td>Turns the picture 180 degrees</td>
+</tr>
+<tr>
+<td><strong>Knob reversed</strong></td>
+<td>For a knob that turns the wrong way</td>
+</tr>
+</tbody>
+</table>
+<p>The displayed clock is the Pi's system clock. Mainland Spain uses <code>Europe/Madrid</code>. Time synchronization requires a time service and network access; it does not synchronize audio sample clocks.</p>
+<p><strong>System → Network → WiFi</strong> shows the connection: <strong>State</strong>, <strong>Name</strong>, <strong>Address</strong>, <strong>Signal</strong>, and the cable's address (<strong>By cable</strong>). It is not a WiFi setup wizard: choosing a network and entering a password are system-administration tasks. Signal strength may vary without disconnecting. If the router assigns a different IP address, use the new address to reach the Pi.</p>
+<p>WiFi does not by itself create an Ableton audio route or a network sound card.</p>
+<h3 id="inspect-signals-and-the-machine">Inspect signals and the machine</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/15-status.png"><img alt="Signal meters and the machine page" src="img/15-status.png" width="1440" height="450" loading="lazy" /></picture></p>
+<ul>
+<li><strong>Check → Signals:</strong> a live meter for every input and output. Press one for its peak, state, channels, sample rate, buffers and delay. Network outputs add their packet, queue and lost-frame counters.</li>
+<li><strong>System → Diagnostics → Machine:</strong> CPU, memory, temperature, uptime, the audio engine and its load, dropouts, sample rate, buffer size and time, and each output's state.</li>
+<li><strong>System → Diagnostics → USB ports:</strong> how full each USB port of the Pi is (<strong>82% used</strong>, <strong>full</strong>). Press a port for its devices and their speed (<code>12M</code>, <code>480M</code>), or <strong>no room</strong> for one that was refused. Press a device for the reason and details.</li>
+</ul>
+<p><code>--</code> means unavailable. ALSA buffer fill is a sampled reading, refreshed about every two seconds. Buffer time is capacity in milliseconds, not the complete input-to-output delay. <strong>Dropouts</strong> counts the audio engine's xrun notifications. Audio load refers to audio processing; CPU refers to the whole Pi.</p>
+<p><strong>About USB ports:</strong> the full-speed (12M) devices on one port of the Pi share its bandwidth, including everything behind a hub on that port; devices on different ports do not. High-speed devices (480M or 5G) cost nothing against it. To free bandwidth, move a full-speed device to another port of the Pi rather than a hub on the same port. A device without a serial number is identified by its port. If you move it, its connections follow it when it is the only unplugged device of its model; otherwise it counts as a new device and they wait under the old one. Optionally, <code>[usb] port_labels</code> in <code>/etc/rpi-audio/rpi-audio.toml</code> gives ports short names (such as <code>top blue</code>), shown in this list and on the device's page.</p>
+<h3 id="setup-check">Setup check</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/18-profile-readiness.png"><img alt="A complete setup and one with a missing device" src="img/18-profile-readiness.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p><strong>System → Diagnostics → Setup check</strong> shows <strong>ready</strong>, <strong>incomplete</strong> or <strong>error</strong> for the host setup in use. A setup's <strong>Details</strong> shows the same <strong>State</strong> for any setup.</p>
+<ul>
+<li><strong>ready:</strong> the saved requirements are present. A channel-plan-only setup checks its reservations and has no saved device setup to check.</li>
+<li><strong>incomplete:</strong> a required device or MIDI port is absent, a device has too few channels or is waiting for bandwidth/USB allocation, the engine is waiting, or Link Audio is waiting for a receiver. Scroll for the reason and device name.</li>
+<li><strong>error:</strong> its linked scene is empty/missing, the setup is missing, or what is stored is malformed.</li>
+</ul>
+<p>This checks the saved setup against what is present; it does not apply it, compare unsaved edits, or prove that sound is audible. RTP receiver confirmation is unavailable. Intentionally muted or disabled connections do not create network-output requirements.</p>
+<h3 id="counters-and-event-log">Counters and event log</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/20-session-history.png"><img alt="Counters since start and the event log" src="img/20-session-history.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p><strong>System → Diagnostics → Since start</strong> counts dropouts, engine and bridge faults, device and host disconnections, lost network frames, rate and buffer changes and more. <strong>Event log</strong> lists the latest 64 events; press one for its time and how many times it happened. Repeated identical events close together are grouped without losing the counter total.</p>
+<p>The counting starts when this boot's monitor is first activated. It is kept in RAM (<code>/run/rpi-audio/session.json</code>) across audio-mode changes and service restarts, and resets after reboot. It does not reconstruct events from before. <strong>Counting: yes</strong> means recent measurements are arriving; <strong>waiting</strong> means they are not. Lost network frames are local sender/queue drops, not a measurement of packets lost elsewhere in the network. <strong>Link stops</strong> mean buffers stopped being delivered; they do not identify the cause by themselves. The observer runs whenever JACK is active, whatever the screen is doing.</p>
+<h3 id="status-screensaver">Status screensaver</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/16-status-saver.png"><img alt="Two pages of the status screensaver" src="img/16-status-saver.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p>Set <strong>System → Display → Saver shows</strong> to <strong>status</strong>. When the screensaver starts, the dim display goes through three pages: the machine, the audio engine, and the connections or the problem that stops the sound. It moves every six seconds. The <strong>Sleep</strong> timer still turns the screen off; choose <strong>never</strong> only if you want the saver to stay visible. The first touch wakes it without selecting anything.</p>
+<h2 id="11-if-something-is-not-working">11. If something is not working</h2>
+<p><strong>Start with Check.</strong> When something stops the sound, the live screen says what it is, with a warning triangle. Turn or press: Home opens on <strong>Check</strong>, with the problems first. Press a problem to read what to do. Where it can, it offers <strong>Level</strong> or <strong>Connect</strong> to take you straight there.</p>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/24-check.png"><img alt="The Check screen and the advice for one problem" src="img/24-check.png" width="1440" height="450" loading="lazy" /></picture></p>
+<table>
+<thead>
+<tr>
+<th>Check says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Audio service off</strong></td>
+<td>Wait 10 seconds, or restart from <strong>Power</strong>. If it stays, see <a href="#check-the-system">Check the system</a></td>
+</tr>
+<tr>
+<td><strong>Audio is starting</strong></td>
+<td>Wait a few seconds</td>
+</tr>
+<tr>
+<td><strong>… : USB port full</strong></td>
+<td>Move the device to another USB port of the Pi, or unplug one</td>
+</tr>
+<tr>
+<td><strong>… cannot start</strong></td>
+<td>Read the reason it gives</td>
+</tr>
+<tr>
+<td><strong>… : no free channels</strong></td>
+<td>All host channels are taken: unplug a device</td>
+</tr>
+<tr>
+<td><strong>… is muted</strong>, <strong>is off</strong> or <strong>is at 0%</strong></td>
+<td>Press it, then <strong>Level</strong>: unmute or raise it</td>
+</tr>
+<tr>
+<td><strong>… failed</strong></td>
+<td>Turn that output off and on again</td>
+</tr>
+<tr>
+<td><strong>No USB host</strong></td>
+<td>Check the data cable, the splitter and that the host is on</td>
+</tr>
+<tr>
+<td><strong>Host audio off</strong></td>
+<td>Choose rpi-audio as the host's audio device and start a stream</td>
+</tr>
+<tr>
+<td><strong>… unplugged</strong></td>
+<td>Plug it in again; its connections come back</td>
+</tr>
+<tr>
+<td><strong>Nothing connected</strong> / <strong>Nothing to …</strong></td>
+<td>Press it, then <strong>Connect</strong></td>
+</tr>
+</tbody>
+</table>
+<p>If Check says <strong>No problems</strong> and you still have trouble, check one thing at a time:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The first press does not open Home</td>
+<td>A sleeping screen uses the first touch only to wake up</td>
+</tr>
+<tr>
+<td>Silence</td>
+<td><strong>Check → Signals</strong>: does the source's meter move? Then follow it to the output's meter</td>
+</tr>
+<tr>
+<td>Meter <code>--</code></td>
+<td>A measurement needs the audio engine running</td>
+</tr>
+<tr>
+<td>Meter <code>-inf</code></td>
+<td>The source must produce a signal and not be muted</td>
+</tr>
+<tr>
+<td>No sound from the pHAT</td>
+<td><strong>All outputs</strong> or <strong>DAC only</strong> mode, a connection in <strong>Audio</strong>, the level in <strong>Levels</strong>, and the listening equipment</td>
+</tr>
+<tr>
+<td>Wrong input on the host's track</td>
+<td><strong>System → USB host → Channels</strong> shows the right numbers</td>
+</tr>
+<tr>
+<td><code>CLIP</code> or distortion</td>
+<td>Lower the source or output level</td>
+</tr>
+<tr>
+<td>Echo or growing feedback</td>
+<td>Check whether a return feeds itself; use one monitoring point</td>
+</tr>
+<tr>
+<td>Clicks, or <code>resyncs</code> or <code>xruns</code> rising in <code>rpi-audiod status</code></td>
+<td>Check the temperature first (see <a href="#cooling-the-pi-5">Cooling</a>); then raise <code>host_margin_ms</code> if only the USB host bridge resyncs</td>
+</tr>
+<tr>
+<td>Temperature near 80 °C</td>
+<td>Fit or check the fan; the Pi 5 cuts its clock at 80 °C and audio can break up</td>
+</tr>
+<tr>
+<td>Clock one hour wrong</td>
+<td>Time zone and clock synchronization</td>
+</tr>
+</tbody>
+</table>
+<p>USB bandwidth and WiFi capacity are different limits. If a problem remains, note the audio mode, the devices, the bottom line of the live screen, the connection and the exact message. Photos of <strong>Check</strong> and <strong>System → USB host → Channels</strong> are useful evidence.</p>
+<h2 id="12-network-audio">12. Network audio</h2>
+<p><img alt="With All outputs, one source can go to several places" src="img/12-outputs.png" width="1440" height="680" loading="lazy" /></p>
+<p>Network audio sends the selected stereo mix to another computer or compatible receiver. Start with Ethernet; WiFi can work but needs a stable network and suitable receiver buffering. Use local pHAT monitoring when playing an instrument to avoid network listening delay.</p>
+<h3 id="standard-rtppcm">Standard RTP/PCM</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/14-outputs.png"><img alt="The RTP stream and its details" src="img/14-outputs.png" width="1440" height="450" loading="lazy" /></picture></p>
+<p>This output uses RTP/RTCP and uncompressed stereo L16 PCM. In Hub its rate is 48 kHz. The default destination is multicast <code>239.69.1.1</code>, UDP 5004, with RTCP on 5005. A receiver must support this exact format; an ordinary PC/Mac does not automatically expose it as an audio device.</p>
+<ol>
+<li>Connect the Pi and receiver to the same network.</li>
+<li>Choose <strong>System → Audio mode → All outputs</strong> or <strong>DAC only</strong>. Then open <strong>System → Network → Network RTP</strong> and switch <strong>Send</strong> on.</li>
+<li>Open <strong>Audio</strong>, press your source, turn to <strong>Network RTP</strong> and press.</li>
+<li>On the other computer, browse to <strong><code>http://PI-IP:8080/</code></strong> and download the SDP file. The full link is on the stream's <strong>Details</strong> page; the Pi's addresses are under <strong>System → Network → WiFi</strong>.</li>
+<li>Open the file in an RTP/L16 receiver. With FFplay installed, for example:</li>
+</ol>
+<pre><code class="language-sh">ffplay -protocol_whitelist file,http,tcp,udp,rtp -i network-rtp.sdp
+</code></pre>
+<p>You can also try the URL directly:</p>
+<pre><code class="language-sh">ffplay -protocol_whitelist file,http,tcp,udp,rtp -i http://PI-IP:8080/network-rtp.sdp
+</code></pre>
+<p>Receiver software may require explicit permission for network protocols. If multicast is filtered, the administrator can set <code>[network] address</code> to the receiver's IPv4 address and restart the audio service. Allow the configured RTP/RTCP UDP ports. The HTTP port serves the SDP only; it does not carry the audio. Download again after changing the transport or sample rate.</p>
+<p><strong>State: sending</strong> on the <strong>Details</strong> page means the Pi is sending packets. RTP has no receiver confirmation here, so it does <strong>not</strong> prove someone is listening. <strong>System → Network → Network RTP → Details</strong> also shows the address it sends <strong>To</strong>, the link to open on the receiver and any error. The HTTP endpoint returns “unavailable” while RTP is disabled or its process is down. With <code>http_port = 0</code>, download is disabled and the administrator can copy <code>/run/rpi-audio/network-rtp.sdp</code> instead.</p>
+<h3 id="ableton-link-audio">Ableton Link Audio</h3>
+<p>Classic Link shares musical timing. <strong>Link Audio</strong> also transports sound. This implementation uses Ableton's official Link Audio SDK, pinned to Link 4.1.1. Live needs a version supporting Link Audio (Ableton documents it from Live 12.4).</p>
+<ol>
+<li>Put the Pi and computer on the same local network.</li>
+<li>Choose <strong>System → Audio mode → All outputs</strong> or <strong>DAC only</strong>, then open <strong>System → Network → Link Audio</strong> and switch <strong>Send</strong> on.</li>
+<li>Open <strong>Audio</strong>, press your source, turn to <strong>Link Audio</strong> and press.</li>
+<li>In the compatible receiving application, enable Link and its Link Audio input. Choose peer <strong>rpi-audio</strong>, channel <strong>Network mix</strong>.</li>
+<li>Check the receiver's meter. The stream's <strong>Details</strong> page shows <strong>State: waiting</strong> until a receiver subscribes, then <strong>sending</strong> as buffers are committed.</li>
+</ol>
+<p>A Link peer count alone does not prove audio reception. The adapter has passed a real stereo-audio test with an independent official-SDK receiver process. A physical Ableton Live session and cross-platform latency tests remain to be performed. There is one shared stereo Link mix, not an individual mix per peer. Turning on Link Audio also participates in that Link session's musical timing.</p>
+<h3 id="compatibility-and-possible-uses">Compatibility and possible uses</h3>
+<p>RTP is a standard transport; sending RTP alone is <strong>not full AES67</strong>. This adapter does not implement PTP clock synchronization, AES67 conformance, Dante or automatic virtual ASIO/Core Audio devices. SonoBus/AOO and zita-njbridge are researched options, not installed adapters.</p>
+<p>Useful current cases include sending a backup recording to another computer, a stereo feed to a compatible Live session, USB-computer playback through the pHAT in Hub, and local listening while transmitting the same source over the network. Network effects returns and receiving audio from another Pi need a future input adapter. A professional AES67 console requires a full compatible implementation and device-specific testing.</p>
+<h2 id="13-menu-reference">13. Menu reference</h2>
+<pre><code class="language-text">Live screen          turn or press → Home
+Home                 Audio, Levels, Scenes, MIDI, Check, System, Power
+
+Audio                source → (channel pair) → output: press = connect / disconnect
+                     output with several pairs: press again → its channel list
+Levels               all strips → one strip: turn = level, press = mute
+Scenes               pad → Load / Save (saving over one asks first)
+MIDI                 sender → receiver: press = connect / disconnect
+                     USB host → the host's MIDI cables
+Check                problems → OK / Level / Connect
+                     Signals → one input or output
+                     Devices → one device
+System
+  Network            WiFi / Network RTP / Link Audio
+                     each stream: Send / Level / Details
+  USB host           Channels / Setups / Latency / Connection
+    Setups           a setup → Use it / Details / Link to a scene / Save over it / Delete it
+                     Save as new → Everything / Channel plan only
+  Audio mode         All outputs / USB host only / DAC only
+  Display            Sleep / Screensaver / Saver shows / Brightness / Upside down / Knob reversed
+  Diagnostics        Machine / USB ports / Event log / Since start / Setup check
+Power                Shut down / Restart
+</code></pre>
+<p>Turn moves; press (the knob or CONFIRM) opens or does; BACK goes back. <strong>System → USB host → Latency</strong> (<strong>Normal</strong> or <strong>Low</strong>) takes effect only after a restart, and the screen offers <strong>Later</strong> or <strong>Restart</strong>.</p>
+<p>Output switches are remembered, while the USB bridge keeps streaming silence if its connections are off so the host can retain its interface.</p>
+<p>On first entering Hub, existing saved host mappings are converted into explicit USB connections once. You can then remove them. New devices appear in <strong>Audio</strong> as sources and outputs; connect them there. In <strong>USB host only</strong> mode, automatic sticky channel routing remains available.</p>
+<h2 id="14-administrator-notes">14. Administrator notes</h2>
+<p>These steps are for whoever maintains the Pi. They are not needed for everyday routing.</p>
+<h3 id="check-the-system">Check the system</h3>
+<p>Run in a terminal on the Pi:</p>
+<pre><code class="language-sh">sudo rpi-audiod doctor
+sudo rpi-audiod status
+systemctl status rpi-audio-ui rpi-audiod
+</code></pre>
+<p><code>doctor</code> checks the installation. <code>status</code> describes the engine and devices. Keep the actual messages when asking for help.</p>
+<h3 id="install-the-network-adapters">Install the network adapters</h3>
+<p>On the Pi, from this checkout:</p>
+<pre><code class="language-sh">sudo ./install.sh --network
+</code></pre>
+<p>This builds RTP and Link Audio, downloading a pinned official SDK. It installs the SDK's license notices beside the helper. Normal updates preserve an existing helper; repeat <code>--network</code> when its C++ source changes. The standalone/Hub DAC needs the pHAT overlay already active (<code>--hat</code> sets it up; boot changes need a reboot).</p>
+<h3 id="choose-the-engine-and-outputs">Choose the engine and outputs</h3>
+<p>The OLED is the normal way to switch mode (<strong>System → Audio mode</strong>). The equivalent commands are:</p>
+<pre><code class="language-sh">sudo rpi-audiod engine hub
+sudo rpi-audiod output network-rtp on
+sudo rpi-audiod output network-link on
+</code></pre>
+<p>The service applies these saved commands automatically. An engine change interrupts audio; stop host playback/recording first. <code>engine host</code> returns to the original host-clock mode; <code>engine standalone</code> selects local-only operation. The saved selection overrides <code>[engine] mode</code> in configuration files. Scenes do not override it.</p>
+<p>Transport settings are in <code>[network]</code> in <code>/etc/rpi-audio/rpi-audio.toml</code> or a drop-in. Defaults are <code>address = "239.69.1.1"</code>, <code>port = 5004</code>, <code>ttl = 1</code>, <code>http_port = 8080</code>. Restart <code>rpi-audiod</code> after editing configuration. The SDP endpoint is a local-network read-only download, with no authentication or configuration controls. Keep it on your trusted network.</p>
+<h3 id="the-usb-host-bridge-and-latency">The USB host bridge and latency</h3>
+<p>In Hub mode the 26-channel gadget is joined to the engine by a bridge that resamples from the host's rate (44.1 kHz by default) to the engine's 48 kHz and follows the host's clock. There are two:</p>
+<ul>
+<li><strong><code>native</code> (the default since 14 November 2026)</strong> is <code>rpi-audio-hostbridge</code>. It works inside JACK's callback on the gadget's own buffer and resamples all 26 channels in one pass.</li>
+<li><strong><code>zita</code></strong> starts zita-ajbridge programs, as the other USB devices do. It is used when you ask for it, and also when the native program is not built.</li>
+</ul>
+<p>Both settings are in <code>[usb]</code> in <code>/etc/rpi-audio/rpi-audio.toml</code> (or a drop-in in <code>/etc/rpi-audio/rpi-audio.d/</code>, which an update does not overwrite). Restart <code>rpi-audiod</code> after editing.</p>
+<pre><code class="language-toml">[usb]
+host_bridge = &quot;native&quot;   # or &quot;zita&quot;
+host_margin_ms = 1.5     # audio kept buffered per direction, 0.25-20 ms
+# host_margin_send_ms = 1.5    # Pi to host only (defaults to host_margin_ms)
+# host_margin_return_ms = 1.5  # host to Pi only (defaults to host_margin_ms)
+host_quality = 32        # resampler half-length in frames, 8-96
+</code></pre>
+<p><code>host_margin_ms</code> is the trade-off. A lower margin means less delay, but the bridge then has less room when the system is late, and it <strong>resyncs</strong> (jumps back to its margin, with a small glitch). <code>sudo rpi-audiod status</code> shows the buffer's smallest, average and largest fill and the resync count; lower the margin only while the smallest value stays well above zero.</p>
+<p>The two directions can be set apart. Send (Pi to host) must cover how late the bridge runs in a cycle, because what it writes late is already due; status shows that as the bridge's lateness. Return (host to Pi) only has to cover the jitter of the host's USB packets, since a late cycle still finds what the host delivered, so it can usually go lower than send.</p>
+<p>Measured on a Raspberry Pi 5 with a Linux laptop as the host (the Pi's share of the round trip; absolute values are good to about ±2 ms):</p>
+<table>
+<thead>
+<tr>
+<th>Bridge</th>
+<th>Pi share, median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native, 0.5 / 1.0 / <strong>1.5 (default)</strong> ms margin</td>
+<td>5.1 / 7.8 / <strong>8.6</strong> ms</td>
+</tr>
+<tr>
+<td>zita</td>
+<td>14.8 ms</td>
+</tr>
+<tr>
+<td>For comparison, host-clock mode (no resampling)</td>
+<td>5.5 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The native bridge is 5–6 ms faster than zita and uses about a quarter of the CPU (5.7–5.9 % of one core for 26 channels each way, against 22.4 %). 1.5 ms stays the default because the laptop saw resyncs at lower values; with an Akai Force the 0.75 ms margin ran 10.5 minutes without one, but that is a single run. Latency with the Force as the host has not been measured. Details: <code>docs/hw/2026-11-11-native-bridge.md</code> and <code>docs/hw/2026-11-13-perf-fan.md</code> (in Spanish).</p>
+<h3 id="usb-device-bridges">USB device bridges</h3>
+<p>Each USB audio device has its own clock, so each direction of each device gets a bridge that resamples it to the engine. Since 17 November 2026 these use <code>rpi-audio-hostbridge</code> too, the same program as the host link. Settings are in <code>[bridge]</code>:</p>
+<pre><code class="language-toml">[bridge]
+mode = &quot;native&quot;          # or &quot;zita&quot; (zita-ajbridge, with period and periods)
+# margin_in_ms = 1.0     # audio kept buffered on capture, 0.25-20 ms
+# margin_out_ms = 2.0    # the same on playback
+# margin_ms = 2.0        # sets both
+# quality = 32           # resampler half-length in frames, 8-96
+</code></pre>
+<p>The defaults ran 60 minutes on a Raspberry Pi 5 with a Tracker, a mixer and a guitar processor attached and a host streaming: after a 2-second stall of the local DAC, 47 minutes with no resyncs. Nobody has listened for clicks yet. If a device's bridge resyncs (<code>sudo rpi-audiod status</code>), raise its margin, or set <code>mode = "zita"</code>. Details: <code>docs/hw/2026-11-17-latency.md</code> (in Spanish).</p>
+<h3 id="cooling-the-pi-5">Cooling the Pi 5</h3>
+<p><strong>Fit a fan.</strong> A Pi 5 with no cooling ran at 72–76 °C with the bridges running and 79–81 °C with a host streaming. At 80 °C the firmware lowers the clock, which can break the audio up. With a fan on the Pi 5's fan header (the Pi's own driver sets its speed from the temperature) the same load stayed at <strong>49–53 °C</strong> for a 62-minute run with a host, a mixer and a multichannel interface, with no xruns and no resyncs. With all four cores busy as well it peaked at 67.5 °C and still had none. The Pi 4 has no fan header; a heatsink or case fan helps there too.</p>
+<p>Check it any time:</p>
+<pre><code class="language-sh">cat /sys/class/thermal/thermal_zone0/temp     # in thousandths of a degree
+vcgencmd get_throttled                        # 0x0 means no throttling or under-voltage so far
+</code></pre>
+<p><strong>System → Diagnostics → Machine</strong> on the OLED also shows the temperature. One known blip: after some restarts of <code>rpi-audiod</code>, the bridge resyncs once or twice, or JACK reports an xrun, about ten seconds after start-up. The cause is not known; it only happens at start-up.</p>
+<h3 id="clock-and-wifi">Clock and WiFi</h3>
+<pre><code class="language-sh">timedatectl
+sudo timedatectl set-timezone Europe/Madrid
+nmcli device status
+nmcli radio wifi
+</code></pre>
+<p>These query the system except for the explicit time-zone change. Do not put passwords in screenshots, public notes or this guide.</p>
+<h3 id="read-only-appliance-mode">Read-only appliance mode</h3>
+<p>A box that is switched off at the wall can lose power while a file is being written, and the SD card's file system can be damaged. Appliance mode guards against that. It is off by default; turn it on from this checkout:</p>
+<pre><code class="language-sh">sudo ./install.sh --read-only
+sudo reboot
+</code></pre>
+<p>It makes three changes, each with a backup next to the original (<code>*.rpi-audio-DATE</code>):</p>
+<ul>
+<li><strong>The root file system becomes a RAM overlay.</strong> It installs <code>overlayroot</code> and adds <code>overlayroot=tmpfs</code> to <code>/boot/firmware/cmdline.txt</code>. This is the same change as Raspberry Pi OS's own "overlay file system" in <code>raspi-config</code>. Nothing is written to the root partition any more, and everything written in a session is gone at the next boot.</li>
+<li><strong>The boot partition is mounted read-only.</strong> It adds <code>,ro</code> to the <code>/boot/firmware</code> line in <code>/etc/fstab</code>, as <code>raspi-config</code> does.</li>
+<li><strong>The settings you change are saved on the boot partition.</strong> These are the channel assignments, outputs, engine and USB latency (<code>slots.json</code>), the scenes (<code>presets.json</code>), the host profiles (<code>hosts.json</code>) and the display settings. They go to <code>/boot/firmware/rpi-audio/</code> and are put back at every boot, before the services start. Each save remounts the boot partition writable for a moment and then read-only again. The save alternates between two copies, each with a checksum. If the power is cut mid-save, the next boot uses the previous copy, so you lose at most the last change.</li>
+</ul>
+<p>The journal is kept in RAM in this mode, so <code>journalctl -b -1</code> (the previous boot) shows nothing. Everything under <code>/etc/rpi-audio/</code> is part of the image: edit it through the maintenance steps below.</p>
+<p>Check the saved state:</p>
+<pre><code class="language-sh">sudo rpi-audio-persist status
+findmnt / /boot/firmware
+</code></pre>
+<p><code>status</code> lists both copies and says whether the live settings match the newest one. <code>findmnt</code> should show an <code>overlay</code> file system for <code>/</code> and <code>ro</code> among the options of <code>/boot/firmware</code>.</p>
+<p><strong>To update or change the configuration,</strong> turn the overlay off first. Otherwise the update is gone at the next boot, and <code>tools/deploy.sh</code> refuses for that reason.</p>
+<pre><code class="language-sh">sudo raspi-config nonint disable_overlayfs &amp;&amp; sudo reboot
+git pull &amp;&amp; sudo ./install.sh --read-only    # or, from another machine: tools/deploy.sh --read-only
+sudo reboot
+</code></pre>
+<p><code>--volatile</code> installs into the overlay anyway, for a test that the next reboot undoes.</p>
+<p><strong>To leave appliance mode:</strong> run <code>sudo raspi-config nonint disable_overlayfs</code> and reboot, then run <code>sudo raspi-config nonint disable_bootro</code>. Next, run <code>sudo systemctl disable rpi-audio-persist-restore.service rpi-audio-persist.path</code>. Finally, run <code>sudo ./install.sh</code> without <code>--read-only</code>, which puts the journal back on disk. The installer prints these steps too. <code>/boot/firmware/rpi-audio/</code> can stay, since nothing reads it then; <code>sudo ./install.sh --uninstall --purge</code> removes it.</p>
+<p>On the reference Pi 5 this is installed and boots with every service running (17 November 2026; the root is an <code>overlay</code>, <code>/boot/firmware</code> is <code>ro</code>, and the overlay used about 9 MB). Not yet tested on hardware: a saved setting surviving a reboot, a series of real power cuts, whether the boot partition's file system needs a check after a cut during a save, how much RAM the overlay uses during a long session, and how much the frequent saves wear the card. Until the cuts have been tried, shut the Pi down from <strong>Power</strong> on the screen (or <code>sudo systemctl poweroff</code>) when you can.</p>
+<h3 id="watchdogs">Watchdogs</h3>
+<p><code>rpi-audiod</code> reports to systemd while it runs (<code>WatchdogSec=30s</code>). If its main loop stops for 30 seconds, systemd stops it and starts it again. A normal pass takes about a tenth of a second, and the slowest normal ones take a few seconds, so only a hang trips it. <code>systemctl show rpi-audiod -p WatchdogUSec</code> shows the setting. The USB gadget service deliberately has no watchdog and is never restarted automatically, because repeated rebinds can lock up the USB controller.</p>
+<p>The hardware watchdog restarts the whole Pi if systemd itself stops responding. Raspberry Pi OS already turns it on with a 1-minute timeout. <code>--hw-watchdog</code> changes that timeout from the next reboot:</p>
+<pre><code class="language-sh">sudo ./install.sh --hw-watchdog 30     # 5 to 300 seconds
+sudo ./install.sh --hw-watchdog off
+</code></pre>
+<p><strong>Risk:</strong> a hardware reset skips the gadget's orderly shutdown (<code>rpi-audio-gadget down</code>, which first disconnects cleanly from the host). The host sees the interface vanish mid-stream, as with a power cut. Some hosts take that badly. In one test, a reboot without that clean disconnect took down the host's whole internal USB hub, together with its disks (<code>docs/hw/2026-10-30-boot-soak.md</code>, in Spanish). Use a timeout no shorter than you need. The setting is in <code>/etc/systemd/system.conf.d/60-rpi-audio-watchdog.conf</code>; delete that file and reboot to go back to the system's default. <code>install.sh --uninstall</code> deletes it too.</p>
+<h2 id="15-wiring-and-plain-language-glossary">15. Wiring and plain-language glossary</h2>
+<p><img alt="Pins used by this assembly" src="img/13-pins.png" width="1440" height="820" loading="lazy" /></p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>BCM GPIO</th>
+<th>Physical pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display-board supply</td>
+<td>3.3 V</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ground</td>
+<td>GND</td>
+<td>6, or 9 in the printed case</td>
+</tr>
+<tr>
+<td>OLED SDA / SCL</td>
+<td>2 / 3</td>
+<td>3 / 5</td>
+</tr>
+<tr>
+<td>Encoder A / B</td>
+<td>17 / 27</td>
+<td>11 / 13</td>
+</tr>
+<tr>
+<td>PUSH</td>
+<td>22</td>
+<td>15</td>
+</tr>
+<tr>
+<td>CONFIRM / BACK</td>
+<td>5 / 6</td>
+<td>29 / 31</td>
+</tr>
+</tbody>
+</table>
+<p>The OLED is an SH1106, 128×64, at I2C address <code>0x3C</code>. The pHAT uses I2S on GPIO 18, 19 and 21, separate from the encoder. This diagram identifies this assembly; check the labels before using a different board.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio interface</td>
+<td>A device that brings audio into or out of the computer or Pi</td>
+</tr>
+<tr>
+<td>JACK</td>
+<td>The engine moving and connecting audio inside the Pi</td>
+</tr>
+<tr>
+<td>USB gadget</td>
+<td>The USB interface the Pi presents to the host</td>
+</tr>
+<tr>
+<td>MIDI</td>
+<td>Notes and commands, not recorded sound</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>How long sound takes to reach its destination</td>
+</tr>
+<tr>
+<td>Resync</td>
+<td>The USB host bridge ran out of buffered audio and jumped back to its margin; it can cause a small glitch</td>
+</tr>
+<tr>
+<td>Xrun</td>
+<td>JACK did not finish a processing cycle in time</td>
+</tr>
+<tr>
+<td>Throttling</td>
+<td>The Pi lowering its clock because it is too hot (or its supply too weak)</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>A small audio reserve; more margin can avoid dropouts and add delay</td>
+</tr>
+<tr>
+<td>Sample rate</td>
+<td>How many audio samples are represented per second</td>
+</tr>
+<tr>
+<td>Scene (preset)</td>
+<td>A stored routing and level setup; the command line calls it a preset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="further-reading">Further reading</h3>
+<p>Menu instructions follow the code in this repository. Hardware evidence is recorded in <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/hw/2026-11-03-oled-wifi.md">session notes</a>. Technical references: <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/DISPLAY.md">display</a>, <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/STANDALONE.md">standalone mode</a>, <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/MIDI.md">MIDI</a>, <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/OUTPUTS.md">outputs implementation</a>, and <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/NETWORK_RESEARCH.md">network-project research</a>.</p>
+<p>External protocol references, checked on 3 November 2026:</p>
+<ul>
+<li><a href="https://www.aes.org/publications/standards/preview.cfm?ID=96">AES67 official standard</a>.</li>
+<li><a href="https://www.rfc-editor.org/info/rfc3550/">RTP, IETF reference</a>.</li>
+<li><a href="https://help.ableton.com/hc/en-us/articles/25425913328924-Link-Audio-FAQ">Ableton Link Audio guide</a> and <a href="https://ableton.github.io/link/">public API</a>.</li>
+<li><a href="https://sonobus.net/">SonoBus</a> and <a href="http://kokkinizita.linuxaudio.org/linuxaudio/">Zita projects</a>.</li>
+<li><a href="https://support.getdante.com/hc/en-gb/articles/5508253040927-AES67-Interoperability">Dante AES67 interoperability</a>.</li>
+</ul>
+<p>References to external software do not mean its adapter is installed in rpi-audio.</p>
+<h2 id="16-build-your-own-device">16. Build your own device</h2>
+<p>This chapter describes the <strong>Pi 5 + pHAT DAC + SH1106 + encoder</strong> reference assembly. A Pi 4 uses the same header and software; its differences are noted where they matter. You can build the USB audio hub without the DAC or controls, then add local listening and the front panel. The complete reference build provides all three audio modes described in this guide.</p>
+<blockquote>
+<p><strong>Building it for the first time?</strong> Follow the <a href="../build/index.html">build guide</a>: a parts list you can tick, the printed case, a picture of each step and one wiring drawing. This chapter is the reference behind it.</p>
+</blockquote>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/21-build-parts.png"><img alt="Parts grouped by their job" src="img/21-build-parts.png" width="1440" height="840" loading="lazy" /></picture></p>
+<h3 id="parts-and-quantities">Parts and quantities</h3>
+<p><strong>BOM</strong> means <em>bill of materials</em>: the shopping and assembly checklist. Quantities below are for one device. Existing audio equipment and a computer for setup are listed separately. Links identify hardware and specifications; they do not imply current stock or that a substitute has been tested.</p>
+<p>On a phone, swipe the tables sideways to read all columns.</p>
+<table>
+<thead>
+<tr>
+<th>Qty</th>
+<th>Component</th>
+<th>Needed for</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Raspberry Pi 5</td>
+<td>Every build</td>
+<td>Reference platform since 7 November 2026. A Pi 4 Model B was the original one and also works; other Pi models are not validated by this guide</td>
+</tr>
+<tr>
+<td>1</td>
+<td>microSD card and a reader for your setup computer</td>
+<td>Operating system</td>
+<td>A 32 GB card is a practical build choice, not a measured minimum requirement; flashing erases the selected card</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Pi 5 USB-C power supply</td>
+<td>Every build</td>
+<td>The official 27 W supply (5.1 V / 5 A). Plugged straight into the Pi 5 it lets the USB-A ports share their full current. Behind the splitter, or with a 3 A supply, the firmware limits them to 600 mA in total, because the Pi 5 cannot ask for 5 A there. A Pi 4 uses the 15 W / 3 A one. Allow separately for power-hungry peripherals</td>
+</tr>
+<tr>
+<td>1</td>
+<td>USB-C power/data splitter</td>
+<td>USB host operation with a separate supply</td>
+<td>The reference uses the 8086 USB-C/PWR Splitter; a headphone/charging adapter is not an equivalent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>USB data cables for the splitter</td>
+<td>USB host operation</td>
+<td>One splitter-to-Pi cable and one splitter-to-host cable; connector ends must match your splitter/host; charge-only cables do not work</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Pimoroni pHAT DAC</td>
+<td>Local listening and the reference Hub clock</td>
+<td>PCM5102A I2S stereo line output; the tested overlay is <code>hifiberry-dac</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>SH1106 OLED module</td>
+<td>Front panel</td>
+<td>128×64, I2C, 3.3 V-compatible power and logic; reference address <code>0x3C</code>; SSD1306 and SPI displays are not drop-in replacements</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Mechanical quadrature encoder with a push switch and knob</td>
+<td>Front panel</td>
+<td>Passive A/B contacts to ground; not an encoder that drives the GPIO at 5 V</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Normally-open momentary buttons</td>
+<td>Front panel</td>
+<td>CONFIRM and BACK; the encoder's own switch supplies PUSH</td>
+</tr>
+<tr>
+<td>1 set</td>
+<td>GPIO wiring and header access</td>
+<td>Front panel</td>
+<td>The combined display/encoder board uses nine connections: female-to-female jumpers of 10 cm in the printed case, where the DAC takes six more, male to female. With the DAC on top of the Pi, leave access to the GPIO pins above it</td>
+</tr>
+<tr>
+<td>1 set</td>
+<td>Header, spacers and fasteners</td>
+<td>Mechanical assembly</td>
+<td>Match your DAC/header/enclosure; a stacking header or header breakout can expose the GPIO. The printed case needs no spacers: its <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/hardware/enclosure/README.md#hardware">screws are listed here</a></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Stereo line cable</td>
+<td>Local listening</td>
+<td>Match the DAC output and your mixer/amplifier inputs</td>
+</tr>
+<tr>
+<td>As needed</td>
+<td>USB audio/MIDI devices and their USB data cables</td>
+<td>Audio/MIDI sources and destinations</td>
+<td>Linux-compatible devices; these are external equipment, not parts of the Pi board</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Ethernet cable</td>
+<td>Setup and network audio</td>
+<td>Wired networking makes initial setup and network-audio diagnosis easier</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fan for the Pi 5 (its Active Cooler, or any fan on the fan header)</td>
+<td>Strongly recommended on a Pi 5</td>
+<td>Without one the Pi 5 reaches 80 °C and cuts its clock when a host streams; see <a href="#cooling-the-pi-5">Cooling</a>. The tested one runs at about 3,000 rpm under load</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td><a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/hardware/enclosure/README.md">Printed case</a></td>
+<td>A permanent installation</td>
+<td>133 × 118 × 52 mm, with STL files and their OpenSCAD source, for a Pi 5 with its Active Cooler, the pHAT DAC, the nine-pin panel and the 8086 splitter. <strong>Nobody has printed it yet</strong>, so print its fit test and measure your parts first. In another enclosure, leave room for the DAC, wiring and connectors, airflow for the fan and strain relief</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Separately powered USB hub</td>
+<td>Peripherals that need extra power/ports</td>
+<td>On the Pi's USB-A side; does not increase the full-speed audio bandwidth budget; test it with your devices</td>
+</tr>
+</tbody>
+</table>
+<p>The existing reference panel combines the OLED, encoder and two extra buttons on one <strong>nine-pin board</strong>. Its vendor/model has not been identified in the project notes. The printed case is drawn for that board: 66 × 36 mm, with holes 59.2 × 29.2 mm apart. <a href="https://www.bitsandparts.nl/en/display-oled-128x160-1.3-inch-i2c-white-with-ec11-rotary-encoder-p1931809">A module sold by Bits &amp; Parts</a> has the same display chip, controls and nine pins, and is listed as 65.2 × 35.1 mm (checked on 27 December 2026); whether it is the same board is not confirmed. If you already have one, do not buy the separate controls again. If buying new parts, the separate components above describe the required electrical interface; their particular combination has not been physically validated here.</p>
+<p>Pimoroni currently lists the original pHAT DAC as retired. A PCM5102A board explicitly compatible with the <code>hifiberry-dac</code> overlay is a possible substitute, but its power, I2S pin labels, hardware straps and mechanical fit must be checked against its manufacturer's instructions. This project has tested the pHAT, not every PCM5102A board. Changing DAC type may also require changing the ALSA card setting; the label “pHAT DAC” in the interface does not identify arbitrary hardware.</p>
+<p>Manufacturer references: <a href="https://www.raspberrypi.com/products/type-c-power-supply/">Pi power supply specifications</a>, <a href="https://www.8086.net/products/">8086 splitters</a>, <a href="https://shop.pimoroni.com/products/phat-dac">pHAT DAC product status</a>, and <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#40-pin-gpio-header">Raspberry Pi GPIO reference</a>. References checked on 3 November 2026.</p>
+<h3 id="tools-and-preparation">Tools and preparation</h3>
+<p>Have a small screwdriver, insulated leads and a multimeter for continuity checks. A soldering iron is needed if the DAC header or panel connections are not already fitted. Solder with the boards disconnected from all power and USB cables. A pre-soldered DAC plus a suitable GPIO breakout can avoid soldering directly to the Pi.</p>
+<p>Prepare a computer with a microSD reader and network access. Use <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> to write <strong>Raspberry Pi OS Lite, 64-bit</strong> to the card. The recorded system uses Debian 13/trixie; there is no published minimum RAM or stress-tested compatibility matrix for other operating systems. In Imager, set your own user, password or SSH key, hostname, WiFi country/network if needed, and enable SSH. Never copy another builder's credentials or assume that this example device's IP address belongs to yours. The <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">official setup guide</a> explains these steps.</p>
+<h3 id="assemble-with-the-power-disconnected">Assemble with the power disconnected</h3>
+<p><picture><source media="(max-width:640px)" srcset="img/mobile/22-build-steps.png"><img alt="Assembly and first-start sequence" src="img/22-build-steps.png" width="1440" height="840" loading="lazy" /></picture></p>
+<p>There are two ways to arrange the boards:</p>
+<ul>
+<li><strong>In the printed case</strong>, the DAC lies beside the Pi and jumper wires join the two headers, each pin of the Pi to the same pin of the DAC: 2 and 4 (5 V), 6 (ground), 12, 35 and 40 (I2S). The <a href="../build/index.html#assemble">build guide</a> shows every step.</li>
+<li><strong>Stacked</strong>, the DAC sits on the Pi's header, as in the reference unit. The steps below are for this one.</li>
+</ul>
+<ol>
+<li>Fit the Pi in a suitable non-conductive support or enclosure base. Insert the prepared microSD card.</li>
+<li>Fit the DAC header if necessary, then align the DAC with the Pi's 40-pin header using the pin-1 markings. Do not shift it by a row or pin. Secure it with spacers so its underside cannot touch other metalwork.</li>
+<li>Leave access for the panel leads using a suitable stacking header or breakout. The reference assembly has wires soldered to the DAC's upper header pads; that is one assembly method, not a requirement to modify every DAC.</li>
+<li>Connect the OLED and controls using the table below. Check <strong>physical pin numbers</strong> against the board orientation; <strong>BCM GPIO numbers</strong> name signals and are not header positions.</li>
+<li>Check for shorts between supply and ground, loose strands and reversed connectors before applying power. Fix the wiring so turning the knob or moving a cable cannot pull a contact free.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Panel signal</th>
+<th>BCM GPIO or supply</th>
+<th>Physical header pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>3.3 V</td>
+<td>1</td>
+</tr>
+<tr>
+<td>GND / switch common</td>
+<td>Ground</td>
+<td>6, or 9 in the printed case, where pin 6 goes to the DAC</td>
+</tr>
+<tr>
+<td>OLED SDA</td>
+<td>GPIO 2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>OLED SCL</td>
+<td>GPIO 3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Encoder A / TRA</td>
+<td>GPIO 17</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Encoder B / TRB</td>
+<td>GPIO 27</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Encoder PUSH switch</td>
+<td>GPIO 22</td>
+<td>15</td>
+</tr>
+<tr>
+<td>CONFIRM switch</td>
+<td>GPIO 5</td>
+<td>29</td>
+</tr>
+<tr>
+<td>BACK switch</td>
+<td>GPIO 6</td>
+<td>31</td>
+</tr>
+</tbody>
+</table>
+<p>The switches connect their signal to ground when pressed; the software requests pull-ups. With separate components, share ground between the OLED, encoder and buttons. A bare mechanical encoder does not need a VCC wire; a module may have one, in which case check its circuitry. The display/control wiring uses <strong>3.3 V</strong>, never a 5 V pull-up on the GPIO. Use module labels rather than copying the position of pins on another OLED: their order varies.</p>
+<p>The DAC occupies I2S GPIO <strong>18, 19 and 21</strong> (physical <strong>12, 35 and 40</strong>) and uses its header for power/ground. Do not reuse those signals for buttons. The table above describes panel wiring, not the wiring of a bare DAC chip. The <a href="#15-wiring-and-plain-language-glossary">wiring diagram in chapter 15</a> and <a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/DISPLAY.md#wiring-a-9-pin-encoder-board-with-an-i2c-oled-and-a-pimoroni-phat-dac">display reference</a> provide context. The current CONFIRM/BACK defaults are GPIO 5/6; older lab notes using GPIO 23/24 describe an earlier arrangement.</p>
+<h3 id="connect-power-data-and-listening-equipment">Connect power, data and listening equipment</h3>
+<p>For the reference 8086 splitter, connect the supply to <strong>POWER</strong>, <strong>DATA POWER</strong> to the Pi's USB-C port, and <strong>USB2 DATA</strong> to the host. Follow the labels and instructions of your exact splitter revision: an arbitrary Y cable can join power sources and is not interchangeable. The host connection carries USB 2 data, while the Pi receives power from the separate supply. Do not rely on the host to power the full Pi and its peripherals.</p>
+<p>For local-only operation without a host, the supply can connect directly to the Pi's USB-C port. Connect audio/MIDI equipment to the Pi's <strong>USB-A</strong> ports. The reference host data path is direct to the host; a powered peripheral hub, if needed, belongs on the USB-A equipment side.</p>
+<p>Connect the pHAT line output to a mixer, amplifier or powered speakers. It is not a microphone preamp, headphone amplifier or speaker amplifier. Start with the listening system's volume low. The Pi's own headphone socket is not the pHAT output.</p>
+<h3 id="install-the-software">Install the software</h3>
+<p>On the first boot, leave the USB host disconnected. Reach the Pi using SSH to your chosen hostname or router-assigned address, or use a local keyboard and display. Run these commands <strong>on the Pi</strong>:</p>
+<pre><code class="language-sh">sudo apt update
+sudo apt install -y git
+git clone https://github.com/trak3r-os/rpi5-audioface.git
+cd rpi5-audioface
+sudo ./install.sh --hat --network
+</code></pre>
+<p>That command installs the OLED/GPIO support, enables I2C and the pHAT overlay, builds the main output-volume helper, and builds RTP/Link Audio using a pinned official SDK. The network build needs Internet access and may take several minutes. For the same physical build without network audio, use <code>sudo ./install.sh --hat</code> instead. For a USB-only build without the display and DAC, use <code>sudo ./install.sh</code>; do not select Hub/Standalone until a suitable local audio device is configured.</p>
+<p>If your host is an Akai Force, append <code>--host akai-force</code> to the chosen install command. The generic configuration is for other hosts. Neither option installs optional add-ons on the host itself. The USB gadget remains <strong>26×26</strong>; scene changes do not alter its descriptors.</p>
+<p>The installer reports boot changes. For a fresh build, reboot once to activate them:</p>
+<pre><code class="language-sh">sudo reboot
+</code></pre>
+<p>Reconnect to your Pi and check:</p>
+<pre><code class="language-sh">rpi-audiod doctor
+rpi-audiod status
+systemctl status rpi-audiod rpi-audio-ui --no-pager
+aplay -l
+</code></pre>
+<p>Expected results: both services are active, the OLED shows the live screen, and ALSA lists the pHAT as <code>sndrpihifiberry</code>. In the fresh-install <strong>USB host only</strong> mode, audio waits for a USB host stream; that alone is not a failure. For local listening or combined outputs, choose <strong>System → Audio mode → All outputs</strong>, then <strong>Change</strong>. Then <strong>System → Diagnostics → Machine</strong> should show <strong>Audio engine: ready</strong> and <strong>Sample rate: 48 kHz</strong>. Network outputs remain off until you switch them on; a detected device still needs an audio connection.</p>
+<h3 id="check-the-build-one-step-at-a-time">Check the build one step at a time</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What success looks like</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power</td>
+<td>Pi boots and stays accessible</td>
+<td>Inspect supply, splitter orientation and cables; <code>rpi-audiod doctor</code> reports power flags</td>
+</tr>
+<tr>
+<td>OLED</td>
+<td>The live screen appears</td>
+<td>Check SH1106/I2C model, 3.3 V, ground, SDA/SCL and <code>0x3C</code>; details in DISPLAY.md</td>
+</tr>
+<tr>
+<td>Encoder</td>
+<td>Each detent moves the selection</td>
+<td>Check A/B/common; if it only turns the wrong way, use <strong>System → Display → Knob reversed</strong></td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>PUSH/CONFIRM select; BACK returns</td>
+<td>Wake the screen first; check GPIO 22/5/6 and ground; avoid historical 23/24 wiring</td>
+</tr>
+<tr>
+<td>DAC</td>
+<td><code>aplay -l</code> lists the card; <strong>All outputs</strong> starts its engine</td>
+<td>Check the header/overlay and reboot after enabling it</td>
+</tr>
+<tr>
+<td>Local sound</td>
+<td>A USB source connected to pHAT DAC is heard</td>
+<td>Open <strong>Check</strong>, then <strong>Audio</strong> and <strong>Levels</strong>; check the cable and the listening system</td>
+</tr>
+<tr>
+<td>USB host</td>
+<td>Host lists rpi-audio and receives a routed source</td>
+<td>Check the data path, host interface selection and correct track channels</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Receiver gets the chosen stereo mix</td>
+<td>Enable RTP or Link Audio, route a source, then follow chapter 12; WiFi alone is not an audio stream</td>
+</tr>
+</tbody>
+</table>
+<p>For an isolated front-panel diagnostic, stop <strong>only</strong> the UI service, run one tool from the checkout, then start the UI again. Stop host recording before maintenance that changes audio:</p>
+<pre><code class="language-sh">sudo systemctl stop rpi-audio-ui
+sudo python3 tools/oled-test.py --hold 5
+sudo python3 tools/panel-test.py --seconds 20
+sudo systemctl start rpi-audio-ui
+</code></pre>
+<p>The OLED test draws a pattern; the panel test prints turns and button events. They are useful for wiring diagnosis, not proof of audio quality. Once the checks pass, secure the wiring and close the enclosure without pinching cables. This is a build with ready-made modules: there is no custom PCB, the printed case has not been printed yet, and the maker of the original combined panel is not identified.</p></main></div>
+<footer><div class="wrap"><p>Made from docs/MANUAL.md, with the screens drawn by the display's own code.</p>
+<ul><li><a href="../index.html">Front page</a></li><li><a href="../build/index.html">Build guide</a></li><li><a href="https://github.com/trak3r-os/rpi5-audioface/issues">Issues</a></li></ul>
+</div></footer>
+<script>{
+// The chapter being read, marked in the list.
+const links = [...document.querySelectorAll("nav.chapters a")];
+const chapters = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+function mark() {
+  const here = Math.max(chapters.findLastIndex(h => h.getBoundingClientRect().top < innerHeight / 3), 0);
+  links.forEach((a, n) => {
+    if (n !== here) return a.removeAttribute("aria-current");
+    if (a.ariaCurrent) return;
+    a.setAttribute("aria-current", "true");
+    const list = a.parentElement;
+    if (a.offsetTop < list.scrollTop || a.offsetTop + a.offsetHeight > list.scrollTop + list.clientHeight)
+      list.scrollTop = a.offsetTop - list.clientHeight / 2;
+  });
+}
+addEventListener("scroll", mark, {passive: true});
+addEventListener("resize", mark);
+mark();
+document.querySelectorAll("details.chapters a").forEach(a => a.onclick = () => a.closest("details").open = false);
+
+// Find: every paragraph, row and item, under its nearest heading. All the words must be there.
+const plain = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const parts = [];
+let heading = null;
+for (const node of document.querySelectorAll(".text :is(h2,h3,p,li,tr,pre)")) {
+  if (node.closest("details")) continue;
+  if (/^H[23]$/.test(node.tagName)) heading = node;
+  if (heading) parts.push({heading, node, title: node === heading, text: node.textContent.replace(/\s+/g, " ").trim()});
+}
+const box = document.getElementById("find"), list = document.getElementById("found");
+document.getElementById("finder").hidden = false;
+function find() {
+  const words = plain(box.value).split(/\s+/).filter(Boolean), seen = new Set();
+  const spot = (text, word) => (" " + plain(text)).search(new RegExp("[^a-z0-9]" + word.replace(/[^a-z0-9]/g, "\\$&")));
+  const phrase = p => plain(p.text).includes(words.join(" "));
+  const hits = words.length && box.value.trim().length > 1 ? parts.filter(p => {
+    const whole = p.text + " " + p.heading.textContent;
+    return words.every(w => spot(whole, w) >= 0) && words.some(w => spot(p.text, w) >= 0);
+  }).sort((a, b) => b.title - a.title || phrase(b) - phrase(a)).filter(p => !seen.has(p.heading) && seen.add(p.heading)).slice(0, 8) : [];
+  list.replaceChildren(...hits.map(({heading, node, title, text}) => {
+    const item = document.createElement("li"), link = document.createElement("a");
+    const at = text.lastIndexOf(" ", Math.max(spot(text, words.find(w => spot(text, w) >= 0)) - 40, 0)) + 1;
+    link.href = "#" + heading.id;
+    link.append(Object.assign(document.createElement("b"), {textContent: heading.textContent}));
+    if (!title) link.append(Object.assign(document.createElement("span"),
+      {textContent: (at ? "…" : "") + text.slice(at, at + 130) + (text.length > at + 130 ? "…" : "")}));
+    link.onclick = e => {
+      e.preventDefault();
+      list.hidden = true;
+      history.replaceState(null, "", link.hash);
+      node.scrollIntoView({block: title ? "start" : "center"});
+    };
+    item.append(link);
+    return item;
+  }));
+  if (!hits.length && box.value.trim().length > 1) list.innerHTML = "<li><p>Nothing found. Try another word.</p></li>";
+  list.hidden = !list.children.length;
+}
+box.oninput = box.onfocus = find;
+box.onkeydown = e => {
+  if (e.key === "Enter") list.querySelector("a")?.click();
+  if (e.key === "ArrowDown") { e.preventDefault(); list.querySelector("a")?.focus(); }
+};
+list.onkeydown = e => {
+  const step = {ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling"}[e.key];
+  if (!step) return;
+  e.preventDefault();
+  (document.activeElement.closest("li")[step]?.querySelector("a") ?? (e.key === "ArrowUp" ? box : null))?.focus();
+};
+addEventListener("keydown", e => { if (e.key === "Escape") list.hidden = true; });
+addEventListener("pointerdown", e => { if (!e.target.closest(".find")) list.hidden = true; });
+}
+</script>
+</body></html>

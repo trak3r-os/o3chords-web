@@ -167,7 +167,7 @@ const stick = (() => {
 
   // --- Solo: src/engine/solo_player.cpp, compiled to WebAssembly --------------
   let player, missing = false, wait = 0, ending = false;
-  if (window.WebAssembly) fetch('art/solo.wasm')
+  if (window.WebAssembly) fetch('../art/solo.wasm')
     .then(reply => reply.ok ? reply.arrayBuffer() : Promise.reject(reply.status))
     .then(code => WebAssembly.instantiate(code))
     .then(({instance}) => {instance.exports._initialize(); player = instance.exports;})

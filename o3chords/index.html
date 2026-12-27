@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://o3chords.com/o3chords/">
+  <meta property="og:image" content="https://o3chords.com/media/o3chords-social.jpg">
+  <meta property="og:image:alt" content="The o3Chords controller: screen, knob, joystick and sixteen keys">
+  <link rel="icon" href="../art/record.svg">
+  <title>o3Chords — A pocket MIDI chord instrument</title>
+  <meta name="description" content="Play chords and steer an improvised solo in your browser, then build a pocket ESP32-S3 MIDI controller with USB, Bluetooth and a printable enclosure.">
+  <link rel="preload" href="../art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../art/havana.webp" as="image">
+  <link rel="stylesheet" href="../family.css">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="navigation.js?v=4"></script>
+  <script defer src="film.js?v=4"></script>
+  <script defer src="demo.js?v=4"></script>
+  <script defer src="stick.js?v=4"></script>
+</head>
+<body id="top">
+<nav class="family" aria-label="Projects" style="--mark:#ff5025"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li>
+<li><a href="./" aria-current="true">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li>
+<li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 2v20l16-10z"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M3 4v16l13-8zM17 4h3v16h-3z"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</svg>
+<header><div class="wrap head">
+ <a class="brand" href="#top"><i class="record"></i>o3Chords</a>
+ <nav id="navigation" aria-label="Main">
+  <a href="#features">Instrument</a><a href="#video">Video</a><a href="#play">Demo</a>
+  <details><summary>Learn</summary><div>
+   <a href="learn.html">First session</a>
+   <a href="learn.html#controls">Controls &amp; keypad</a>
+   <a href="learn.html#screens">OLED screen tour</a>
+   <a href="learn.html#presets">Joystick presets</a>
+   <a href="#modes">Playing modes</a>
+   <a href="#tech">Techniques</a>
+  </div></details>
+  <details><summary>Build</summary><div>
+   <a href="build.html">Assembly guide</a>
+   <a href="#bom">Bill of materials</a>
+   <a href="#build">Enclosure &amp; CAD</a>
+   <a href="build.html#wiring">Wiring &amp; GPIO</a>
+   <a href="build.html#flash">Install firmware</a>
+   <a href="build.html#test">Testing &amp; fixes</a>
+  </div></details>
+  <a href="#modes">Modes</a><a href="#tech">Techniques</a>
+ </nav>
+ <div class="tools"><a class="git" href="https://github.com/trak3r-os/esp-o3Chords">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+ <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i><i></i></button></div>
+</div></header>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="tag"><i class="bars"></i>MIDI instrument &nbsp; / &nbsp; ESP32-S3</div>
+  <h1>o3Chords</h1>
+  <p>One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.</p>
+  <div class="actions"><a href="#play" class="btn red"><svg><use href="#playIcon"/></svg>Play the demo</a><a href="#video" class="link" data-film="film">Watch video · 0:58</a></div>
+ </div>
+</section>
+<div class="radio">
+ <div class="wrap deck">
+  <div class="track" aria-live="polite"><i class="record"></i><div><span class="tag">o3 RADIO &nbsp; / &nbsp; <span id="counter">01 — 03</span></span><strong id="trackTitle">Boardwalk 84</strong></div></div>
+  <div class="transport">
+   <button id="prev" aria-label="Previous track"><svg><use href="#skip"/></svg></button>
+   <button id="listen" aria-label="Play track"><svg><use href="#playIcon"/></svg></button>
+   <button id="next" aria-label="Next track"><svg><use href="#skip"/></svg></button>
+  </div>
+  <div class="wave"><div id="peaks"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+  <span id="clock">0:00 / 0:18</span>
+  <label class="volume"><svg><use href="#speaker"/></svg><input type="range" min="0" max="100" value="70" id="volume" aria-label="Volume"></label>
+  <audio id="audio" preload="metadata"></audio>
+ </div>
+</div>
+<section id="video" aria-labelledby="film-heading">
+ <div class="wrap film">
+  <div class="film-title">
+   <div class="tag"><i class="bars"></i>One take &nbsp; / &nbsp; 58 seconds</div>
+   <h2 id="film-heading">One chord, <br>four ways.</h2>
+   <p>Keys 1 to 6 play the changes. Then the stick morphs a chord, plays it in rhythm, solos over it and strums it like a harp.</p>
+  </div>
+  <div class="projection">
+   <div class="formats" data-for="film" role="group" aria-label="Video format" hidden>
+    <button data-cut="wide" aria-pressed="true">Landscape · 16:9</button>
+    <button data-cut="tall" aria-pressed="false">Portrait · 9:16</button>
+   </div>
+   <div class="screen">
+    <video id="film" controls playsinline preload="none" width="1920" height="1080"
+           aria-label="o3Chords plays Chords, Morph, Pulse, Solo and Harp" aria-describedby="film-note"
+           poster="../media/jam-cover.jpg?v=4" src="../media/o3Chords-Jam.mp4?v=4" data-spare="../media/o3Chords-Jam.webm?v=4"
+           data-tall="../media/o3Chords-Jam-Phone.mp4?v=4" data-tall-poster="../media/jam-vertical-cover.jpg?v=4" data-tall-spare="../media/o3Chords-Jam-Small.mp4?v=4">
+     <track kind="captions" src="../media/jam-en.vtt" srclang="en" label="English">
+     <a href="../media/o3Chords-Jam.mp4">Watch the film in MP4 format</a>
+    </video>
+    <button type="button" class="btn red" hidden><svg aria-hidden="true"><use href="#playIcon"/></svg>Play with sound</button>
+   </div>
+   <small id="film-note">The firmware played every chord, rhythm and solo note in its simulator and drew every screen. Bass and percussion were added. The controller sends MIDI to your own sounds.</small>
+  </div>
+  <div class="film-links">
+   <div class="more"><a class="link" href="#play">Play it yourself →</a><a class="link" href="build.html#assembly-film">Watch the assembly →</a></div>
+   <details>
+    <summary><svg aria-hidden="true"><use href="#download"/></svg>Download the film</summary>
+    <a href="../media/o3Chords-Jam.mp4" download>Landscape MP4 <span>10.7 MB</span></a>
+    <a href="../media/o3Chords-Jam-Vertical.mp4" download>Portrait MP4 <span>10.8 MB</span></a>
+    <a href="../media/jam-cover.jpg" download>Cover image <span>123 KB</span></a>
+   </details>
+  </div>
+ </div>
+</section>
+<section class="wrap spread" id="features">
+ <figure><img src="../case.webp" width="1440" height="1238" alt="Controller with the screen, knob and joystick on the left and the keypad on the right"><figcaption>3D render &nbsp; / &nbsp; 169 × 120 mm</figcaption></figure>
+ <div>
+  <div class="tag"><i class="bars"></i>01 / The instrument</div>
+  <h2>From key to MIDI</h2>
+  <p>Connect a USB-C data cable or pair o3Chords over Bluetooth MIDI. In your DAW, choose o3Chords as the input and load a piano on channel 1. That instrument makes the sound.</p>
+  <details open><summary>01 &nbsp; Pick a chord</summary><p>The 4 × 4 matrix reads a key. The engine looks up its root and quality in the active scale. In the default C major setting, 2 plays D minor, 5 plays G and 1 lands on C. A/B move by semitones and C/D shift octaves.</p></details>
+  <details><summary>02 &nbsp; Arrange the voices</summary><p>The engine arranges notes by voicing and inversion. With Smooth, keys 1–4–5–1 can play C E G → C F A → B D G → C E G. Listen to how little the top voice moves.</p></details>
+  <details><summary>03 &nbsp; Time the notes</summary><p>Style and Trigger decide when each voice starts and stops. The scheduler sends Note On and Note Off over USB and BLE together. Disable one input in your DAW if both routes feed the same instrument.</p></details>
+  <details><summary>04 &nbsp; Push the stick</summary><p>The other hand adds the music on top. Solo improvises a melody over your chord, Morph turns C into Cmaj7 or Csus4 while it sounds, and Pulse plays it in one of eight rhythms. Nine more presets wait under the 0 key.</p></details>
+  <div class="more"><a class="link" href="learn.html#controls">Explore the controls →</a><a class="link" href="learn.html#screens">Take the OLED tour →</a></div>
+ </div>
+</section>
+<section id="play" class="stage" tabindex="-1">
+ <div class="wrap">
+  <div class="tag"><i class="bars"></i>02 / Interactive demo</div>
+  <h2>Play the chords</h2>
+  <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Turn on Beat for bass and percussion. Then push the stick: it solos over your chord, morphs it, plays it in rhythm or strums it.</p>
+  <div class="console">
+   <div class="settings">
+    <label>Key<select id="root"></select></label>
+    <label>Scale / genre<select id="scale"></select></label>
+    <label>Style<select id="mode"><option value="0">Chord</option><option value="0.05">Strum</option><option value="0.18">Arp</option></select></label>
+    <label>Inversion<select id="inv"><option>Root</option><option>1</option><option>2</option></select></label>
+    <output aria-live="polite">—</output>
+    <button id="stop">■ &nbsp; Stop</button>
+   </div>
+   <div class="keys"></div>
+   <div class="practice">
+    <button id="phrase"><svg><use href="#playIcon"/></svg>Play phrase</button>
+    <button id="beat" class="toggle" aria-pressed="false" title="Bass and percussion that follow your chords"><i></i>Beat</button>
+    <div id="score"></div>
+    <label><input id="tempo" type="range" min="60" max="160" value="100" aria-label="Tempo"><span id="bpm">100 BPM</span></label>
+   </div>
+   <p id="scaleInfo"></p>
+   <div class="stick" id="stick">
+    <div class="stick-side">
+     <div class="presets" role="group" aria-label="Joystick preset">
+      <button data-stick="solo" aria-pressed="true">Solo</button>
+      <button data-stick="morph" aria-pressed="false">Morph</button>
+      <button data-stick="pulse" aria-pressed="false">Pulse</button>
+      <button data-stick="harp" aria-pressed="false">Harp</button>
+     </div>
+     <p id="stickHelp"></p>
+     <div class="scope"><p id="stickNow"></p><canvas id="scope" width="128" height="40" role="img" aria-label="Melody, notes or rhythm of the joystick"></canvas></div>
+     <div class="stick-options">
+      <label class="solo-style">Solo style<select id="soloStyle"><option>Melodic</option><option>Blues</option><option>Bebop</option><option>Flow</option></select></label>
+      <button id="latch" class="toggle" aria-pressed="false" title="Keeps the effect when you let go. Solo stops with a quick flick, the others with a second push the same way."><i></i>Latch</button>
+     </div>
+    </div>
+    <div id="pad" role="group" aria-label="Joystick. Drag it, or use the arrow keys">
+     <div id="ring"><i id="knob"></i></div>
+     <button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button>
+    </div>
+   </div>
+  </div>
+  <small>Your browser synthesizes the examples. The solo comes from the firmware’s own improviser, compiled for the web. Beat and the radio tracks are accompaniment for this page. The hardware sends MIDI only.</small>
+ </div>
+</section>
+<section class="wrap guide" id="modes">
+ <div class="tag"><i class="bars"></i>03 / Field guide</div>
+ <h2>Playing modes</h2>
+ <p>Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.</p>
+ <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. It is on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. The main branch has the previous one, with eight presets and older screens.</p>
+ <div class="screens">
+  <figure><img src="../art/oled-play.png" width="1024" height="512" alt="Play screen with the chord C, its degree I, the notes C E G and a keyboard"><figcaption>Play</figcaption><p>C, E and G make C major, the first degree of the key. The keyboard marks the notes that sound. The bottom bar holds the value on the knob.</p></figure>
+  <figure><img src="../art/oled-presets.png" width="1024" height="512" alt="Twelve preset names in the places of the keys, 120 BPM and a Tap box"><figcaption>Presets</figcaption><p>Hold 0 and press a key to choose what the joystick does. Tap D for the tempo or turn the knob.</p></figure>
+  <figure><img src="../art/oled-solo.png" width="1024" height="512" alt="Solo screen with the melody drawn as a line over an A minor chord"><figcaption>Solo</figcaption><p>Hold a chord and push the stick. The line is the melody that o3Chords improvises, and A5 is the note you hear now.</p></figure>
+ </div>
+ <div class="more"><a class="btn" href="learn.html#screens">Walk through all 21 screens →</a></div>
+ <div class="manual">
+ <div><h3>Keypad &nbsp; / &nbsp; Chords</h3>
+ <details open><summary>Style · Chord / Strum / Arp</summary>
+ <p>Chord strikes the notes together. Roll spaces them by 0–60 ms in Up, Down, Out or In order. Strum plays them one after another and can repeat a Salsa, Bossa, Reggae or Funk rhythm. Arp plays one note at a time in sync with the clock.</p></details>
+ <details><summary>Trigger · Shot / Hold / Repeat</summary><p>Hold follows your finger. Shot plays for Duration even if you release the key. Repeat strikes every Duration while held. Try 250 ms for eighth notes at 120 BPM. Duration spans 20–4000 ms. Velocity spans 1–127 and starts at 90.</p></details>
+ <details><summary>Arp · Patterns and swing</summary><p>Combine quarter, eighth, sixteenth or triplet steps with 1–4 octaves. Up and Down run one way. Up-Down and Down-Up alternate. Up &amp; Down plays the outer notes twice. Random shuffles them.</p><p>Swing delays every second step, and 67% gives you triplet swing. It moves the solos of the joystick too. Accent brings out the downbeat, the backbeat or every fourth note. Humanize adds up to 40 ms of variation and starts at 6 ms.</p></details>
+ <details><summary>Voicing · Eight spreads</summary><p>Default plays the chord as written and Close packs it into one octave. Drop2 and Drop3 lower the second or third voice from the top. Open lowers every other note. Shell leaves out the fifth and Rootless makes room for a bass. Guitar spreads notes like strings.</p></details>
+ <details><summary>Voice leading · Off / Smooth / Common</summary><p>Off starts in root position. Smooth finds the nearest inversion. Common also favors keeping shared notes in the same register. Use 8/9 to cycle AUTO, ROOT, 1ST and 2ND. Off skips AUTO. The selected octave bounds the movement.</p></details>
+ <details><summary>Scale · 7 modes and 15 genres</summary><p>Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths.</p><p>Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&amp;B, Pop, Trap, Motown, Flamenco.</p><p>Genres start from the major scale and assign roots and qualities per key. Select Jazz in the demo and play 1–2–3. In C you get Dm7, G7 and Cmaj7. The joystick melodies follow along: Blues brings its own blues scale.</p></details>
+ <details><summary>System · USB / Bluetooth / Clock</summary><p>Hold # for the System menu. Internal clock runs at 20–300 BPM, External follows MIDI clock and transport, and Auto falls back to the internal tempo. USB Device connects to a computer, Host takes a USB keyboard or synth, and Off disables USB. Restart after changing USB. Bluetooth switches at once.</p></details>
+ </div>
+ <div><h3>Joystick &nbsp; / &nbsp; 12 presets</h3>
+ <details open><summary>Hold 0 · Pick a preset</summary><p>The screen shows the twelve presets in the places of the keys. Keep 0 down and press one. Tap 0 to switch between the chord screen and the joystick screen. The stick works on both. A new o3Chords starts on Solo.</p></details>
+ <details><summary>Solo · The device improvises</summary><p>Hold a chord and push. Left is calm, right is busy, up climbs and down falls. The melody uses the notes of your scale, lands on notes of your chord and follows when you change it. Choose Melodic, Blues, Bebop or Flow. Latch it and it plays on by itself.</p></details>
+ <details><summary>Morph · Change the held chord</summary><p>Push up for the seventh, right for a suspension, down to swap major and minor. Notes that both chords share keep ringing. Let go and the written chord comes back. The dial shows the outcome of each direction for the chord you play.</p></details>
+ <details><summary>Pulse · Play it in rhythm</summary><p>Eight rhythms around the dial: quarters, eighths, triplets, sixteenths, an offbeat skank, 3-3-2, dotted eighths and son clave. The push sets the loudness. Latch the rhythm and both hands are free for chords.</p></details>
+ <details><summary>Lead / Harp / Bass · Play the notes yourself</summary><p>Lead climbs and falls through the scale, one note per push. Harp lays up to twelve strings across the stick, tuned to your chord. Sweep to strum them. Bass puts eight notes around the dial, two octaves down.</p></details>
+ <details><summary>Colors / Discover / Voicings · Shape what comes next</summary><p>Colors gives every chord you play the type you choose, from thirteen palettes. Discover sorts the palette for the last chord, from calm at the top to strange at the bottom. Voicings changes the spread, even of the chord you hold.</p></details>
+ <details><summary>Drone / Bend / Macro · Add to it</summary><p>Drone switches a sustained chord on per direction. Push the same way again to end it. Bend moves between the notes of your chord on X and adds vibrato on Y. Match your synth’s bend range, initially 12 semitones. Macro sends CC 1 and CC 11, or the controllers you choose.</p></details>
+ <details><summary>Panic · Keys as stick · Defaults</summary><p>Hold * to silence everything. With Keys as stick, 1–9 become the eight directions around 5. Settings save themselves about a second after a change. In System you can restore the defaults, calibrate the stick or start the USB update mode.</p></details>
+ </div></div>
+</section>
+<section id="tech"><div class="wrap spread">
+ <div><div class="tag"><i class="bars"></i>04 / Techniques</div>
+ <h2>Find the pocket</h2>
+ <p>Pick a drill. Load its settings in the demo and play the numbers at your own pace.</p>
+ <details open><summary>01 &nbsp; Montuno &nbsp; / &nbsp; 1 – 2 – 3 – 2</summary><p>Salsa in C. Count “one and two and three and four and”. Hit key 1 on one, 2 on the and of two, 3 on three and 2 on the last and. On hardware try Shot at 140 ms.</p><a class="load" data-preset="7,0" href="#play">Load Salsa ↑</a></details>
+ <details><summary>02 &nbsp; Jazz &nbsp; / &nbsp; II – V – I</summary><p>Play 1 and 2 for two beats each and let 3 ring for four. Hear the seventh of G7 (F) fall to E in Cmaj7. Set Common on the device to hold shared notes.</p><a class="load" data-preset="11,0" href="#play">Load Jazz ↑</a></details>
+ <details><summary>03 &nbsp; Bossa Nova &nbsp; / &nbsp; 1 – 5 – 2 – 3</summary><p>With Strum, alternate a hit on beat one with another just ahead of three. Try Cmaj7, Fmaj7, Dm7 and G7. On the device shorten Strum time until the notes blend into a single gesture.</p><a class="load" data-preset="8,1" href="#play">Load Bossa Nova ↑</a></details>
+ <details><summary>04 &nbsp; Neo Soul &nbsp; / &nbsp; 1 – 3 – 4 – 1</summary><p>Listen for the ninth at the end of the Cmaj9 arpeggio. Move through Dm9 and G7 and return home. On hardware mix Up-Down, eighth notes and two octaves with your DAW clock.</p><a class="load" data-preset="12,2" href="#play">Load Neo Soul ↑</a></details>
+ <details><summary>05 &nbsp; Blues solo &nbsp; / &nbsp; 1 – 3 – 5 – 1</summary><p>Press Play phrase and push the stick to the right. The Blues style answers its own riffs and leaves gaps. Let it breathe: pull back to the left over key 5. On hardware hold 0, press 2 and set Style to Blues.</p><a class="load" data-preset="15,0" data-stick="solo,1" href="#play">Load Blues ↑</a></details>
+ <details><summary>06 &nbsp; Pop pulse &nbsp; / &nbsp; 1 – 2 – 3 – 4</summary><p>Turn on Latch and push down-left for 3-3-2. Now both hands are free: change chords on the first beat only. Push the same way again to stop. On hardware hold 0 and press 5.</p><a class="load" data-preset="18,0" data-stick="pulse" href="#play">Load Pop ↑</a></details>
+ </div><img src="../art/congas.webp" width="800" height="800" alt="Hands playing congas">
+</div></section>
+  <section id="build" class="wrap build">
+    <img src="../case-module.webp" width="1400" height="1050" loading="lazy" alt="The control panel up close: screen, knob, BAK and CON buttons">
+    <div>
+      <div class="tag"><i class="bars"></i>05 / Printed case &nbsp;/&nbsp; 169 × 120 mm</div>
+      <h2>Print the case<span>.</span></h2>
+      <p>The screen, the knob and the BAK and CON buttons are one module. Four screws hold it to the lid from inside, so none show on the front. The joystick sits just below.</p>
+      <div class="files">
+        <div><b>01 &nbsp; Fit test, print it first</b><a href="../cad/fit_test.stl" download>STL</a><a href="../cad/fit_test.step" download>STEP</a></div>
+        <div><b>02 &nbsp; Base with USB-C opening</b><a href="../cad/base.stl" download>STL</a><a href="../cad/base.step" download>STEP</a></div>
+        <div><b>03 &nbsp; Control panel</b><a href="../cad/controls.stl" download>STL</a><a href="../cad/controls.step" download>STEP</a></div>
+        <div><b>04 &nbsp; Keypad panel</b><a href="../cad/keypad.stl" download>STL</a><a href="../cad/keypad.step" download>STEP</a></div>
+        <div><b>05 &nbsp; Button cap, print two</b><a href="../cad/button.stl" download>STL</a><a href="../cad/button.step" download>STEP</a></div>
+      </div>
+      <details open><summary>Before you print</summary>
+        <p>Print the fit test first: it is the part of the lid around the module and uses about 8 g. The picture should sit centred, the knob should turn freely and both buttons should click.</p>
+        <p>Print both lids face down. Only the shallow recess of the keypad panel needs supports. The base measures 169 × 120 × 56 mm.</p>
+        <p>Building with a separate 0.96″ OLED, encoder and buttons? <a class="textlink" href="../o3Chords-studio.zip" download>The previous case</a> is for those.</p>
+      </details>
+      <div class="more"><a class="link" href="build.html">Step-by-step assembly →</a><a class="link" href="build.html#wiring">Wiring diagram →</a></div>
+      <a class="btn" href="../o3Chords-case.zip" download><svg><use href="#download"/></svg>Download all · ZIP</a>
+    </div>
+  </section>
+  <section class="wrap" id="bom"><div class="tag"><i class="bars"></i>06 / Hardware checklist</div><h2>Bill of materials.</h2><p class="intro">Parts for one o3Chords. Check the dimensions of each supplier’s example before ordering.</p><div class="more"><a class="link" href="build.html">Assembly guide →</a><a class="link" href="build.html#wiring">GPIO map →</a><a class="link" href="build.html#flash">Flash the firmware →</a></div><div class="check"><output id="count"></output><button id="clear">Clear checks</button></div><div class="bom-list"><article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>ESP32-S3 DevKitC-1</h3><p>The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.</p></div><div class="bom-links"><a href="https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en">Espressif · board &amp; suppliers</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>4×4 matrix keypad</h3><p>Adafruit PID 3844 — the case is designed around the 69 × 65.5 × 9.7 mm panel-mount footprint.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/3844">Adafruit 3844</a><a href="https://www.makersheet.com/en/negozio/prodotti/4x4-matrix-keypad/">EU supplier</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>Analog XY joystick</h3><p>Two analog outputs, powered at 3.3 V; push switch unused. The case expects a 32 × 24 mm board with holes at 27 × 19 mm. KY-023 variants differ in size; verify before printing.</p></div><div class="bom-links"><a href="https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023">Microwire · KY-023 example</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>OLED screen with rotary encoder</h3><p>One module with everything on it: a 1.3″ 128×64 screen (SH1106, I²C), an EC11 encoder with push switch and the CON and BAK buttons. Runs on 3.3 V. The board measures 65.2 × 35.1 mm. With the 0.96″ SSD1306 version, <a class="textlink" href="build.html#flash">change the display offset</a>.</p></div><div class="bom-links"><a href="https://www.bitsandparts.nl/en/display-oled-128x160-1.3-inch-i2c-white-with-ec11-rotary-encoder-p1931809">Bits &amp; Parts · example</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1</div><div><h3>USB-C data cable</h3><p>USB data and power, not a charge-only cable. Choose A-to-C or C-to-C to suit the MIDI host.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/4474">Adafruit · A-to-C example</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">As needed</div><div><h3>Wires and screws</h3><p>21 female jumper wires. For plastic: twelve 3 × 6 mm screws and eight 3 × 10 mm screws. For the keypad: four M3 × 8 mm screws with nuts. Four 10 mm rubber feet.</p></div><div class="bom-links"><a href="https://www.adafruit.com/product/2517">Hookup wire</a><a href="build.html#assembly">Where each one goes</a></div></article>
+<article class="bom-row"><div class="bom-qty"><input type="checkbox">1 set</div><div><h3>3D-printed case</h3><p>Base, two panels and two button caps, drawn for the parts in this list. Print the fit test first.</p></div><div class="bom-links"><a href="../o3Chords-case.zip" download>STL + STEP</a><a href="#build">Before you print</a></div></article></div><p class="fine"><strong>Important:</strong> use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the <a class="textlink" href="build.html">enclosure guide</a>, then follow the <a class="textlink" href="build.html#wiring">wiring table</a>. Links checked in December 2026; prices and stock may change. No affiliate links.</p></section>
+  <section class="wrap docs">
+    <h3>Goes well with</h3>
+    <a href="../zero-synth/">zero-synth, a synth for your chords</a>
+    <a href="../rpi-audio/">rpi-audio, the box that connects your gear</a>
+    <a href="../">All three projects</a>
+  </section>
+  <section class="wrap docs">
+    <h3>Build your o3Chords</h3>
+    <a href="learn.html">First session</a>
+    <a href="build.html">Assembly &amp; wiring</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md">Manual</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md">Joystick guide</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick/enclosure">Case source (CadQuery)</a>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
