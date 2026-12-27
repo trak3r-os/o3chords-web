@@ -9,7 +9,7 @@ build step, and every push goes live in about a minute.
 | `family.css` | The strip that joins the projects on top of every page | Written here |
 | `o3chords/` | [o3Chords](https://github.com/trak3r-os/esp-o3Chords). Its pictures, films and CAD files stay in `/art`, `/media` and `/cad`, so that older links keep working | Written here; `art/solo.wasm` comes from `tools/build-solo.sh` |
 | `rpi-audio/` | [rpi-audio](https://github.com/trak3r-os/rpi5-audioface) | **Generated.** Run `python3 tools/build-manual.py --site PATH/rpi-audio` in that repository; `media/` and `case/` are kept here |
-| `zero-synth/` | [zero-synth](https://github.com/trak3r-os/zero-synth). `player/` is the real firmware compiled to WebAssembly | Pages written here; the player comes from `tools/zero-player/` |
+| `zero-synth/` | [zero-synth](https://github.com/trak3r-os/zero-synth). `player/` is the real firmware compiled to WebAssembly | Pages written here; the player comes from `tools/zero-player/`, the case files from `tools/zero-case/` |
 
 `learn.html`, `build.html` and `es.html` at the root only redirect to the place where the o3Chords pages live now, and
 `index.html` does the same for its old section links (`/#bom`, `/#play`…).
