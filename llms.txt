@@ -1,0 +1,14 @@
+# o3Chords Agent Hub
+
+> Three DIY music projects. Check the guide for licensing, hardware evidence and USB roles.
+
+## Resources
+
+- [Builds and limitations](https://o3chords.com/agents/guide.md): Assembly summaries, versions and upstream sources.
+- [Catalog v1](https://o3chords.com/agents/catalog-v1.json): Partial BOMs and the browser synth bank.
+- [Schema v1](https://o3chords.com/agents/schema-v1.json): JSON Schema 2020-12.
+
+## Optional
+
+- [Agent Hub](https://o3chords.com/agents/): Browser tool instructions.
+- [Together](https://o3chords.com/#together): Interactive demo with manual audio start.

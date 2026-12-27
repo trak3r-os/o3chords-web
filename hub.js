@@ -9,8 +9,9 @@
     ['fm6', 'Tine Piano', 'FM piano'], ['physical', 'Bright Mallet', 'Struck bars'],
     ['tract', 'Cathedral Aah', 'Choir'], ['motor', 'Opera V12', 'V12 engine']];
   const pads = $('pads'), oled = $('oled'), say = $('say'), power = $('power'), quiet = $('quiet');
-  let zero, loading, ready = false, held = -1, last = 0, struck = -1, timer;
+  let zero, loading, ready = false, last = 0, struck = -1, timer;
 
+  const held = new Set();
   for (const [i, [name]] of chords.entries()) {
     const pad = document.createElement('button');
     pad.innerHTML = `<span>${i + 1}</span><b>${name}</b>`;
@@ -67,27 +68,30 @@
   // A chord by itself, so that the first tap, the button and every new sound are heard.
   function strike(i) {
     clearTimeout(timer);
-    if (struck >= 0 && struck !== held) release(struck);
+    if (struck >= 0 && !held.has(struck)) release(struck);
     struck = i;
     sound(i);
-    timer = setTimeout(() => { struck = -1; if (held !== i) release(i); }, 1100);
+    timer = setTimeout(() => { struck = -1; if (!held.has(i)) release(i); }, 1100);
   }
   async function play(i) {
     pads.children[i].classList.add('on');
-    held = last = i;
+    held.add(i);
+    last = i;
     if (ready) return sound(i);
     try { await start(); } catch { return pads.children[i].classList.remove('on'); }
-    if (last !== i) return;
-    if (held === i) sound(i); else strike(i);
+    if (held.has(i)) sound(i); else if (last === i) strike(i);
   }
   function release(i) {
     if (!pads.children[i].classList.contains('on')) return;
     pads.children[i].classList.remove('on');
-    if (held === i) held = -1;
-    if (zero) for (const note of chords[i].slice(1)) if (held < 0 || !chords[held].includes(note)) zero.note(note, 0);
+    held.delete(i);
+    if (zero) for (const note of chords[i].slice(1)) {
+      const shared = chords.some((chord, j) => chord.includes(note) && pads.children[j].classList.contains('on'));
+      if (!shared) zero.note(note, 0);
+    }
   }
 
-  power.onclick = () => start().then(() => { if (held < 0) strike(last); }, () => {});
+  power.onclick = () => start().then(() => { if (!held.size) strike(last); }, () => {});
   quiet.onclick = () => zero?.panic();
   const typing = event => event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input,select,textarea');
   addEventListener('keydown', event => {
@@ -97,6 +101,42 @@
   });
   addEventListener('keyup', event => { if (event.key >= '1' && event.key <= '7') release(event.key - 1); });
   addEventListener('blur', () => chords.forEach((_, i) => release(i)));
+
+  // No extra requests until the visitor opts in. Never call start() from a tool.
+  const toggle = $('agent-toggle');
+  const context = document.modelContext ?? navigator.modelContext;
+  if (toggle && typeof context?.registerTool === 'function') {
+    $('agent-option').hidden = false;
+    let session;
+    function disable() {
+      session?.abort();
+      toggle.checked = false;
+      $('agent-status').textContent = '';
+    }
+    addEventListener('pagehide', disable);
+    toggle.onchange = async () => {
+      if (!toggle.checked) return disable();
+      session = new AbortController();
+      const {signal} = session;
+      try {
+        const {register} = await import('./agents/tools.js');
+        if (signal.aborted) return;
+        await register(context, signal, {
+          sounds, choose,
+          stop: () => zero.panic(),
+          state: () => ({
+            ready, active: [...pads.children].some(p => p.classList.contains('on')),
+            engine: $('sounds').querySelector('[aria-pressed=true]').dataset.engine
+          })
+        });
+        if (!signal.aborted) $('agent-status').textContent = 'Tools enabled';
+      } catch {
+        if (signal.aborted) return;
+        disable();
+        $('agent-status').textContent = 'Tools unavailable';
+      }
+    };
+  }
 
   // A picture on the screen before anything is loaded.
   if (window.Zero?.preview) Zero.draw(oled, Zero.preview, {on: '#fff', off: '#000'});

@@ -15,3 +15,24 @@ build step, and every push goes live in about a minute.
 `index.html` does the same for its old section links (`/#bom`, `/#play`…).
 
 To look at the site before a push: `python3 -m http.server` in this folder.
+
+## Agent Hub v1
+
+GitHub Pages serves the committed files directly. The [guide](agents/guide.md) covers the public contract. llms.txt follows the [proposal](https://llmstxt.org/) for discovery, with no ranking guarantee.
+
+When the player changes, run `python tools/catalog.py` from the root to rebuild all engine and preset entries from the shipped bank. Review upstream revisions and site build guides before editing agents/projects.json. Update guide.md alongside changes. This deliberately keeps external branches from changing published hardware advice unattended. No scheduled jobs or secrets.
+
+With Python 3, jsonschema, playwright and Chromium installed:
+
+```sh
+python tools/catalog.py --check
+python -m http.server 8210 --bind 127.0.0.1
+# In another terminal, optionally set CHROME to a local Chromium executable.
+python tools/test_agents.py
+```
+
+[Chrome WebMCP](https://developer.chrome.com/docs/ai/agents) registration uses [AbortSignal](https://developer.chrome.com/docs/ai/webmcp/updates) and rejects stale calls even on implementations that ignore it. The suite exercises fallback and mock calls with real local WASM. The experimental browser check covers registration only. Validate discovery, invocation and revocation with an actual browser agent before claiming interoperability. No physical devices are exercised.
+
+### Future remote MCP proposal
+
+Consider a separate read-only service exposing catalog versions as resources and project lookup as a tool. Pin validated snapshots, reject arbitrary URLs, cap response sizes and rate-limit requests. Review hosting cost, access policy and licence attribution before deployment. Keep audio and hardware controls out of the service.
