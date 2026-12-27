@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Hub · o3Chords</title>
+<link rel="stylesheet" href="/hub.css?v=3">
+<style>
+main.wrap{max-width:48rem;padding-block:3rem}
+main h1{font-size:clamp(2.4rem,8vw,5rem);margin:2rem 0 1rem}
+main h2{font-size:1.45rem;margin:0 0 .4rem}
+main p{margin:.5rem 0 1rem}
+article{border-left:5px solid var(--own);padding-left:1rem;margin:2rem 0}
+</style>
+<main class="wrap">
+<a href="/">← o3chords.com</a>
+<h1>Agent Hub</h1>
+<p>Find a build plan, check a connection or explore the sounds shipped with the browser synth.</p>
+<nav><a href="/llms.txt">llms.txt</a> · <a href="guide.md">Markdown guide</a> · <a href="catalog-v1.json">Catalog v1</a> · <a href="schema-v1.json">JSON Schema</a></nav>
+<article class="o3"><h2>o3Chords</h2>
+<p>Turn a key press into a MIDI chord. The joystick guide targets a preview branch. Non-commercial licence.</p>
+<a href="/o3chords/build.html">Build the controller</a></article>
+<article class="rpi"><h2>rpi-audio</h2>
+<p>Host USB devices and mix their audio. Check the Pi model before printing the case.</p>
+<a href="/rpi-audio/build/">Build the hub</a></article>
+<article class="zero"><h2>zero-synth · ZERO-OS</h2>
+<p>Play MIDI through a Pi Zero. Check host and device roles first. Tracker standalone support still needs a physical test.</p>
+<a href="/zero-synth/build.html">Build the synth</a></article>
+<h2>Try WebMCP</h2>
+<p>Open the <a href="/#together">Together demo</a>. In supported browsers, tick “Allow demo tools” in the footer to share this page’s demo controls. Start audio yourself. An agent can read build plans, inspect the bank, choose a featured sound and silence the synth. Untick to revoke access. Reloading clears consent.</p>
+<p>The catalog works without WebMCP. Pictures on the front page are renders.</p>
+</main>
+</html>
