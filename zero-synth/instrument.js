@@ -71,15 +71,15 @@
   }
   function push() { zero?.push(); blink(); }
   function hold() { zero?.hold(); blink(); }
-  // Before it is on, every control points at the power button.
-  function nag() { power.focus({preventScroll: true}); box.classList.add('nag'); setTimeout(() => box.classList.remove('nag'), 260); }
+  // Before it is on, every control turns it on. A key brings its own note, the rest a phrase.
+  const wake = notes => synth.play('chorus_poly', 'Polar Keys', notes).catch(() => {});
   function blink() { down = true; redraw(); setTimeout(() => { down = false; redraw(); }, 110); }
 
   let grip = null, holdTimer = 0;
   const bearing = e => { const b = knob.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
   knob.addEventListener('pointerdown', e => {
     if (e.button) return;
-    if (!zero) return void (e.preventDefault(), nag());
+    if (!zero) return void (e.preventDefault(), wake());
     knob.setPointerCapture(e.pointerId);
     grip = {id: e.pointerId, x: e.clientX, y: e.clientY, a: bearing(e), rest: 0, moved: false, held: false};
     down = true; redraw();
@@ -128,7 +128,7 @@
     e.preventDefault();
   });
   const act = {left: () => turn(-1), right: () => turn(1), push, hold};
-  for (const b of box.querySelectorAll('[data-knob]')) b.addEventListener('click', () => zero ? act[b.dataset.knob]() : nag());
+  for (const b of box.querySelectorAll('[data-knob]')) b.addEventListener('click', () => zero ? act[b.dataset.knob]() : wake());
 
   // ---- macros ---------------------------------------------------------------
   macros.forEach((m, i) => {
@@ -196,7 +196,7 @@
   keys.addEventListener('pointerdown', async e => {
     if (e.button) return;
     e.preventDefault();
-    if (!zero) return void nag();
+    if (!zero) { const k = under(e); return void (k && wake([[[base + +k.dataset.n], 1, 1]])); }
     keys.focus({preventScroll: true});
     keys.releasePointerCapture?.(e.pointerId); down2.add(e.pointerId); touch(e);
   });
@@ -236,16 +236,16 @@
     if (HELD.includes(category)) return [[[category === 'ARP' ? 48 : 60], 3.6, 3.7]];
     return [48, 55, 60, 63, 67, 72, 67, 63].map((n, i) => [[n], i === 7 ? .8 : .24, .25]);
   }
-  async function phrase(engine, category) {
+  async function phrase(engine, category, notes = tune(engine, category)) {
     cancel();
     const mine = playing;
     await wait(60);
-    for (const [notes, length, step] of tune(engine, category)) {
+    for (const [chord, length, step] of notes) {
       if (mine !== playing) return;
-      for (const n of notes) { run.add(n); zero.note(n, 96); cap[n - base]?.classList.add('lit'); }
+      for (const n of chord) { run.add(n); zero.note(n, 96); cap[n - base]?.classList.add('lit'); }
       await wait(length * 1000);
       if (mine !== playing) return;
-      for (const n of notes) { run.delete(n); zero.note(n, 0); cap[n - base]?.classList.remove('lit'); }
+      for (const n of chord) { run.delete(n); zero.note(n, 0); cap[n - base]?.classList.remove('lit'); }
       await wait(Math.max(0, (step - length) * 1000));
     }
   }
@@ -267,6 +267,7 @@
         zero = synth.zero = z;
         box.classList.remove('starting'); box.classList.add('on');
         bus.dispatchEvent(new Event('on'));
+        await z.running; // on a phone, until the finger is lifted
         return z;
       } catch (err) {
         console.info('zero-synth:', err);
@@ -306,13 +307,13 @@
 
   const synth = window.synth = {
     on, silence, bus, screens, zero: null, state: null, turn, push, hold, phrase, cancel, wait, repaint: () => lastFrame && paint(lastFrame),
-    async play(engine, name) {
+    async play(engine, name, notes) {
       const z = await on();
       cancel(); stopAll(); z.panic();
       const list = z.engines.find(e => e.id === engine).presets, i = Math.max(0, list.findIndex(p => p.name === name));
       z.load(engine, i);
       await wait(120);
-      phrase(engine, list[i].category);
+      phrase(engine, list[i].category, notes);
     },
     async roll() {
       const z = await on();

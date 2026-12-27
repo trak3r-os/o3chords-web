@@ -57,6 +57,8 @@
       output.textContent = 'Audio unavailable';
       return;
     }
+    // Otherwise an iPhone with its ring switch off plays nothing.
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     context ??= new AudioContext();
     context.resume().catch(() => {output.textContent = 'Audio blocked';});
     const t = context.currentTime;

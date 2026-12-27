@@ -90,10 +90,19 @@ function ready() {
     display.textContent = 'Audio unavailable';
     return false;
   }
+  // Otherwise an iPhone with its ring switch off plays nothing.
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
   context ??= new AudioContext();
   context.resume().catch(() => { display.textContent = 'Audio blocked'; });
   return true;
 }
+// A phone allows sound when a finger is lifted, not when it lands on the stick.
+// So the very first push is answered with a chord, and the next ones play.
+for (const type of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(type, event => {
+  if (!context || context.state === 'running') return;
+  const push = type === 'pointerup' && event.target.closest?.('#pad');
+  context.resume().then(() => { if (push) play(current); }, () => {});
+}, {capture: true, passive: true});
 
 // One clock for the phrase and the joystick, in the firmware's ticks: 24 per
 // beat. Its parts are called a little ahead, with the time to sound at.

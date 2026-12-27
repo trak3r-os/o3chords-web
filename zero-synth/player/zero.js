@@ -13,14 +13,17 @@
 //     volume      0..1, default 0.8
 //     onprogress  called with 0..1 while the files arrive (about 0.7 MB on a
 //                 server that compresses, 2.3 MB otherwise)
-//   Outside a click create() works too, but nothing sounds or moves until
-//   zero.resume() is called in one. It throws when the browser cannot do it
-//   (needs AudioWorklet and WebAssembly SIMD, and https or localhost).
+//   Outside a click create() works too, but nothing sounds or moves until the
+//   next touch, click or key on the page: the player asks for the sound at each
+//   one while it is off. It throws when the browser cannot do it (needs
+//   AudioWorklet and WebAssembly SIMD, and https or localhost).
 //
 //   zero.engines    [{id, name, family, tagline, voices, presets: [{name, category}]}],
 //                   both lists in the order of the panel
 //   zero.output     the last AudioNode, connected to context.destination
 //   zero.volume     0..1
+//   zero.running    a promise that resolves once the browser lets it sound. A
+//                   phone allows that when a finger is lifted, not when it lands
 //   zero.context, zero.resume(), zero.suspend(), zero.close()
 //
 //   zero.note(n, velocity)    MIDI note; velocity 0..1 (or 2..127), 0 releases
@@ -85,16 +88,37 @@
 
   const clamp = (v, low, high) => Math.min(high, Math.max(low, Number(v) || 0));
 
+  // Asks for the sound at every touch, click and key until it is there, and
+  // again when a call or the lock screen has taken it away.
+  class Waker {
+    #context; #events = ["pointerup", "touchend", "click", "keydown"];
+    wanted = true;
+    constructor(context) {
+      this.#context = context;
+      this.running = new Promise(resolve => {
+        const look = () => { if (context.state === "running") { context.removeEventListener("statechange", look); resolve(); } };
+        context.addEventListener("statechange", look);
+        look();
+      });
+      for (const type of this.#events) addEventListener(type, this.ask, {capture: true, passive: true});
+      this.ask();
+    }
+    ask = () => { if (this.wanted && this.#context.state !== "running") this.#context.resume().catch(() => {}); };
+    stop() { for (const type of this.#events) removeEventListener(type, this.ask, {capture: true}); }
+  }
+
   class Zero extends EventTarget {
     static async create({base = home, context, volume = 0.8, onprogress} = {}) {
       base = new URL(base, document.baseURI);
       const own = !context;
       if (own) {
+        // Otherwise an iPhone with its ring switch off plays nothing.
+        if (navigator.audioSession) navigator.audioSession.type = "playback";
         try { context = new AudioContext({sampleRate: 44100, latencyHint: "interactive"}); }
         catch { context = new AudioContext(); }
       }
       if (!context.audioWorklet) throw new Error("This browser has no AudioWorklet, or the page is not served over https.");
-      context.resume().catch(() => {}); // while the click still counts
+      const waker = new Waker(context); // now, while the click still counts
       try {
         const seen = {}, total = Object.values(SIZE).reduce((a, b) => a + b);
         const get = name => fetchFile(new URL(name, base), n => {
@@ -106,20 +130,23 @@
           get("presets.json").then(bytes => JSON.parse(new TextDecoder().decode(bytes))),
           context.audioWorklet.addModule(new URL("worklet.js", base))
         ]);
-        const zero = new Zero(context, own, presets, volume);
+        const zero = new Zero(context, own, presets, volume, waker);
         await zero.#start(wasm, presets);
         if (onprogress) onprogress(1);
         return zero;
       } catch (error) {
+        waker.stop();
         if (own) context.close().catch(() => {});
         throw error;
       }
     }
 
-    #node; #own; #volume; #loaded;
+    #node; #own; #volume; #loaded; #waker;
 
-    constructor(context, own, bank, volume) {
+    constructor(context, own, bank, volume, waker) {
       super();
+      this.#waker = waker;
+      this.running = waker.running;
       this.context = context;
       this.#own = own;
       this.engines = bank.engines.map(({values, presets, ...engine}) =>
@@ -135,7 +162,7 @@
     }
 
     // Some browsers let a worklet work only while the context runs: then this
-    // does not wait for it, and the player starts with resume().
+    // does not wait for it, and the player starts with the sound.
     #start(wasm, presets) {
       return new Promise((resolve, reject) => {
         this.#loaded = {resolve, reject};
@@ -163,9 +190,10 @@
       this.#volume = clamp(v, 0, 1);
       this.output.gain.setTargetAtTime(this.#volume, this.context.currentTime, 0.015);
     }
-    resume() { return this.context.resume(); }
-    suspend() { return this.context.suspend(); }
+    resume() { this.#waker.wanted = true; return this.context.resume(); }
+    suspend() { this.#waker.wanted = false; return this.context.suspend(); }
     close() {
+      this.#waker.stop();
       this.#send("stop");
       this.#node.disconnect();
       this.output.disconnect();

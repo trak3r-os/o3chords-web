@@ -111,7 +111,6 @@ section{padding-block:clamp(72px,9vw,136px)}
 .start .btn{min-height:92px;font-size:24px;padding-inline:16px;gap:12px;width:100%}
 .start .btn .i{height:26px}
 .start p{font-size:17px;line-height:1.4}
-.nag .start .btn{background:var(--bg);color:var(--fg)}
 .desk{display:grid;gap:18px;visibility:hidden;font-size:17px;font-weight:700}
 .on .desk{visibility:visible}.on .start{display:none}
 .desk .btn{min-height:52px;padding:6px 14px;font-size:18px;gap:12px;width:100%}

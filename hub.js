@@ -9,7 +9,7 @@
     ['fm6', 'Tine Piano', 'FM piano'], ['physical', 'Bright Mallet', 'Struck bars'],
     ['tract', 'Cathedral Aah', 'Choir'], ['motor', 'Opera V12', 'V12 engine']];
   const pads = $('pads'), oled = $('oled'), say = $('say'), power = $('power'), quiet = $('quiet');
-  let zero, loading, held = -1;
+  let zero, loading, ready = false, held = -1, last = 0, struck = -1, timer;
 
   for (const [i, [name]] of chords.entries()) {
     const pad = document.createElement('button');
@@ -27,7 +27,7 @@
     button.textContent = label;
     button.dataset.engine = id;
     button.setAttribute('aria-pressed', id === sounds[0][0]);
-    button.onclick = async () => { await start(); choose(id); };
+    button.onclick = async () => { try { await start(); } catch { return; } choose(id); setTimeout(strike, 150, last); };
     $('sounds').append(button);
   }
 
@@ -47,6 +47,9 @@
         choose($('sounds').querySelector('[aria-pressed=true]').dataset.engine);
         power.hidden = true;
         quiet.hidden = false;
+        if (zero.context.state !== 'running') say.textContent = 'Lift your finger, or tap once more, to let the sound out.';
+        await zero.running;
+        ready = true;
         say.textContent = 'Hold a pad, or 1 to 7 on your keyboard. Pick another sound under the screen.';
       } catch (error) {
         power.disabled = false;
@@ -57,11 +60,25 @@
     })();
   }
 
+  function sound(i) {
+    pads.children[i].classList.add('on');
+    for (const [j, note] of chords[i].slice(1).entries()) zero.note(note, j ? 92 : 84);
+  }
+  // A chord by itself, so that the first tap, the button and every new sound are heard.
+  function strike(i) {
+    clearTimeout(timer);
+    if (struck >= 0 && struck !== held) release(struck);
+    struck = i;
+    sound(i);
+    timer = setTimeout(() => { struck = -1; if (held !== i) release(i); }, 1100);
+  }
   async function play(i) {
     pads.children[i].classList.add('on');
-    held = i;
-    if (!zero) { try { await start(); } catch { return pads.children[i].classList.remove('on'); } if (held !== i) return; }
-    for (const [j, note] of chords[i].slice(1).entries()) zero.note(note, j ? 92 : 84);
+    held = last = i;
+    if (ready) return sound(i);
+    try { await start(); } catch { return pads.children[i].classList.remove('on'); }
+    if (last !== i) return;
+    if (held === i) sound(i); else strike(i);
   }
   function release(i) {
     if (!pads.children[i].classList.contains('on')) return;
@@ -70,7 +87,7 @@
     if (zero) for (const note of chords[i].slice(1)) if (held < 0 || !chords[held].includes(note)) zero.note(note, 0);
   }
 
-  power.onclick = () => start().catch(() => {});
+  power.onclick = () => start().then(() => { if (held < 0) strike(last); }, () => {});
   quiet.onclick = () => zero?.panic();
   const typing = event => event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.('input,select,textarea');
   addEventListener('keydown', event => {
