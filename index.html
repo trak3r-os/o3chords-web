@@ -4,48 +4,102 @@
   <meta charset="utf-8">
   <script>
     // This address was the o3Chords page until December 2026: its section links now live in /o3chords/.
-    if (/^#(features|video|play|modes|tech|build|bom|stick|film|top)$/.test(location.hash) && location.hash !== '#top') location.replace('o3chords/' + location.hash);
+    if (/^#(features|video|play|modes|tech|build|bom|stick|film)$/.test(location.hash)) location.replace('o3chords/' + location.hash);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>o3Chords, rpi-audio and zero-synth: music hardware to build</title>
-  <meta name="description" content="Three open music projects to build at home: o3Chords plays chords, zero-synth makes the sound and rpi-audio connects your gear. Try them in the browser, then print, wire and flash your own.">
+  <title>o3Chords, rpi-audio and zero-synth: a controller, a hub and a synthesizer</title>
+  <meta name="description" content="Three music devices that work as one system: o3Chords plays chords, rpi-audio connects and mixes your gear, zero-synth makes the sound. See how they work together, try them in the browser and build your own.">
   <link rel="canonical" href="https://o3chords.com/">
-  <meta property="og:title" content="Three music machines to build yourself">
-  <meta property="og:description" content="A chord controller, a synthesizer and an audio hub. Try them in the browser, then build your own.">
-  <meta property="og:image" content="https://o3chords.com/art/family-social.jpg">
-  <meta property="og:image:alt" content="The three devices together: o3Chords, rpi-audio and zero-synth">
-  <link rel="icon" href="art/record.svg">
-  <link rel="preload" href="art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="family.css">
-  <link rel="stylesheet" href="hub.css">
+  <meta property="og:title" content="Three music devices that work as one system">
+  <meta property="og:description" content="A controller, a hub and a synthesizer. Use one, or all three. Plans, cases and firmware to build them yourself.">
+  <meta property="og:image" content="https://o3chords.com/art/family-social.jpg?v=2">
+  <meta property="og:image:alt" content="The three devices side by side: o3Chords on orange, rpi-audio on dark red and zero-synth on blue">
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="art/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="hub.css?v=3">
   <script defer src="zero-synth/player/zero.js?v=2"></script>
-  <script defer src="hub.js?v=2"></script>
+  <script defer src="hub.js?v=3"></script>
 </head>
 <body>
-<nav class="family" aria-label="Projects"><ul><li><a href="./" aria-current="true"><i></i><b>o3chords.com</b></a></li>
-<li><a href="o3chords/">o3Chords</a></li><li><a href="rpi-audio/">rpi-audio</a></li>
-<li><a href="zero-synth/">zero-synth</a></li></ul></nav>
-<main>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-current="page"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>
+  <nav aria-label="Products"><ul>
+    <li class="o3"><a href="o3chords/">o3Chords</a></li>
+    <li class="rpi"><a href="rpi-audio/">rpi-audio</a></li>
+    <li class="zero"><a href="zero-synth/">zero-synth</a></li>
+  </ul></nav>
+</div></header>
 
+<main id="main" tabindex="-1">
 <section class="hero">
-  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="say">
-      <h1>Build your own music machines</h1>
-      <p>o3Chords plays the chords, zero-synth makes the sound, and rpi-audio connects them to the rest of your gear.
-        Each one stands on its own, with its parts list, printed case and firmware.</p>
-      <p class="go"><a class="btn" href="#together">Play them here</a><a class="text" href="#first">Which one first?</a></p>
+    <h1>Three music devices that work as one system</h1>
+    <div>
+      <p>A controller that plays chords, a hub that connects your gear, and a synthesizer that makes the sound. Use one, or
+        all three. The plans, the printed cases and the firmware are here, so you can build them yourself.</p>
+      <p class="go"><a class="btn" href="#setups">See how they work together</a><a class="more" href="#compare">Compare the three</a></p>
     </div>
-    <picture class="group">
-      <source media="(max-width:760px)" srcset="art/family-tall.webp" width="900" height="1010">
-      <img src="art/family.webp" width="2000" height="940" alt="The three devices together: the o3Chords controller with its keypad and joystick, and the rpi-audio and zero-synth boxes, each with its screen on">
-    </picture>
+  </div>
+</section>
+
+<section class="line" aria-label="The three products">
+  <article class="unit o3">
+    <p class="role">Controller</p>
+    <h2><a href="o3chords/">o3Chords</a></h2>
+    <img src="art/line-o3.webp" width="1400" height="910" alt="o3Chords: a cream case with a screen, a knob and a joystick on the left and sixteen keys on the right" fetchpriority="high">
+    <p class="does">One key plays a whole chord. The joystick bends it, repeats it or improvises over it.</p>
+    <span class="see" aria-hidden="true">See o3Chords</span>
+  </article>
+  <article class="unit rpi">
+    <p class="role">Hub</p>
+    <h2><a href="rpi-audio/">rpi-audio</a></h2>
+    <img src="art/line-rpi.webp" width="1400" height="910" alt="rpi-audio: a light grey case with a black front panel, a screen and a red knob">
+    <p class="does">Joins your USB instruments, mixers and controllers, and gives them to your computer as one sound card.</p>
+    <span class="see" aria-hidden="true">See rpi-audio</span>
+  </article>
+  <article class="unit zero">
+    <p class="role">Synthesizer</p>
+    <h2><a href="zero-synth/">zero-synth</a></h2>
+    <img src="art/line-zero.webp" width="1400" height="910" alt="zero-synth: a white case with a small screen and one dark knob">
+    <p class="does">36 engines and 2132 sounds in a Raspberry Pi Zero, with one knob to reach them all.</p>
+    <span class="see" aria-hidden="true">See zero-synth</span>
+  </article>
+</section>
+
+<section class="setups" id="setups" tabindex="-1">
+  <div class="wrap">
+    <h2>What you can do with them</h2>
+    <div class="desk">
+      <ul class="ways" id="ways">
+        <li><button aria-pressed="true" data-wires="o3-rpi rpi-zero zero-rpi rpi-out">Play without a computer</button>
+          <p>o3Chords sends the chords, zero-synth plays them, and the sound leaves through the line output of the hub.</p></li>
+        <li><button aria-pressed="false" data-wires="o3-rpi rpi-zero zero-rpi rpi-host" data-host="Computer or sampler">Record every part</button>
+          <p>One USB cable goes to your computer or sampler. Each device keeps its own channels, up to 26 in and 26 out.</p></li>
+        <li><button aria-pressed="false" data-wires="rpi-zero zero-rpi gear-notes gear-rpi rpi-out rpi-host" data-host="Computer or sampler">Add the gear you have</button>
+          <p>Mixers, keyboards, guitar processors and trackers join over USB, and a keyboard can play zero-synth. A
+            scene brings your levels and connections back.</p></li>
+        <li><button aria-pressed="false" data-wires="o3-host host-zero zero-host" data-host="Phone, tablet or computer">Use one by itself</button>
+          <p>o3Chords plays any music app that takes MIDI, over USB or Bluetooth. zero-synth plugs into a Linux computer as a sound card with MIDI;
+            nobody has tried it on a Mac or on Windows yet.</p></li>
+      </ul>
+      <div class="map" id="map">
+        <svg aria-hidden="true"></svg>
+        <div class="node o3" data-n="o3"><img src="art/line-o3-s.webp" width="280" height="182" alt=""><p><strong>o3Chords</strong> plays the chords</p></div>
+        <div class="node rpi" data-n="rpi"><img src="art/line-rpi-s.webp" width="280" height="182" alt=""><p><strong>rpi-audio</strong> connects and mixes</p></div>
+        <div class="node zero" data-n="zero"><img src="art/line-zero-s.webp" width="280" height="182" alt=""><p><strong>zero-synth</strong> makes the sound</p></div>
+        <div class="node" data-n="out"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 2h18v28H7z"/><circle cx="16" cy="20" r="5.5"/><circle cx="16" cy="9" r="2.5"/></svg><p><strong>Speakers</strong></p></div>
+        <div class="node" data-n="host"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v15H5zM1 26h30"/></svg><p><strong id="host">Computer or sampler</strong></p></div>
+        <div class="node" data-n="gear"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3v26M16 3v26M25 3v26M4 20h6M13 10h6M22 16h6"/></svg><p><strong>Your gear</strong></p></div>
+      </div>
+      <p class="key"><span class="midi">Notes</span><span class="audio">Sound</span></p>
+    </div>
   </div>
 </section>
 
 <section class="together" id="together" tabindex="-1">
   <div class="wrap">
-    <h2>Play them together</h2>
+    <h2>Try it here</h2>
     <p class="lead">Seven keys, one chord each, as on o3Chords. The sound and the screen come from zero-synth's own firmware,
       running in this page.</p>
     <div class="console">
@@ -56,96 +110,43 @@
       </div>
       <div class="foot">
         <button class="btn" id="power">Turn on the sound</button>
-        <button class="text" id="quiet" hidden>Stop</button>
-        <p id="say" aria-live="polite">Loads the synth, then press the pads, or 1 to 7 on your keyboard.</p>
+        <button class="btn quiet" id="quiet" hidden>Stop</button>
+        <p id="say" aria-live="polite">Loads the synth, then press the keys, or 1 to 7 on your keyboard.</p>
       </div>
     </div>
-    <p class="more"><a href="zero-synth/">Try all 36 engines of zero-synth</a><a href="o3chords/#play">Try the o3Chords demo with its joystick</a><a href="rpi-audio/">Turn the knob of rpi-audio</a></p>
+    <ul class="demos"><li class="o3"><a href="o3chords/#play">Try the joystick of o3Chords</a></li><li class="rpi"><a href="rpi-audio/">Turn the knob of rpi-audio</a></li><li class="zero"><a href="zero-synth/">Play all 36 engines of zero-synth</a></li></ul>
   </div>
 </section>
 
-<section class="band o3">
+<section class="compare" id="compare" tabindex="-1">
   <div class="wrap">
-    <div class="tell">
-      <h2>o3Chords</h2>
-      <p class="lead">A pocket controller where one finger plays a chord. The other hand steers it with a joystick: bend it, play it
-        in rhythm, or let it improvise a solo.</p>
-      <dl><div><dt>16 keys</dt><dd>and 22 scales and genres</dd></div><div><dt>12 presets</dt><dd>for the joystick</dd></div>
-        <div><dt>USB and Bluetooth</dt><dd>MIDI, from an ESP32-S3</dd></div></dl>
-      <p class="links"><a class="btn" href="o3chords/">See o3Chords</a><a class="text" href="o3chords/learn.html">Learn to play it</a><a class="text" href="o3chords/build.html">Build it</a></p>
-    </div>
-    <figure><img src="art/havana.webp" width="1774" height="887" loading="lazy" alt="Poster of a saxophone player in a straw hat, with piano keys and notes"></figure>
-  </div>
-</section>
-
-<section class="band rpi">
-  <div class="wrap">
-    <figure><img src="rpi-audio/case/hero.webp" width="1600" height="1042" loading="lazy" alt="The rpi-audio box: a light grey case with a black front panel, its screen on and a knob"></figure>
-    <div class="tell">
-      <h2>rpi-audio</h2>
-      <p class="lead">A Raspberry Pi 5 that joins your mixers, instruments and controllers into one sound card. One cable goes to your
-        computer or sampler, or none at all.</p>
-      <dl><div><dt>26 in, 26 out</dt><dd>audio channels over USB</dd></div><div><dt>Every device</dt><dd>keeps its own channels, even
-        after you unplug it</dd></div><div><dt>One knob</dt><dd>for levels, connections and scenes</dd></div></dl>
-      <p class="links"><a class="btn" href="rpi-audio/">See rpi-audio</a><a class="text" href="rpi-audio/manual/">Read the guide</a><a class="text" href="rpi-audio/build/">Build it</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band zero">
-  <div class="wrap">
-    <div class="tell">
-      <h2>zero-synth</h2>
-      <p class="lead">A whole synthesizer in a Raspberry Pi Zero, the original board with a single core. It starts straight into
-        the instrument, with one knob and one small screen.</p>
-      <dl><div><dt>36 engines</dt><dd>from classic analog and FM to a singing throat</dd></div><div><dt>2132 sounds</dt><dd>and a
-        randomizer that breeds more</dd></div><div><dt>4 macros</dt><dd>the same MIDI controls on every engine</dd></div></dl>
-      <p class="links"><a class="btn" href="zero-synth/">See zero-synth</a><a class="text" href="zero-synth/play.html">Learn to play it</a><a class="text" href="zero-synth/build.html">Build it</a></p>
-    </div>
-    <figure><img src="zero-synth/case/hero.webp" width="1600" height="1332" loading="lazy" alt="The zero-synth box: a white case with a small screen and a dark knob"></figure>
-  </div>
-  <div class="wrap one"><p class="marks"><a href="zero-synth/" aria-label="Meet the 36 engines"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#viper"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#hypersaw"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#chorus_poly"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#jove"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#acid"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#ladder_mono"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#oracle"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#gfunk"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#soline"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#analog"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#trio"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#phase"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#sine"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#westcoast"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#fm"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#fm6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#digital"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#wavescan"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#padsynth"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#mutant"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#layered_pcm"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#physical"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#plaits"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#lofi"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#noise"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#wheel"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#beatbox"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#drum"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#motor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#rotor"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#dubsiren"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#gizmo"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#brown"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#tract"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#critter"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="zero-synth/img/marks.svg#elements"/></svg></a></p></div>
-</section>
-
-<section class="wires">
-  <div class="wrap">
-    <h2>How they connect</h2>
-    <p class="lead">Everything is plain USB. rpi-audio passes the notes of one device to another, takes the sound that comes back and sends
-      it to your speakers, your computer, or both. You can swap any of the three for gear you already have.</p>
-    <div class="map" id="map">
-      <svg aria-hidden="true"></svg>
-      <a href="o3chords/" data-n="o3"><strong>o3Chords</strong><span>plays the chords</span></a>
-      <a href="rpi-audio/" data-n="rpi"><strong>rpi-audio</strong><span>joins and mixes them</span></a>
-      <a href="zero-synth/" data-n="zero"><strong>zero-synth</strong><span>makes the sound</span></a>
-      <p data-n="out"><strong>Speakers</strong><span>from the box's own line output</span></p>
-      <p data-n="host"><strong>Computer or sampler</strong><span>sees one sound card</span></p>
-      <p data-n="gear"><strong>Your gear</strong><span>mixers, keyboards, trackers</span></p>
-    </div>
-    <p class="key"><span class="midi">Notes, over USB MIDI</span><span class="audio">Sound, over USB audio</span></p>
-  </div>
-</section>
-
-<section class="first" id="first" tabindex="-1">
-  <div class="wrap">
-    <h2>Which one first?</h2>
-    <div class="scroll"><table>
-      <thead><tr><td></td><th scope="col">o3Chords</th><th scope="col">rpi-audio</th><th scope="col">zero-synth</th></tr></thead>
+    <h2 id="first">Which one do you need?</h2>
+    <table>
+      <thead><tr><td></td>
+        <th scope="col" class="o3"><img src="art/line-o3-s.webp" width="280" height="182" alt=""><b>o3Chords</b><span>Controller</span></th>
+        <th scope="col" class="rpi"><img src="art/line-rpi-s.webp" width="280" height="182" alt=""><b>rpi-audio</b><span>Hub</span></th>
+        <th scope="col" class="zero"><img src="art/line-zero-s.webp" width="280" height="182" alt=""><b>zero-synth</b><span>Synthesizer</span></th></tr></thead>
       <tbody>
-        <tr><th scope="row">Build it if</th><td data-l="o3Chords">you want to play harmony without a keyboard</td><td data-l="rpi-audio">you have several USB instruments and one computer or sampler</td><td data-l="zero-synth">you want a small box full of sounds</td></tr>
+        <tr><th scope="row">Choose it if</th><td data-l="o3Chords">you want to play harmony without a keyboard</td><td data-l="rpi-audio">you have several USB instruments and one computer or sampler</td><td data-l="zero-synth">you want a small box full of sounds</td></tr>
         <tr><th scope="row">Makes sound alone</th><td data-l="o3Chords">No. It sends MIDI to your sounds</td><td data-l="rpi-audio">No. It carries the sound of your gear, and can play it through its own line output</td><td data-l="zero-synth">Yes, when something plays it. The sound leaves over USB; it has no audio jack</td></tr>
-        <tr><th scope="row">Board</th><td data-l="o3Chords">ESP32-S3 DevKitC-1</td><td data-l="rpi-audio">Raspberry Pi 5, or a Pi 4</td><td data-l="zero-synth">Raspberry Pi Zero, the original</td></tr>
-        <tr><th scope="row">On the front</th><td data-l="o3Chords">Screen, knob, two buttons, joystick, 16 keys</td><td data-l="rpi-audio">Screen, knob, two buttons</td><td data-l="zero-synth">Screen and knob</td></tr>
+        <tr><th scope="row">Connects by</th><td data-l="o3Chords">USB and Bluetooth MIDI</td><td data-l="rpi-audio">USB audio and MIDI, line output</td><td data-l="zero-synth">USB audio and MIDI, on one cable</td></tr>
+        <tr><th scope="row">Controls</th><td data-l="o3Chords">Screen, knob, two buttons, joystick, 16 keys</td><td data-l="rpi-audio">Screen, knob, two buttons</td><td data-l="zero-synth">Screen and knob</td></tr>
+        <tr><th scope="row">Runs on</th><td data-l="o3Chords">ESP32-S3 DevKitC-1</td><td data-l="rpi-audio">Raspberry Pi 5, or a Pi 4</td><td data-l="zero-synth">Raspberry Pi Zero, the original</td></tr>
         <tr><th scope="row">Printed case</th><td data-l="o3Chords">169 × 120 × 56 mm</td><td data-l="rpi-audio">133 × 118 × 52 mm</td><td data-l="zero-synth">133 × 118 × 39 mm</td></tr>
         <tr><th scope="row">Licence</th><td data-l="o3Chords">CC BY-NC-SA 4.0</td><td data-l="rpi-audio">GPL 3.0 or later</td><td data-l="zero-synth">MIT</td></tr>
-        <tr class="links-row"><th scope="row"></th><td data-l="o3Chords"><a href="o3chords/#bom">Parts list</a><a href="o3chords/build.html">Build guide</a></td><td data-l="rpi-audio"><a href="rpi-audio/build/#parts">Parts list</a><a href="rpi-audio/build/">Build guide</a></td><td data-l="zero-synth"><a href="zero-synth/build.html#parts">Parts list</a><a href="zero-synth/build.html">Build guide</a></td></tr>
+        <tr class="build"><th scope="row">Build it</th><td data-l="o3Chords"><a href="o3chords/build.html">Build guide</a><a href="o3chords/#bom">Parts list</a></td><td data-l="rpi-audio"><a href="rpi-audio/build/">Build guide</a><a href="rpi-audio/build/#parts">Parts list</a></td><td data-l="zero-synth"><a href="zero-synth/build.html">Build guide</a><a href="zero-synth/build.html#parts">Parts list</a></td></tr>
       </tbody>
-    </table></div>
+    </table>
   </div>
 </section>
 </main>
+
 <footer><div class="wrap">
-  <a class="brand" href="#top"><i class="record"></i>o3Chords</a>
-  <ul><li><a href="https://github.com/trak3r-os/esp-o3Chords">o3Chords on GitHub</a></li><li><a href="https://github.com/trak3r-os/rpi5-audioface">rpi-audio on GitHub</a></li><li><a href="https://github.com/trak3r-os/zero-synth">zero-synth on GitHub</a></li><li><a href="zero-synth/player/LICENSES.txt">Licences of the synth on this page</a></li></ul>
+  <a class="brand" href="./"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>
+  <nav aria-label="o3Chords"><h2>o3Chords</h2><ul><li><a href="o3chords/">Overview</a></li><li><a href="o3chords/learn.html">Learn to play it</a></li><li><a href="o3chords/build.html">Build guide</a></li><li><a href="https://github.com/trak3r-os/esp-o3Chords">GitHub</a></li></ul></nav>
+  <nav aria-label="rpi-audio"><h2>rpi-audio</h2><ul><li><a href="rpi-audio/">Overview</a></li><li><a href="rpi-audio/manual/">User guide</a></li><li><a href="rpi-audio/build/">Build guide</a></li><li><a href="https://github.com/trak3r-os/rpi5-audioface">GitHub</a></li></ul></nav>
+  <nav aria-label="zero-synth"><h2>zero-synth</h2><ul><li><a href="zero-synth/">Overview</a></li><li><a href="zero-synth/play.html">Learn to play it</a></li><li><a href="zero-synth/build.html">Build guide</a></li><li><a href="https://github.com/trak3r-os/zero-synth">GitHub</a></li></ul></nav>
+  <p class="fine">The pictures of the devices are 3D renders. <a href="zero-synth/player/LICENSES.txt">Licences of the synth on this page</a> · <a href="art/licenses.txt">Licences of the typefaces</a></p>
 </div></footer>
 </body>
 </html>

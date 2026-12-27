@@ -50,11 +50,11 @@
         if (zero.context.state !== 'running') say.textContent = 'Lift your finger, or tap once more, to let the sound out.';
         await zero.running;
         ready = true;
-        say.textContent = 'Hold a pad, or 1 to 7 on your keyboard. Pick another sound under the screen.';
+        say.textContent = 'Hold a key, or 1 to 7 on your keyboard. Pick another sound under the screen.';
       } catch (error) {
         power.disabled = false;
         loading = undefined;
-        say.textContent = 'The synth could not start in this browser. The three projects below have pictures and videos.';
+        say.textContent = 'The synth could not start in this browser. The film above shows how it sounds.';
         throw error;
       }
     })();
@@ -102,24 +102,72 @@
   if (window.Zero?.preview) Zero.draw(oled, Zero.preview, {on: '#fff', off: '#000'});
   else { const still = new Image(); still.onload = () => { const pen = oled.getContext('2d'); pen.imageSmoothingEnabled = false; pen.drawImage(still, 0, 0, oled.width, oled.height); }; still.src = 'art/oled-zero.png'; }
 
-  // ---- The wires of the map, drawn between the boxes wherever the layout puts them.
-  const map = $('map'), svg = map.querySelector('svg');
-  const wires = [['o3', 'rpi', 'midi', -14], ['rpi', 'zero', 'midi', -14], ['zero', 'rpi', 'audio', 14], ['rpi', 'out', 'audio', 0], ['rpi', 'host', 'audio', 0], ['gear', 'rpi', 'audio', 0]];
+  // ---- Four ways to connect them: the chosen one shows its devices and their wires.
+  const map = $('map'), svg = map.querySelector('svg'), ways = [...$('ways').querySelectorAll('button')];
+  const node = name => map.querySelector(`[data-n=${name}]`);
+  // name: from, side and height on it, to, side and height, what it carries
+  const wires = {
+    'o3-rpi': ['o3', 'r', .5, 'rpi', 'l', .22, 'midi'], 'rpi-zero': ['rpi', 'l', .58, 'zero', 'r', .34, 'midi'],
+    'zero-rpi': ['zero', 'r', .66, 'rpi', 'l', .8, 'audio'], 'rpi-out': ['rpi', 'r', .25, 'out', 'l', .5, 'audio'],
+    'rpi-host': ['rpi', 'r', .5, 'host', 'l', .5, 'audio'], 'gear-notes': ['gear', 'l', .3, 'rpi', 'r', .68, 'midi'],
+    'gear-rpi': ['gear', 'l', .66, 'rpi', 'r', .84, 'audio'], 'o3-host': ['o3', 'r', .5, 'host', 'l', .25, 'midi'],
+    'host-zero': ['host', 'l', .55, 'zero', 'r', .34, 'midi'], 'zero-host': ['zero', 'r', .66, 'host', 'l', .8, 'audio']
+  };
+  const chosen = () => ways.find(b => b.getAttribute('aria-pressed') === 'true');
   function wire() {
-    const base = map.getBoundingClientRect(), tall = innerWidth <= 760;
-    const box = name => { const r = map.querySelector(`[data-n=${name}]`).getBoundingClientRect(); return {l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top, y: (r.top + r.bottom) / 2 - base.top}; };
-    const paths = wires.map(([from, to, kind, shift], n) => {
-      const a = box(from), b = box(to);
-      let d;
-      if (tall) { const x = 3 + n * 7, at = (name, y) => y + (name === 'rpi' ? (n - 2.5) * 11 : shift / 2); d = `M${a.l} ${at(from, a.y)}H${x}V${at(to, b.y)}H${b.l}`; }
-      else {
-        const right = b.l > a.r - 1, x1 = right ? a.r : a.l, x2 = right ? b.l : b.r, y1 = a.y + shift, y2 = b.y + (b.y === a.y ? shift : Math.sign(a.y - b.y) * 26 + shift), m = (x1 + x2) / 2;
-        d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
-      }
-      return `<path class="${kind}" d="${d}"/><path class="${kind} run" d="${d}"/>`;
-    });
+    const base = map.getBoundingClientRect(), tall = innerWidth <= 760, used = chosen().dataset.wires.split(' ');
+    const at = (name, side, share) => { const r = node(name).getBoundingClientRect(); return [(side === 'l' ? r.left : r.right) - base.left, r.top + r.height * share - base.top]; };
     svg.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
-    svg.innerHTML = paths.join('');
+    svg.innerHTML = used.map((key, n) => {
+      const [from, side, share, to, side2, share2, kind] = wires[key];
+      let d;
+      if (tall) {
+        const [x1, y1] = at(from, 'l', share), [x2, y2] = at(to, 'l', share2), x = 14 + n * 10;
+        d = `M${x1} ${y1}H${x + 7}Q${x} ${y1} ${x} ${y1 + Math.sign(y2 - y1) * 7}V${y2 - Math.sign(y2 - y1) * 7}Q${x} ${y2} ${x + 7} ${y2}H${x2}`;
+      } else {
+        const [x1, y1] = at(from, side, share), [x2, y2] = at(to, side2, share2), m = Math.max(26, Math.abs(x2 - x1) / 2), out = s => s === 'l' ? -m : m;
+        d = `M${x1} ${y1}C${x1 + out(side)} ${y1} ${x2 + out(side2)} ${y2} ${x2} ${y2}`;
+      }
+      return `<path class="${kind}" d="${d}"/>` + (kind === 'audio' ? `<path class="pulse" d="${d}"/>` : '');
+    }).join('');
   }
+  function connect(button) {
+    for (const b of ways) b.setAttribute('aria-pressed', b === button);
+    const used = button.dataset.wires.split(' ').flatMap(key => [wires[key][0], wires[key][3]]);
+    for (const n of map.querySelectorAll('.node')) n.classList.toggle('off', !used.includes(n.dataset.n));
+    if (button.dataset.host) $('host').textContent = button.dataset.host;
+    wire();
+  }
+  for (const b of ways) b.onclick = () => connect(b);
+  connect(chosen());
   new ResizeObserver(wire).observe(map);
+
+  const film = $('family-film');
+  if (film) cinema();
+  function cinema() {
+    // ---- The film: one click starts it, and the chapters jump to their place.
+    const begin = film.parentElement.querySelector('.start');
+    const chapters = [[0, 'o3Chords', 'o3'], [12, 'zero-synth', 'zero'], [24, 'rpi-audio', 'rpi'], [36, 'All three together'], [50, 'What you can do'], [72, 'Build them']];
+    const run = () => { begin.hidden = true; film.controls = true; film.play().catch(() => {}); };
+    film.controls = false;
+    begin.hidden = false;
+    begin.onclick = run;
+    film.addEventListener('click', event => { if (!begin.hidden) { event.preventDefault(); run(); } });
+    film.addEventListener('play', () => { begin.hidden = true; film.controls = true; });
+    for (const [time, name, own] of chapters) {
+      const item = document.createElement('li'), button = document.createElement('button');
+      if (own) item.className = own;
+      button.innerHTML = `<span>${Math.floor(time / 60)}:${String(time % 60).padStart(2, '0')}</span>${name}`;
+      button.onclick = () => { film.currentTime = time; run(); };
+      item.append(button);
+      $('chapters').append(item);
+    }
+    film.addEventListener('timeupdate', () => {
+      const now = chapters.findLastIndex(([time]) => film.currentTime >= time - .05);
+      [...$('chapters').querySelectorAll('button')].forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    });
+    for (const link of document.querySelectorAll('[data-film]')) link.addEventListener('click', run);
+    // The film and the synth do not play over each other.
+    film.addEventListener('play', () => zero?.panic());
+  }
 })();
