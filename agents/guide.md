@@ -18,7 +18,7 @@ Choose the hub or the Pi 5 enclosure first. Fit the DAC and panel for the box, t
 
 [Panel and installation guide](https://o3chords.com/zero-synth/build.html) · [ZERO-OS](https://github.com/trak3r-os/zero-synth/tree/019452f3443b1b029084be4253b48c4d7556d977)
 
-Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. The Tracker path has unit tests only and port power is unverified. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
+Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. Use a single power source as described in the USB warning. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
 
 ## Reading v1
 
