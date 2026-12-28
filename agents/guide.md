@@ -22,7 +22,7 @@ Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build
 
 ## Reading v1
 
-The [schema](https://o3chords.com/agents/schema-v1.json) separates projects from the demo. Stable requires release evidence, preview marks experimental work and unknown means unconfirmed. Read evidence and compatibility together. Front-page device images are renders. The demo lists the Together scale and the full shipped bank by engine ID and preset name. Only the six featured pairs can be loaded on the front page.
+The [schema](https://o3chords.com/agents/schema-v1.json) separates projects from the demo. Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Read evidence and compatibility together. Front-page device images are renders. The demo lists the Together scale and the full shipped bank by engine ID and preset name. Only the six featured pairs can be loaded on the front page.
 
 ## Optional browser tools
 

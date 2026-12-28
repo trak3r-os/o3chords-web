@@ -58,10 +58,9 @@
             "minLength": 1
           },
           "status": {
+            "description": "Hardware and enclosure testing reported by the project owner. Independent verification and release stability are outside this field.",
             "enum": [
-              "stable",
-              "preview",
-              "unknown"
+              "owner-confirmed"
             ]
           },
           "evidence": {
