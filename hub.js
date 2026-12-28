@@ -185,29 +185,52 @@
   const film = $('family-film');
   if (film) cinema();
   function cinema() {
-    // ---- The film: one click starts it, and the chapters jump to their place.
-    const begin = film.parentElement.querySelector('.start');
-    const chapters = [[0, 'o3Chords', 'o3'], [12, 'zero-synth', 'zero'], [24, 'rpi-audio', 'rpi'], [36, 'All three together'], [50, 'What you can do'], [72, 'Build them']];
-    const run = () => { begin.hidden = true; film.controls = true; film.play().catch(() => {}); };
-    film.controls = false;
-    begin.hidden = false;
-    begin.onclick = run;
-    film.addEventListener('click', event => { if (!begin.hidden) { event.preventDefault(); run(); } });
-    film.addEventListener('play', () => { begin.hidden = true; film.controls = true; });
-    for (const [time, name, own] of chapters) {
-      const item = document.createElement('li'), button = document.createElement('button');
-      if (own) item.className = own;
-      button.innerHTML = `<span>${Math.floor(time / 60)}:${String(time % 60).padStart(2, '0')}</span>${name}`;
-      button.onclick = () => { film.currentTime = time; run(); };
-      item.append(button);
-      $('chapters').append(item);
-    }
-    film.addEventListener('timeupdate', () => {
-      const now = chapters.findLastIndex(([time]) => film.currentTime >= time - .05);
-      [...$('chapters').querySelectorAll('button')].forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    // ---- The film. YouTube loads only when somebody plays it; the chapters jump to their place.
+    const HOST = 'https://www.youtube-nocookie.com';
+    const chapters = [[0, 'o3Chords', 'o3'], [14.4, 'zero-synth', 'zero'], [26.4, 'rpi-audio', 'rpi'], [36, 'All three together'], [50.4, 'What you can do'], [67.2, 'Each one by itself']];
+    const list = $('chapters');
+    let frame = null, ready = false;
+    const tell = message => frame.contentWindow.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...message }), HOST);
+    const command = (func, ...args) => tell({ event: 'command', func, args });
+    const mark = time => {
+      const now = chapters.findLastIndex(([start]) => time >= start - .05);
+      list.querySelectorAll('button').forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    };
+    const run = time => {
+      zero?.panic();                       // the film and the synth do not play over each other
+      if (frame && ready) {
+        if (time !== undefined) command('seekTo', time, true);
+        command('playVideo');
+        return;
+      }
+      frame?.remove();
+      ready = false;
+      frame = document.createElement('iframe');
+      frame.title = film.dataset.title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuses to play without it
+      frame.src = `${HOST}/embed/${film.dataset.video}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${Math.floor(time || 0)}`;
+      frame.onload = () => tell({ event: 'listening' });
+      film.replaceChildren(frame);
+      mark(time || 0);
+    };
+    addEventListener('message', event => {
+      if (event.origin !== HOST || event.source !== frame?.contentWindow) return;
+      let news;
+      try { news = JSON.parse(event.data); } catch { return; }
+      ready = true;
+      if (typeof news.info?.currentTime === 'number') mark(news.info.currentTime);
     });
-    for (const link of document.querySelectorAll('[data-film]')) link.addEventListener('click', run);
-    // The film and the synth do not play over each other.
-    film.addEventListener('play', () => zero?.panic());
+    film.querySelector('.start').onclick = event => { event.preventDefault(); run(); frame.focus({ preventScroll: true }); };
+    for (const [time, name, own] of chapters) {
+      const item = document.createElement('li'), button = document.createElement('button'), whole = Math.floor(time);
+      if (own) item.className = own;
+      button.innerHTML = `<span>${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}</span>${name}`;
+      button.onclick = () => run(time);
+      item.append(button);
+      list.append(item);
+    }
+    for (const link of document.querySelectorAll('[data-film]')) link.addEventListener('click', () => run());
   }
 })();

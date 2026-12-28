@@ -16,9 +16,9 @@
   <meta property="og:image:alt" content="The three devices side by side: o3Chords on orange, rpi-audio on dark red and zero-synth on blue">
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="hub.css?v=3">
+  <link rel="stylesheet" href="hub.css?v=4">
   <script defer src="zero-synth/player/zero.js?v=2"></script>
-  <script defer src="hub.js?v=4"></script>
+  <script defer src="hub.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -38,7 +38,7 @@
     <div>
       <p>A controller that plays chords, a hub that connects your gear, and a synthesizer that makes the sound. Use one, or
         all three. The plans, the printed cases and the firmware are here, so you can build them yourself.</p>
-      <p class="go"><a class="btn" href="#setups">See how they work together</a><a class="more" href="#compare">Compare the three</a></p>
+      <p class="go"><a class="btn" href="#together-film" data-film><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Watch the film</a><a class="more" href="#compare">Compare the three</a></p>
     </div>
   </div>
 </section>
@@ -65,6 +65,21 @@
     <p class="does">36 engines and 2132 sounds in a Raspberry Pi Zero, with one knob to reach them all.</p>
     <span class="see" aria-hidden="true">See zero-synth</span>
   </article>
+</section>
+
+<section class="film" id="together-film" tabindex="-1">
+  <div class="wrap">
+    <h2>How they work together</h2>
+    <p class="lead">The controller sends the notes, the synthesizer plays them, and the hub carries everything to your speakers
+      or your computer.</p>
+    <div class="player" id="family-film" data-video="absddkiOmu8" data-title="The film of o3Chords, rpi-audio and zero-synth">
+      <img src="art/film-family.webp" srcset="art/film-family-s.webp 800w, art/film-family.webp 1600w" sizes="(max-width:1360px) 100vw, 1280px" width="1600" height="900" loading="lazy" alt="o3Chords and zero-synth connected to rpi-audio, which plays through two speakers">
+      <a class="start" href="https://www.youtube.com/watch?v=absddkiOmu8"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the film</span></a></div>
+    <ol class="chapters" id="chapters"></ol>
+    <p class="fine">A 3D film made from the files of the cases you can print. The three devices show their real screens; the laptop, the phone
+      and the other gear are drawings. All the music is played by zero-synth's firmware. The film loads from YouTube when you play it, or you can
+      <a href="https://www.youtube.com/watch?v=absddkiOmu8">watch it there</a>.</p>
+  </div>
 </section>
 
 <section class="setups" id="setups" tabindex="-1">
