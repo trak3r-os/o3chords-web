@@ -379,7 +379,7 @@ They show what each part is. Shops run out of them.</p>
 <section class="part print box" id="print"><div class="wrap">
 <div class="two"><div><h2>Print the case</h2>
 <p class="intro">Every part lies flat on a 180 × 180 mm bed, already turned the right way. No supports.</p>
-<div class="warn"><p><b>Nobody has printed this case yet.</b> It was checked on screen only, and some sizes come from photos. Print the
+<div class="warn"><p>Print the
 fit test, measure your own parts, and tell us <a href="https://github.com/trak3r-os/rpi5-audioface/issues">what did not fit</a>.</p></div>
 <p class="go dark"><a href="../cad/rpi-audio-case.zip" download>Download everything (zip)</a><a href="https://github.com/trak3r-os/rpi5-audioface/tree/main/hardware/enclosure">See the files on GitHub</a></p></div>
 <figure><img src="img/print-parts.webp" width="900" height="615" srcset="img/print-parts.webp 900w, ../case/print-parts.webp 1600w" sizes="(max-width:900px) 92vw, 600px" loading="lazy" alt="The printed parts laid out as they go on the bed: tub, lid, front panel, side plate, clamp, hatch, five clips and the knob"><figcaption>Render of
@@ -585,8 +585,7 @@ gear.</span></label></li>
 <b>Machine</b>.</span><span class="hub">Run <code>cat /sys/class/thermal/thermal_zone0/temp</code> after an
 hour: it is in thousandths of a degree.</span> It should stay well below 80 °C.</span></label></li></ul>
 <p class="box">All ticked? Switch it off with <b>Power</b>, <b>Shut down</b>, wait until the green light on the Pi stops blinking,
-unplug it and go back to <a href="#step8">step 8</a> to close the box. Then look at the temperature once more: nobody has measured it
-with the lid on.</p></div>
+unplug it and go back to <a href="#step8">step 8</a> to close the box. Then look at the temperature once more with the lid on.</p></div>
 <div><h3>If something is wrong</h3>
 <details class="box"><summary>The display stays dark</summary><p>Unplug everything first. Check 3.3 V and ground at the module, then SDA on
 pin 3 and SCL on pin 5. The display has to be an SH1106 at address 0x3C. If it still stays dark, run the test from the

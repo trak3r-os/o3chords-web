@@ -8,6 +8,12 @@ base = 'http://127.0.0.1:8210'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
     print(browser.version)
+    catalog = browser.new_context().request.get(base + "/agents/catalog-v1.json").json()
+    assert catalog["demo"]["status"] == "demo"
+    assert len(catalog["projects"]) == 3
+    for project in catalog["projects"]:
+        assert project["status"] == "owner-confirmed"
+        assert "project owner confirms" in project["evidence"]
     for width in (1280, 390):
         p = browser.new_page(viewport={'width': width, 'height': 850}, has_touch=width == 390)
         p.set_default_timeout(6000)

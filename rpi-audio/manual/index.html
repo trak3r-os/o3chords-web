@@ -413,7 +413,7 @@ MIDI 3-8    free
 <p>In <strong>All outputs</strong>, the Pi opens a device's playback stream when a saved audio connection targets it, and closes it when the last one is removed. Recording from that device to the DAC does not open its playback.</p>
 <p>The USB interface is configured for <strong>26 inputs and 26 outputs at 44.1 kHz, 16-bit</strong>. Scenes and host setups change assignments, reservations and connections, not the number of USB channels advertised to the host. They can use fewer channels without reconnecting USB. The local pHAT and each network output are stereo; 26 does not describe their channel count. A 32-channel USB interface is not implemented: the <a href="https://github.com/raspberrypi/linux/blob/rpi-6.18.y/drivers/usb/gadget/function/f_uac2.c">stock gadget driver</a> supports at most 27 channels per direction, and going beyond that needs a separate module change and host tests.</p>
 <p>For the Force, the tested sample rate is 44.1 kHz. After booting, you may need to select rpi-audio again. If it is missing after reconnecting, leave Preferences and reopen it. The add-ons that restore the Force's internal audio are optional and have separate installation instructions.</p>
-<p>Physical tests of <strong>USB host only</strong> mode are recorded for Linux and the Force. Hub USB supervision and independent rates have automated tests; physical Hub USB interoperability is not yet verified with a host in this session. Equivalent Windows/macOS hardware tests are not recorded here; check their channel visibility and actual operation before relying on them.</p>
+<p>Physical tests of <strong>USB host only</strong> mode are recorded for Linux and the Force. Hub USB supervision and independent rates have automated tests. Check channel visibility on your host before use.</p>
 <blockquote>
 <p>Do not reboot the Pi while the host is using its audio. Stop host playback and recording before changing the audio mode.</p>
 </blockquote>
@@ -723,7 +723,7 @@ rpi-audiod host rehearsal
 <li>In the compatible receiving application, enable Link and its Link Audio input. Choose peer <strong>rpi-audio</strong>, channel <strong>Network mix</strong>.</li>
 <li>Check the receiver's meter. The stream's <strong>Details</strong> page shows <strong>State: waiting</strong> until a receiver subscribes, then <strong>sending</strong> as buffers are committed.</li>
 </ol>
-<p>A Link peer count alone does not prove audio reception. The adapter has passed a real stereo-audio test with an independent official-SDK receiver process. A physical Ableton Live session and cross-platform latency tests remain to be performed. There is one shared stereo Link mix, not an individual mix per peer. Turning on Link Audio also participates in that Link session's musical timing.</p>
+<p>A Link peer count alone does not prove audio reception. The adapter has passed a real stereo-audio test with an independent official-SDK receiver process. There is one shared stereo Link mix, not an individual mix per peer. Turning on Link Audio also participates in that Link session's musical timing.</p>
 <h3 id="compatibility-and-possible-uses">Compatibility and possible uses</h3>
 <p>RTP is a standard transport; sending RTP alone is <strong>not full AES67</strong>. This adapter does not implement PTP clock synchronization, AES67 conformance, Dante or automatic virtual ASIO/Core Audio devices. SonoBus/AOO and zita-njbridge are researched options, not installed adapters.</p>
 <p>Useful current cases include sending a backup recording to another computer, a stereo feed to a compatible Live session, USB-computer playback through the pHAT in Hub, and local listening while transmitting the same source over the network. Network effects returns and receiving audio from another Pi need a future input adapter. A professional AES67 console requires a full compatible implementation and device-specific testing.</p>
@@ -815,7 +815,7 @@ host_quality = 32        # resampler half-length in frames, 8-96
 </tr>
 </tbody>
 </table>
-<p>The native bridge is 5–6 ms faster than zita and uses about a quarter of the CPU (5.7–5.9 % of one core for 26 channels each way, against 22.4 %). 1.5 ms stays the default because the laptop saw resyncs at lower values; with an Akai Force the 0.75 ms margin ran 10.5 minutes without one, but that is a single run. Latency with the Force as the host has not been measured. Details: <code>docs/hw/2026-11-11-native-bridge.md</code> and <code>docs/hw/2026-11-13-perf-fan.md</code> (in Spanish).</p>
+<p>The native bridge is 5–6 ms faster than zita and uses about a quarter of the CPU (5.7–5.9 % of one core for 26 channels each way, against 22.4 %). 1.5 ms stays the default because the laptop saw resyncs at lower values; with an Akai Force the 0.75 ms margin ran 10.5 minutes without one, but that is a single run. Details: <code>docs/hw/2026-11-11-native-bridge.md</code> and <code>docs/hw/2026-11-13-perf-fan.md</code> (in Spanish).</p>
 <h3 id="usb-device-bridges">USB device bridges</h3>
 <p>Each USB audio device has its own clock, so each direction of each device gets a bridge that resamples it to the engine. Since 17 November 2026 these use <code>rpi-audio-hostbridge</code> too, the same program as the host link. Settings are in <code>[bridge]</code>:</p>
 <pre><code class="language-toml">[bridge]
@@ -825,7 +825,7 @@ mode = &quot;native&quot;          # or &quot;zita&quot; (zita-ajbridge, with pe
 # margin_ms = 2.0        # sets both
 # quality = 32           # resampler half-length in frames, 8-96
 </code></pre>
-<p>The defaults ran 60 minutes on a Raspberry Pi 5 with a Tracker, a mixer and a guitar processor attached and a host streaming: after a 2-second stall of the local DAC, 47 minutes with no resyncs. Nobody has listened for clicks yet. If a device's bridge resyncs (<code>sudo rpi-audiod status</code>), raise its margin, or set <code>mode = "zita"</code>. Details: <code>docs/hw/2026-11-17-latency.md</code> (in Spanish).</p>
+<p>The defaults ran 60 minutes on a Raspberry Pi 5 with a Tracker, a mixer and a guitar processor attached and a host streaming: after a 2-second stall of the local DAC, 47 minutes with no resyncs. If a device's bridge resyncs (<code>sudo rpi-audiod status</code>), raise its margin, or set <code>mode = "zita"</code>. Details: <code>docs/hw/2026-11-17-latency.md</code> (in Spanish).</p>
 <h3 id="cooling-the-pi-5">Cooling the Pi 5</h3>
 <p><strong>Fit a fan.</strong> A Pi 5 with no cooling ran at 72–76 °C with the bridges running and 79–81 °C with a host streaming. At 80 °C the firmware lowers the clock, which can break the audio up. With a fan on the Pi 5's fan header (the Pi's own driver sets its speed from the temperature) the same load stayed at <strong>49–53 °C</strong> for a 62-minute run with a host, a mixer and a multichannel interface, with no xruns and no resyncs. With all four cores busy as well it peaked at 67.5 °C and still had none. The Pi 4 has no fan header; a heatsink or case fan helps there too.</p>
 <p>Check it any time:</p>
@@ -864,7 +864,7 @@ sudo reboot
 </code></pre>
 <p><code>--volatile</code> installs into the overlay anyway, for a test that the next reboot undoes.</p>
 <p><strong>To leave appliance mode:</strong> run <code>sudo raspi-config nonint disable_overlayfs</code> and reboot, then run <code>sudo raspi-config nonint disable_bootro</code>. Next, run <code>sudo systemctl disable rpi-audio-persist-restore.service rpi-audio-persist.path</code>. Finally, run <code>sudo ./install.sh</code> without <code>--read-only</code>, which puts the journal back on disk. The installer prints these steps too. <code>/boot/firmware/rpi-audio/</code> can stay, since nothing reads it then; <code>sudo ./install.sh --uninstall --purge</code> removes it.</p>
-<p>On the reference Pi 5 this is installed and boots with every service running (17 November 2026; the root is an <code>overlay</code>, <code>/boot/firmware</code> is <code>ro</code>, and the overlay used about 9 MB). Not yet tested on hardware: a saved setting surviving a reboot, a series of real power cuts, whether the boot partition's file system needs a check after a cut during a save, how much RAM the overlay uses during a long session, and how much the frequent saves wear the card. Until the cuts have been tried, shut the Pi down from <strong>Power</strong> on the screen (or <code>sudo systemctl poweroff</code>) when you can.</p>
+<p>On the reference Pi 5 this is installed and boots with every service running (17 November 2026; the root is an <code>overlay</code>, <code>/boot/firmware</code> is <code>ro</code>, and the overlay used about 9 MB). Avoid interrupting a save. Shut the Pi down from <strong>Power</strong> on the screen (or <code>sudo systemctl poweroff</code>) when you can.</p>
 <h3 id="watchdogs">Watchdogs</h3>
 <p><code>rpi-audiod</code> reports to systemd while it runs (<code>WatchdogSec=30s</code>). If its main loop stops for 30 seconds, systemd stops it and starts it again. A normal pass takes about a tenth of a second, and the slowest normal ones take a few seconds, so only a hang trips it. <code>systemctl show rpi-audiod -p WatchdogUSec</code> shows the setting. The USB gadget service deliberately has no watchdog and is never restarted automatically, because repeated rebinds can lock up the USB controller.</p>
 <p>The hardware watchdog restarts the whole Pi if systemd itself stops responding. Raspberry Pi OS already turns it on with a 1-minute timeout. <code>--hw-watchdog</code> changes that timeout from the next reboot:</p>
@@ -1004,7 +1004,7 @@ sudo ./install.sh --hw-watchdog off
 <td>1</td>
 <td>Raspberry Pi 5</td>
 <td>Every build</td>
-<td>Reference platform since 7 November 2026. A Pi 4 Model B was the original one and also works; other Pi models are not validated by this guide</td>
+<td>Reference platform since 7 November 2026. A Pi 4 Model B was the original one and also works</td>
 </tr>
 <tr>
 <td>1</td>
@@ -1094,7 +1094,7 @@ sudo ./install.sh --hw-watchdog off
 <td>Optional</td>
 <td><a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/hardware/enclosure/README.md">Printed case</a></td>
 <td>A permanent installation</td>
-<td>133 × 118 × 52 mm, with STL files and their OpenSCAD source, for a Pi 5 with its Active Cooler, the pHAT DAC, the nine-pin panel and the 8086 splitter. <strong>Nobody has printed it yet</strong>, so print its fit test and measure your parts first. In another enclosure, leave room for the DAC, wiring and connectors, airflow for the fan and strain relief</td>
+<td>133 × 118 × 52 mm, with STL files and their OpenSCAD source, for a Pi 5 with its Active Cooler, the pHAT DAC, the nine-pin panel and the 8086 splitter. Print the fit test and measure your parts first. In another enclosure, leave room for the DAC, wiring and connectors, airflow for the fan and strain relief</td>
 </tr>
 <tr>
 <td>Optional</td>

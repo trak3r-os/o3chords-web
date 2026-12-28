@@ -18,11 +18,11 @@ Choose the hub or the Pi 5 enclosure first. Fit the DAC and panel for the box, t
 
 [Panel and installation guide](https://o3chords.com/zero-synth/build.html) · [ZERO-OS](https://github.com/trak3r-os/zero-synth/tree/019452f3443b1b029084be4253b48c4d7556d977)
 
-Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. The Tracker path has unit tests only and port power is unverified. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
+Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. Use a single power source as described in the USB warning. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
 
 ## Reading v1
 
-The [schema](https://o3chords.com/agents/schema-v1.json) separates projects from the demo. Stable requires release evidence, preview marks experimental work and unknown means unconfirmed. Read evidence and compatibility together. Front-page device images are renders. The demo lists the Together scale and the full shipped bank by engine ID and preset name. Only the six featured pairs can be loaded on the front page.
+The [schema](https://o3chords.com/agents/schema-v1.json) separates projects from the demo. Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Read evidence and compatibility together. Front-page device images are renders. The demo lists the Together scale and the full shipped bank by engine ID and preset name. Only the six featured pairs can be loaded on the front page.
 
 ## Optional browser tools
 

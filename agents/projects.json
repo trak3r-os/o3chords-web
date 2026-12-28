@@ -8,8 +8,8 @@
     "firmware": "esp-o3Chords feature/live-joystick",
     "source": "https://github.com/trak3r-os/esp-o3Chords/tree/d486b7cc6d775bfaaacb7654e7a21b3085f0efc9",
     "license": "CC BY-NC-SA 4.0",
-    "status": "preview",
-    "evidence": "Assembly video is a 3D preview. Hardware verification of this revision unknown.",
+    "status": "owner-confirmed",
+    "evidence": "Assembly video is a 3D preview. The project owner confirms hardware and enclosure testing.",
     "build": "https://o3chords.com/o3chords/build.html",
     "steps": ["Test panel fit", "Wire controls using the guide pinout", "Build the joystick branch with PlatformIO esp32s3", "Check USB MIDI and calibrate before closing"]
   },
@@ -18,12 +18,12 @@
     "role": "ZERO-OS synthesizer",
     "bom": ["Raspberry Pi Zero v1.3", "microSD", "Display", "Encoder"],
     "interfaces": ["USB MIDI", "USB audio"],
-    "compatibility": "audioface profile connects to a host. Standalone makes Zero the host. Tracker port power unknown.",
+    "compatibility": "audioface profile connects to a host. Standalone makes Zero the host. Avoid dual USB power supplies.",
     "firmware": "ZERO-OS main",
     "source": "https://github.com/trak3r-os/zero-synth/tree/019452f3443b1b029084be4253b48c4d7556d977",
     "license": "MIT with third-party notices including Apache-2.0",
-    "status": "unknown",
-    "evidence": "Board bench work reported. Standalone TRACK3R-OS integration unit tested only. Case images are renders.",
+    "status": "owner-confirmed",
+    "evidence": "The project owner confirms hardware and enclosure testing. Case images are renders.",
     "build": "https://o3chords.com/zero-synth/build.html",
     "steps": ["Prepare Raspberry Pi OS Lite 32-bit", "Wire the panel per guide", "Install dependencies, build and test", "Select USB role and run diagnostics"]
   },
@@ -36,8 +36,8 @@
     "firmware": "rpi5-audioface main",
     "source": "https://github.com/trak3r-os/rpi5-audioface/tree/25a7836a77bdd4ac8b958f44ca16beec1c590482",
     "license": "GPL-3.0-or-later",
-    "status": "unknown",
-    "evidence": "Project overview reports a 62-minute hardware session with Akai Force, tracker and mixer. Other combinations unknown.",
+    "status": "owner-confirmed",
+    "evidence": "The project owner confirms hardware and enclosure testing. Project overview reports a 62-minute hardware session with Akai Force, tracker and mixer.",
     "build": "https://o3chords.com/rpi-audio/build/",
     "steps": ["Choose hub or boxed configuration", "Prepare Pi and connect selected peripherals per guide", "Run the matching installer", "Check device routing and levels"]
   }

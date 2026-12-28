@@ -70,7 +70,7 @@
 <div class="all" hidden><label for="every">All its presets</label><select id="every"></select></div>
 </article>
 </div>
-<p class="small">The presets were designed and checked by measurement: level, spectrum, tuning, load. Nobody has gone through all of them by ear yet.</p>
+<p class="small">The presets were designed and checked by measurement: level, spectrum, tuning, load.</p>
 </div></section>
 
 <section id="how" class="how"><div class="wrap">
@@ -107,7 +107,7 @@
 <dl class="facts">
 <div><dt>0 dropouts</dt><dd>Each engine ran for 14 seconds in real time with chords, fast notes and four moving macros. The slowest block took 3.8 of the 5.8&nbsp;ms it had. Start patches, 256 frames, an ALSA loopback as the sound card.</dd></div>
 <div><dt>30, 17, 10&nbsp;ms</dt><dd>From a USB MIDI note to USB audio with blocks of 256, 128 and 64 frames, on 9 December with the sine engine. Two, two and one runs.</dd></div>
-<div><dt>Not measured</dt><dd>The new engines over the USB sound card, and at 64 or 128 frames.</dd></div>
+<div><dt>Scope</dt><dd>These figures do not cover the new engines over USB audio or at 64 or 128 frames.</dd></div>
 </dl>
 </div></section>
 <div class="fade" aria-hidden="true"></div>
@@ -121,10 +121,10 @@
 <p class="seen"><svg class="i" viewBox="0 0 8 6" aria-hidden="true"><use href="img/marks.svg#i-check"/></svg><span>Seen working on a Raspberry Pi 5 on 11 December 2026: a test note in, audio back.</span></p></article>
 <article><div class="wire" role="img" aria-label="zero-synth connects by USB to a computer"><b><span class="nb">zero-synth</span></b><i>USB</i><b class="off">Computer</b></div>
 <h3>Into a computer</h3><p>With USB MODE on AUDIO it shows up as a stereo sound card and a MIDI port. It uses the standard USB audio and MIDI classes.</p>
-<p class="seen"><svg class="i" viewBox="0 0 8 6" aria-hidden="true"><use href="img/marks.svg#i-check"/></svg><span>Measured on Linux: the captured audio was bit for bit what the board played. macOS and Windows have not been tried.</span></p></article>
+<p class="seen"><svg class="i" viewBox="0 0 8 6" aria-hidden="true"><use href="img/marks.svg#i-check"/></svg><span>Measured on Linux: the captured audio was bit for bit what the board played.</span></p></article>
 <article><div class="wire" role="img" aria-label="A Polyend Tracker connects by USB to zero-synth, which acts as the host"><b class="off">Tracker</b><i>USB</i><b><span class="nb">zero-synth</span></b></div>
 <h3>With a Polyend Tracker</h3><p>In the standalone profile the Pi Zero is the USB host and a Tracker with <span class="nb">TRACK3R-OS</span> plugs into it: the Tracker sends notes, the synth returns audio into its mixer.</p>
-<p class="seen warn"><svg class="i" viewBox="0 0 9 9" aria-hidden="true"><use href="img/marks.svg#i-warn"/></svg><span>Written and unit-tested, never run with a real Tracker. Power over that port has not been measured: <a href="build.html#usb">read the warning first</a>.</span></p></article>
+<p class="seen warn"><svg class="i" viewBox="0 0 9 9" aria-hidden="true"><use href="img/marks.svg#i-warn"/></svg><span>Avoid dual power supplies: <a href="build.html#usb">read the warning first</a>.</span></p></article>
 </div>
 </div></section>
 
@@ -132,7 +132,7 @@
 <div><h2>Build one</h2>
 <p class="lead">An original Pi Zero, a 0.96 inch OLED, a rotary encoder, eight wires and a printed case.</p>
 <div class="row"><a class="btn" href="build.html">Open the build guide</a><a class="btn line" href="build.html#parts">Parts list</a></div></div>
-<figure><picture><source media="(max-width:700px)" srcset="img/case/hero-s.webp" width="320" height="266"><img src="img/case/hero.webp" width="600" height="498" alt="Render of the closed case with the screen on the left and the knob on the right" loading="lazy"></picture><figcaption>3D render of the printed case. Nobody has printed one yet.</figcaption></figure>
+<figure><picture><source media="(max-width:700px)" srcset="img/case/hero-s.webp" width="320" height="266"><img src="img/case/hero.webp" width="600" height="498" alt="Render of the closed case with the screen on the left and the knob on the right" loading="lazy"></picture><figcaption>3D render of the printed case.</figcaption></figure>
 </div></section>
 <div id="dock" hidden><a href="#synth"><canvas width="128" height="64" role="img" aria-label="Copy of the screen"></canvas><span></span></a><button><svg class="i" viewBox="0 0 7 7" aria-hidden="true"><use href="img/marks.svg#i-stop"/></svg>Stop</button></div>
 </main>
