@@ -11,11 +11,11 @@
 <meta property="og:title" content="o3-voc03er: make a Polyend Tracker sing">
 <meta property="og:description" content="Free firmware that turns the Polyend Tracker into a vocoder and talkbox with five voices, played as chords on the 48 pads. Play the real firmware in the browser, with your own voice.">
 <meta property="og:image" content="https://o3chords.com/o3-voc03er/social.jpg">
-<meta property="og:image:alt" content="o3-voc03er: a voiceprint in amber dots">
+<meta property="og:image:alt" content="3D render of the original Polyend Tracker showing the amber voiceprint of o3-voc03er">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="../family.css?v=2">
-<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="../works/works.css?v=2">
 <link rel="stylesheet" href="style.css">
 <script defer src="../works/works.js"></script>
 <link rel="stylesheet" href="../works/tracker/unit.css">
@@ -101,14 +101,15 @@
 </div>
 <p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md">The player’s manual</a><a class="more" href="https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md">What is new</a></p></div></section>
 
-<section id="install" class="lit" tabindex="-1"><div class="wrap"><h2>Put it on your Tracker</h2>
+<section id="install" class="lit" tabindex="-1"><div class="wrap install-layout"><div><h2>Put it on your Tracker</h2>
 <ol class="steps">
 <li><div><p><b>Back up the whole card,</b> and keep the firmware you use now on your computer. It is your way back.</p></div></li>
 <li><div><p><b>Download</b> <code>o3_voc03er-….ptf</code> from the <a href="https://github.com/trak3r-os/o3-voc03er/releases">releases</a>.</p></div></li>
 <li><div><p><b>Move every <code>.ptf</code> out of <code>Firmware/</code></b> on the card. Copy the new one in and rename the copy <code>PolyendTracker_0.0.1.ptf</code>.</p><p>It has to be the only one in that folder.</p></div></li>
 <li><div><p><b>Put the card back and press the Tracker’s hidden reset button.</b></p><p>To go back, do the same with the official file.</p></div></li>
 </ol>
-<p class="fine after">The <a href="https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware">manual</a> has every detail. Then plug in a phone, a synth or a microphone and press one pad.</p></div></section>
+<p class="fine after">The <a href="https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware">manual</a> has every detail. Then plug in a phone, a synth or a microphone and press one pad.</p></div>
+<figure class="original-tracker"><img src="../art/line-voice.webp" srcset="../art/line-voice-s.webp 560w, ../art/line-voice.webp 1400w" sizes="(max-width: 960px) 88vw, min(40vw, 560px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the amber voiceprint of o3-voc03er" loading="lazy" decoding="async"><figcaption class="fine">Original Polyend Tracker · 3D render</figcaption></figure></div></section>
 
 <section id="build"><div class="wrap two"><div><h2>Build it</h2>
 <p class="lead">Put it next to <a href="../o3-sdk/">o3-sdk</a>, the kit it is made with. The simulator and the tests need no Tracker.</p>

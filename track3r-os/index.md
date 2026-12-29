@@ -130,6 +130,10 @@ It installs from the SD card. The bootloader is separate and an update does not 
 
 The [install guide](https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md) has every detail, and what to do if the file does not flash. track3r-os never saves by itself: press F4 on the File screen before you switch off.
 
+[Picture: 3D render of the original Polyend Tracker showing the track3r-os Pattern screen]
+
+Original Polyend Tracker · 3D render
+
 ## Build it, or write a module
 
 The host build has a simulator that draws every screen, and more than 3,000 automated tests. No unit is needed to start.
