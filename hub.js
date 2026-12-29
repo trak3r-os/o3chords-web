@@ -51,6 +51,7 @@
         if (zero.context.state !== 'running') say.textContent = 'Lift your finger, or tap once more, to let the sound out.';
         await zero.running;
         ready = true;
+        document.dispatchEvent(new Event('o3-demo-used'));
         say.textContent = 'Hold a key, or 1 to 7 on your keyboard. Pick another sound under the screen.';
       } catch (error) {
         power.disabled = false;

@@ -268,6 +268,7 @@
         box.classList.remove('starting'); box.classList.add('on');
         bus.dispatchEvent(new Event('on'));
         await z.running; // on a phone, until the finger is lifted
+        document.dispatchEvent(new Event('o3-demo-used'));
         return z;
       } catch (err) {
         console.info('zero-synth:', err);

@@ -246,6 +246,7 @@ function play(i, at) {
   const {pitches} = chord(i);
   clock.at(start, () => {
     if (own !== playing) return;
+    document.dispatchEvent(new Event('o3-demo-used'));
     keys.querySelector('.active')?.classList.remove('active');
     keys.children[i].classList.add('active');
     display.textContent = pitches.map(pitch).join(' · ');
