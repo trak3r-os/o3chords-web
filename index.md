@@ -44,7 +44,7 @@ Operating system
 
 ### [track3r-os](https://o3chords.com/track3r-os/)
 
-[Picture: A Polyend Tracker with the Pattern screen of track3r-os]
+[Picture: 3D render of the original Polyend Tracker showing the track3r-os Pattern screen]
 
 A new system for the Tracker. Your projects still open, and new synths and apps load from the card.
 
@@ -52,7 +52,7 @@ Bass machine
 
 ### [o3-303](https://o3chords.com/o3-303/)
 
-[Picture: The same Tracker with the red digits and the bass line of o3-303 on its screen]
+[Picture: 3D render of the original Polyend Tracker showing the sixteen steps of o3-303]
 
 Acid lines with slides and accents, and growl, wobble and rolls to play over them on the 48 pads.
 
@@ -60,7 +60,7 @@ Vocoder
 
 ### [o3-voc03er](https://o3chords.com/o3-voc03er/)
 
-[Picture: The same Tracker with the amber display of o3-voc03er]
+[Picture: 3D render of the original Polyend Tracker showing the amber voiceprint of o3-voc03er]
 
 Speak into the Tracker and play your voice as chords. Five machines, from a vocoder to a robot.
 
@@ -72,7 +72,7 @@ Kit
 
 ### [o3-sdk](https://o3chords.com/o3-sdk/)
 
-[Picture: A white Tracker with the example program of o3-sdk on its screen]
+[Picture: 3D render of the original Polyend Tracker showing the o3-sdk example in its light theme]
 
 Write your own instrument for the Tracker. You make the sound; the kit brings the screens and the simulator.
 

@@ -128,3 +128,11 @@ kbd{display:inline-block;padding:.1em .5em;border-radius:3px;background:var(--pa
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.family,.top nav,.start,.code button{display:none}}
+
+/* Hardware reference alongside the setup instructions, separate from the simulator. */
+.install-layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center;gap:32px}
+.original-tracker{width:min(100%,560px);margin-inline:auto}
+.original-tracker figcaption{text-align:center}
+#start .original-tracker{margin-top:20px}
+#start .two:has(.original-tracker){align-items:center}
+@media(max-width:960px){.install-layout{grid-template-columns:minmax(0,1fr)}}

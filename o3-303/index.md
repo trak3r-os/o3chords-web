@@ -110,6 +110,10 @@ It loads from YouTube when you play it.
 
 The [manual](https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware) has every detail. Your Tracker projects stay as they are: o3-303 writes only in its own folder and in `Samples/`.
 
+[Picture: 3D render of the original Polyend Tracker showing the sixteen steps of o3-303]
+
+Original Polyend Tracker · 3D render
+
 ## Build it
 
 Put it next to [o3-sdk](https://o3chords.com/o3-sdk/), the kit it is made with. The simulator and the tests need no Tracker.

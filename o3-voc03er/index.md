@@ -98,6 +98,10 @@ The voice in the film and on this page is a computer voice. The film loads from 
 
 The [manual](https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware) has every detail. Then plug in a phone, a synth or a microphone and press one pad.
 
+[Picture: 3D render of the original Polyend Tracker showing the amber voiceprint of o3-voc03er]
+
+Original Polyend Tracker · 3D render
+
 ## Build it
 
 Put it next to [o3-sdk](https://o3chords.com/o3-sdk/), the kit it is made with. The simulator and the tests need no Tracker.

@@ -11,11 +11,11 @@
 <meta property="og:title" content="track3r-os: a new operating system for the Polyend Tracker">
 <meta property="og:description" content="Free community firmware for the Polyend Tracker: your projects still open, MOD, S3M and MED songs import, and synths, effects and apps load from the SD card.">
 <meta property="og:image" content="https://o3chords.com/track3r-os/social.jpg">
-<meta property="og:image:alt" content="track3r-os: the Pattern screen">
+<meta property="og:image:alt" content="3D render of the original Polyend Tracker showing the track3r-os Pattern screen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="../family.css?v=2">
-<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="../works/works.css?v=2">
 <link rel="stylesheet" href="style.css">
 <script defer src="../works/works.js"></script>
 <script defer src="look.js"></script>
@@ -105,7 +105,7 @@ synths, effects and small apps load from the SD card. Free, and written from scr
 </ol>
 <p class="fine">No voice, only music and text. The keys light up on a drawing of the unit; the screens come from the simulator. Recorded before the current release, so a few screens have changed since. It loads from YouTube when you play it.</p></div></section>
 
-<section id="install"><div class="wrap"><h2>Put it on your Tracker</h2>
+<section id="install"><div class="wrap install-layout"><div><h2>Put it on your Tracker</h2>
 <p class="lead">It installs from the SD card. The bootloader is separate and an update does not touch it, so the same way brings the official firmware back.</p>
 <ol class="steps">
 <li><div><p><b>Back up the whole card</b> and keep the official <code>PolyendTracker_….ptf</code> on your computer. It is your way back.</p></div></li>
@@ -113,7 +113,8 @@ synths, effects and small apps load from the SD card. Free, and written from scr
 <li><div><p><b>Copy the .ptf into <code>Firmware/</code></b> and rename the copy <code>PolyendTracker_0.0.1.ptf</code>.</p><p>It has to be the only <code>.ptf</code> in that folder. Do not use the Polyend Tool app: it accepts only official files.</p></div></li>
 <li><div><p><b>Start the update</b> from the Tracker’s own update menu, or with its hidden reset button.</p><p>When it is back, Config, INFO shows the version you installed. After this, updates are done on the unit: Config, INFO, <kbd>F8</kbd>.</p></div></li>
 </ol>
-<p class="fine after">The <a href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md">install guide</a> has every detail, and what to do if the file does not flash. track3r-os never saves by itself: press <kbd>F4</kbd> on the File screen before you switch off.</p></div></section>
+<p class="fine after">The <a href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md">install guide</a> has every detail, and what to do if the file does not flash. track3r-os never saves by itself: press <kbd>F4</kbd> on the File screen before you switch off.</p></div>
+<figure class="original-tracker"><img src="../art/line-os.webp" srcset="../art/line-os-s.webp 560w, ../art/line-os.webp 1400w" sizes="(max-width: 960px) 88vw, min(40vw, 560px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the track3r-os Pattern screen" loading="lazy" decoding="async"><figcaption class="fine">Original Polyend Tracker · 3D render</figcaption></figure></div></section>
 
 <section id="build" class="lit"><div class="wrap two"><h2>Build it, or write a module</h2>
 <div><p class="lead">The host build has a simulator that draws every screen, and more than 3,000 automated tests. No unit is needed to start.</p>

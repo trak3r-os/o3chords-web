@@ -77,6 +77,10 @@ You need Linux, CMake 3.24 or newer, a C++17 compiler and Python 3. You do not n
 
 [The tutorial, from nothing to an image](https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md) [Short recipes](https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md) [The reference](https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md)
 
+[Picture: 3D render of the original Polyend Tracker showing the o3-sdk example in its light theme]
+
+Original Polyend Tracker · 3D render
+
 ```sh
 git clone https://github.com/trak3r-os/o3-sdk.git
 python3 -I o3-sdk/tools/new_app.py myapp myapp --name MYAPP --git

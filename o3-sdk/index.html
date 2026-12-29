@@ -11,11 +11,11 @@
 <meta property="og:title" content="o3-sdk: build your own instrument on the Polyend Tracker">
 <meta property="og:description" content="A free C++ kit for the Polyend Tracker hardware: write the sound, the screens and the pads; the engine, the display, MIDI, USB audio, the simulator and the build are done.">
 <meta property="og:image" content="https://o3chords.com/o3-sdk/social.jpg">
-<meta property="og:image:alt" content="o3-sdk: build your own instrument on the Polyend Tracker">
+<meta property="og:image:alt" content="3D render of the original Polyend Tracker showing the o3-sdk example in its light theme">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="../family.css?v=2">
-<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="../works/works.css?v=2">
 <link rel="stylesheet" href="style.css">
 <script defer src="../works/works.js"></script>
 <!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"o3-sdk","description":"A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there.","url":"https://o3chords.com/o3-sdk/","image":"https://o3chords.com/o3-sdk/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-or-later.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/o3-sdk","codeRepository":"https://github.com/trak3r-os/o3-sdk","programmingLanguage":"C++"}</script><!-- /data -->
@@ -76,7 +76,8 @@ screens and what the pads do. The rest is already there, and it runs on your com
 
 <section id="start" tabindex="-1"><div class="wrap two"><div><h2>Start one</h2>
 <p class="lead">You need Linux, CMake 3.24 or newer, a C++17 compiler and Python 3. You do not need a Tracker yet: the simulator runs it on your computer.</p>
-<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md">The tutorial, from nothing to an image</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md">Short recipes</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md">The reference</a></p></div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md">The tutorial, from nothing to an image</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md">Short recipes</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md">The reference</a></p>
+<figure class="original-tracker"><img src="../art/line-kit.webp" srcset="../art/line-kit-s.webp 560w, ../art/line-kit.webp 1400w" sizes="(max-width: 960px) 88vw, min(40vw, 560px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the o3-sdk example in its light theme" loading="lazy" decoding="async"><figcaption class="fine">Original Polyend Tracker · 3D render</figcaption></figure></div>
 <div class="code"><pre><code>git clone https://github.com/trak3r-os/o3-sdk.git
 python3 -I o3-sdk/tools/new_app.py myapp myapp --name MYAPP --git
 

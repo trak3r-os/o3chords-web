@@ -77,7 +77,7 @@ h1{font-size:clamp(38px,4vw,60px);line-height:1.06}
 .unit h3{font-size:clamp(30px,3.4vw,50px);line-height:1.1}
 .unit h3 a{text-decoration:none}.unit h3 a::after{content:"";position:absolute;inset:0}
 .unit h3 a:focus-visible{outline:none}.unit:has(a:focus-visible) .see{outline:3px solid;outline-offset:4px}
-.unit img{width:var(--pic);max-width:none;margin:auto 0 auto calc(var(--pic)*-.05);transition:translate .35s cubic-bezier(.2,.7,.3,1)}
+.unit img{pointer-events:none;width:var(--pic);max-width:none;margin:auto 0 auto calc(var(--pic)*-.05);transition:translate .35s cubic-bezier(.2,.7,.3,1)}
 .unit:hover img{translate:0 -6px}.unit.on img{translate:0 -14px;transition-duration:.08s}
 .does{line-height:1.45;width:min(21em,25vw);min-height:4.35em;text-wrap:pretty}
 .unit:not(:first-child) :is(.does,.see){margin-left:calc(var(--s)*-.8)}.unit:not(:first-child) img{margin-left:calc(var(--s)*-.45 - var(--pic)*.05)}
