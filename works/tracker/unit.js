@@ -9,9 +9,9 @@
   const wait = ms => new Promise(done => setTimeout(done, ms));
   const here = document.currentScript.src.replace(/unit\.js.*/, '');
 
-  for (const unit of document.querySelectorAll('.unit')) {
+  for (const unit of document.querySelectorAll('.unit[data-app]')) {
     const lcd = unit.querySelector('.lcd'), start = unit.querySelector('.start'), start_label = start.querySelector('span'), say = start_label.textContent;
-    const box = unit.closest('section'), tries = [...box.querySelectorAll('.tries [data-do]')], off = box.querySelector('.unit-off'), mic = box.querySelector('.unit-mic');
+    const box = unit.closest('.machine') ?? unit.closest('section'), tries = [...box.querySelectorAll('.tries [data-do]')], off = box.querySelector('.unit-off'), mic = box.querySelector('.unit-mic');
     let machine = null, run = 0;
     const make = (parent, cls, label, text = label) => { const b = document.createElement('button'); b.className = cls; b.textContent = text; if (text !== label) b.setAttribute('aria-label', label); parent.append(b); return b; };
     const part = cls => { const d = document.createElement('div'); d.className = cls; unit.append(d); return d; };
@@ -61,11 +61,15 @@
     dial.onkeydown = e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d && machine) { e.preventDefault(); turn(d); } };
 
     // ---- Start and stop
-    async function power() {
-      if (machine) return machine;
-      start.disabled = true; start_label.textContent = 'Loading';
+    // One machine at a time: whoever asks while it loads waits for the same one, and switching off also cancels a load.
+    let loading = null, turn_on = 0;
+    async function power() { return machine ?? await (loading ??= boot()); }
+    async function boot() {
+      const mine = ++turn_on;
+      start.disabled = true; start_label.textContent = 'Loading'; unit.classList.add('loading'); if (off) off.disabled = false;
       try {
-        const m = await Tracker.create({ wasm: `${here}${unit.dataset.app}.wasm`, audio: true, onprogress: p => { start_label.textContent = `Loading ${Math.round(p * 100)}%`; } });
+        const m = await Tracker.create({ wasm: `${here}${unit.dataset.app}.wasm`, audio: true, onprogress: p => { if (mine === turn_on) start_label.textContent = `Loading ${Math.round(p * 100)}%`; } });
+        if (mine !== turn_on) { m.stop(); return null; }
         window.works?.hush(unit);
         const canvas = document.createElement('canvas'); canvas.width = 800; canvas.height = 480; canvas.setAttribute('aria-hidden', 'true');
         const g = canvas.getContext('2d');
@@ -74,18 +78,19 @@
           detail.leds.forEach((v, n) => cells[n].style.setProperty('--led', v / 255));
         });
         m.addEventListener('error', () => stop('It stopped. Start it again'));
-        lcd.append(canvas); machine = m; unit.classList.add('on'); start.hidden = true; asleep(false); if (off) off.disabled = false; if (mic) mic.disabled = false;
+        lcd.append(canvas); machine = m; loading = null; unit.classList.remove('loading'); unit.classList.add('on'); start.hidden = true; asleep(false); if (off) off.disabled = false; if (mic) mic.disabled = false;
         await m.running;
         if (unit.dataset.voice && m.hasInput) voice = await speech(unit.dataset.voice), m.input(voice);
-        dispatchEvent(new Event('o3-demo-used'));
+        if (machine !== m) return null;
+        document.dispatchEvent(new Event('o3-demo-used'));
         return m;
-      } catch (error) { console.warn(error); stop('This browser could not run it'); return null; }
+      } catch (error) { console.warn(error); if (mine === turn_on) stop('This browser could not run it'); return null; }
     }
     let voice = null;
     async function speech(url) { return (await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await (await fetch(url)).arrayBuffer())).getChannelData(0); }
     function stop(message = say) {
       const focused = document.activeElement === off || document.activeElement === mic || unit.contains(document.activeElement);
-      run++; sticky = false; machine?.stop(); machine = null; unit.classList.remove('on'); lcd.querySelector('canvas')?.remove(); if (off) off.disabled = true;
+      run++; turn_on++; loading = null; sticky = false; machine?.stop(); machine = null; unit.classList.remove('on', 'loading'); lcd.querySelector('canvas')?.remove(); if (off) off.disabled = true;
       if (mic) { mic.disabled = true; mic.textContent = mic_say; mic.setAttribute('aria-pressed', false); }
       asleep(true);
       start.hidden = false; start.disabled = false; if (focused) start.focus({ preventScroll: true }); start_label.textContent = message; cells.forEach(c => c.style.removeProperty('--led')); tries.forEach(t => t.removeAttribute('aria-current'));
@@ -93,7 +98,7 @@
     }
     start.onclick = async () => { if (await power() && tries[0] && unit.dataset.first !== undefined) script(tries[0]); };
     if (off) off.onclick = () => stop();
-    document.addEventListener('works-sound', e => { if (e.detail !== unit && machine) stop(); });
+    document.addEventListener('works-sound', e => { if (e.detail !== unit && (machine || loading)) stop(); });
     if (mic) mic.onclick = async () => {
       const on = mic.getAttribute('aria-pressed') !== 'true';
       try { if (on) await machine.microphone(); else { await machine.microphone(false); machine.input(voice); } mic.setAttribute('aria-pressed', on); } catch { mic.textContent = 'The microphone is not available'; }
@@ -101,8 +106,8 @@
 
     // ---- The things to try: "tap:play wait:200 turn:-24 down:7 up:7 hold:pattern let:pattern"
     async function script(button) {
-      if (!await power()) return;
       const mine = ++run, held = [];
+      if (!await power() || mine !== run) return;
       tries.forEach(t => t === button ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
       for (const step of button.dataset.do.split(' ')) {
         if (mine !== run) break;

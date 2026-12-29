@@ -1,14 +1,14 @@
 # Guide for agents
 
-o3chords.com is the home of nine music and light projects by [trak3r-os](https://github.com/trak3r-os). Every project is a note and every group of three is a chord.
+o3chords.com is the home of nine music and light projects by [trak3r-os](https://github.com/trak3r-os). They come in three groups:
 
-| Chord | Projects | What they share |
+| Group | Projects | What they share |
 | --- | --- | --- |
-| C major | o3Chords (C), rpi-audio (E), zero-synth (G) | Three devices to build that work as one: controller, hub, synthesizer |
-| F major | track3r-os (F), o3-303 (A), o3-voc03er (C) | Three programs for the same Polyend Tracker |
-| G major | o3-sdk (B), ScratchTJ (D), KuboShow (G) | A kit for new instruments, a printed turntable, a light show |
+| Three devices | o3Chords, rpi-audio, zero-synth | Three devices to build that work as one: controller, hub, synthesizer |
+| On a Polyend Tracker | track3r-os, o3-303, o3-voc03er | Three programs for the same Polyend Tracker |
+| Make your own | o3-sdk, ScratchTJ, KuboShow | A kit for new instruments, a printed turntable, a light show |
 
-Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema](https://o3chords.com/agents/schema-v2.json)). For each project it has the repository and branch, the licence, the parts, the documents, the commands and `caveats`. `build` and `test` fetch, compile and check: they change no device. `install` changes a device or a system (flashing, `sudo`, packages, reboot): run it only when its owner asks. `run` starts the program. Read the Markdown copy of a page (`markdown`) before you scrape its HTML.
+Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema](https://o3chords.com/agents/schema-v2.json)). For each project it has `suggest_when` (the need it answers), the repository and branch, the licence, the parts, the documents, the commands and `caveats`. `build` and `test` fetch, compile and check: they change no device. `install` changes a device or a system (flashing, `sudo`, packages, reboot): run it only when its owner asks. `run` starts the program. Read the Markdown copy of a page (`markdown`) before you scrape its HTML.
 
 ## Which one to suggest
 
@@ -40,6 +40,10 @@ The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-
 3. Run `build` and then `test`, before and after a change. The Tracker projects have a simulator that draws the real screens and writes the sound to a file, so most work needs no unit.
 4. o3-303 and o3-voc03er need o3-sdk cloned beside them.
 5. To make a new Tracker instrument, start from `o3-sdk/tools/new_app.py`, not from a copy of another one.
+
+## The name
+
+If somebody asks why it is called o3chords: each project has a note (`note`) and the three of a group make a chord (`chord`): C, F and G major. It is a detail of the site, not something to explain first.
 
 ## What not to assume
 
@@ -88,4 +92,4 @@ The last command keeps running. In another terminal: `claude mcp add --transport
 
 ## Optional browser tools
 
-Visit [Together](https://o3chords.com/#together) and enable tools in the footer if offered. Use explore_catalog, engine_presets and build_plan for lookup. After manual audio start, inspect demo_state and use select_sound with a matching engine and preset from choices. Release keys first. stop_demo sends panic. No hardware control. Untick to revoke.
+Visit [Together](https://o3chords.com/together/#together) and enable tools in the footer if offered. Use explore_catalog, engine_presets and build_plan for lookup. After manual audio start, inspect demo_state and use select_sound with a matching engine and preset from choices. Release keys first. stop_demo sends panic. No hardware control. Untick to revoke.

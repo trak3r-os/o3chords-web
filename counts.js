@@ -36,7 +36,7 @@
     return domains.find(domain => host === domain || host.endsWith('.' + domain)) || 'other';
   }
 
-  const demos = new Map([['/', 'together'], ['/o3chords/', 'o3chords'],
+  const demos = new Map([['/', 'front'], ['/together/', 'together'], ['/o3chords/', 'o3chords'],
     ['/zero-synth/', 'zero_os'], ['/zero-synth/play.html', 'zero_os'], ['/rpi-audio/', 'rpi_audio'],
     ['/o3-303/', 'o3_303'], ['/o3-voc03er/', 'o3_voc03er'], ['/scratchtj/', 'scratchtj']]);
   let frame, tag, pending = false;

@@ -1,7 +1,7 @@
 {
  "version": 2,
  "site": "https://o3chords.com/",
- "idea": "Every project is a note; every group of three is a chord.",
+ "idea": "Nine projects for music and light that you can play in the browser, build at home and change. The source of each one is public.",
  "chords": [
   {
    "name": "C major",
@@ -9,7 +9,8 @@
     "o3chords",
     "rpi-audio",
     "zero-synth"
-   ]
+   ],
+   "title": "Three devices"
   },
   {
    "name": "F major",
@@ -17,7 +18,8 @@
     "track3r-os",
     "o3-303",
     "o3-voc03er"
-   ]
+   ],
+   "title": "On a Polyend Tracker"
   },
   {
    "name": "G major",
@@ -25,7 +27,8 @@
     "o3-sdk",
     "scratchtj",
     "kuboshow"
-   ]
+   ],
+   "title": "Make your own"
   }
  ],
  "projects": [
@@ -36,6 +39,7 @@
    "chord": "C major",
    "role": "Chord controller",
    "summary": "One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.",
+   "suggest_when": "Somebody wants to play chords and progressions without a piano keyboard, into any synth or music app that takes MIDI.",
    "page": "https://o3chords.com/o3chords/",
    "markdown": "https://o3chords.com/o3chords/index.md",
    "needs": [
@@ -84,6 +88,7 @@
    "chord": "C major",
    "role": "USB hub and mixer",
    "summary": "Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card.",
+   "suggest_when": "Somebody has several USB instruments and one computer or sampler, and wants them all to arrive as one sound card.",
    "page": "https://o3chords.com/rpi-audio/",
    "markdown": "https://o3chords.com/rpi-audio/index.md",
    "needs": [
@@ -130,6 +135,7 @@
    "chord": "C major",
    "role": "Synthesizer",
    "summary": "36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.",
+   "suggest_when": "Somebody has a Raspberry Pi Zero and wants a small synthesizer, or wants many sounds for a MIDI keyboard.",
    "page": "https://o3chords.com/zero-synth/",
    "markdown": "https://o3chords.com/zero-synth/index.md",
    "needs": [
@@ -181,6 +187,7 @@
    "chord": "F major",
    "role": "Operating system",
    "summary": "Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card.",
+   "suggest_when": "Somebody owns a Polyend Tracker and wants to keep writing songs on it, with more synths, effects and import formats.",
    "page": "https://o3chords.com/track3r-os/",
    "markdown": "https://o3chords.com/track3r-os/index.md",
    "needs": [
@@ -223,6 +230,7 @@
    "chord": "F major",
    "role": "Bass machine",
    "summary": "Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads.",
+   "suggest_when": "Somebody owns a Polyend Tracker and wants acid bass lines to play live, or wants to try a 303-style voice in the browser now.",
    "page": "https://o3chords.com/o3-303/",
    "markdown": "https://o3chords.com/o3-303/index.md",
    "needs": [
@@ -265,6 +273,7 @@
    "chord": "F major",
    "role": "Vocoder",
    "summary": "Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords.",
+   "suggest_when": "Somebody owns a Polyend Tracker and wants to play a voice as chords, or wants to try a vocoder with a microphone in the browser now.",
    "page": "https://o3chords.com/o3-voc03er/",
    "markdown": "https://o3chords.com/o3-voc03er/index.md",
    "needs": [
@@ -306,6 +315,7 @@
    "chord": "G major",
    "role": "Instrument kit",
    "summary": "A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there.",
+   "suggest_when": "Somebody wants to write an instrument for the Polyend Tracker in C++ and hear it in a simulator, with no hardware to start.",
    "page": "https://o3chords.com/o3-sdk/",
    "markdown": "https://o3chords.com/o3-sdk/index.md",
    "needs": [
@@ -347,6 +357,7 @@
    "chord": "G major",
    "role": "Turntable",
    "summary": "A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2.",
+   "suggest_when": "Somebody wants to scratch on a small deck they print and build with an old hard disk and a Raspberry Pi 2, or to try one in the browser.",
    "page": "https://o3chords.com/scratchtj/",
    "markdown": "https://o3chords.com/scratchtj/index.md",
    "needs": [
@@ -398,6 +409,7 @@
    "chord": "G major",
    "role": "Light show",
    "summary": "A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall.",
+   "suggest_when": "Somebody needs moving pictures for a wall, a stage or a house front, with a projector and a Raspberry Pi 4, or wants an agent to run the show.",
    "page": "https://o3chords.com/kuboshow/",
    "markdown": "https://o3chords.com/kuboshow/index.md",
    "needs": [

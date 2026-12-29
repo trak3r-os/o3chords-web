@@ -48,9 +48,15 @@
       },
       "minItems": 3,
       "maxItems": 3
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the three projects have in common"
      }
     }
-   }
+   },
+   "description": "The three groups of the site. Each project also has a note, and the three notes of a group make a chord"
   },
   "projects": {
    "type": "array",
@@ -104,6 +110,11 @@
      "summary": {
       "type": "string",
       "minLength": 1
+     },
+     "suggest_when": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The kind of person or need this project is a good answer to"
      },
      "page": {
       "type": "string",

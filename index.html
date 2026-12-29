@@ -3,135 +3,164 @@
 <head>
   <meta charset="utf-8">
   <script>
-    // This address was the o3Chords page until December 2026: its section links now live in /o3chords/.
-    if (/^#(features|video|play|modes|tech|build|bom|stick|film)$/.test(location.hash)) location.replace('o3chords/' + location.hash);
+    // Sections that moved: to the o3Chords page and to the page of the three devices, in December 2026.
+    if (/^#(features|video|modes|tech|build|bom|stick|film)$/.test(location.hash)) location.replace('o3chords/' + location.hash);
+    if (/^#(together|setups|compare|first)$/.test(location.hash)) location.replace('together/' + location.hash);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>o3chords.com: nine music projects, three chords</title>
-  <meta name="description" content="Nine projects to play and build: a chord controller, a USB hub, a synthesizer, three machines for the Polyend Tracker and a kit to write your own, a scratch turntable and a light show. Try them in the browser.">
+  <title>o3chords.com: music machines to play here and build at home</title>
+  <meta name="description" content="Nine music projects to play in the browser and build at home: a synthesizer, a chord controller, a USB hub, a bass machine and a vocoder for the Polyend Tracker, a scratch turntable and a light show.">
   <link rel="canonical" href="https://o3chords.com/">
-  <meta property="og:title" content="Nine projects, three chords">
-  <meta property="og:description" content="Every project is a note. Play them in the browser, then build your own.">
+  <meta property="og:title" content="Music machines to play here and build at home">
+  <meta property="og:description" content="Nine projects: a synthesizer, a bass machine, a vocoder, a turntable, a light show and more. Play them in the browser, then build your own.">
   <meta property="og:image" content="https://o3chords.com/art/social.jpg">
   <meta property="og:image:alt" content="The nine projects of o3chords.com, one colour each, in three rows of three">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="hub.css?v=7">
-  <script defer src="zero-synth/player/zero.js?v=2"></script>
-  <script defer src="chords.js"></script>
-  <script defer src="hub.js?v=6"></script>
-<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"o3chords.com","url":"https://o3chords.com/","description":"Every project is a note; every group of three is a chord."},{"@type":"ItemList","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"name":"o3Chords","url":"https://o3chords.com/o3chords/","description":"One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it."},{"@type":"ListItem","position":2,"name":"rpi-audio","url":"https://o3chords.com/rpi-audio/","description":"Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card."},{"@type":"ListItem","position":3,"name":"zero-synth","url":"https://o3chords.com/zero-synth/","description":"36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob."},{"@type":"ListItem","position":4,"name":"track3r-os","url":"https://o3chords.com/track3r-os/","description":"Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card."},{"@type":"ListItem","position":5,"name":"o3-303","url":"https://o3chords.com/o3-303/","description":"Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads."},{"@type":"ListItem","position":6,"name":"o3-voc03er","url":"https://o3chords.com/o3-voc03er/","description":"Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords."},{"@type":"ListItem","position":7,"name":"o3-sdk","url":"https://o3chords.com/o3-sdk/","description":"A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there."},{"@type":"ListItem","position":8,"name":"ScratchTJ","url":"https://o3chords.com/scratchtj/","description":"A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2."},{"@type":"ListItem","position":9,"name":"KuboShow","url":"https://o3chords.com/kuboshow/","description":"A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall."}]}]}</script><!-- /data -->
+  <link rel="stylesheet" href="hub.css?v=8">
+  <script defer src="works/tracker/tracker.js"></script>
+  <script defer src="works/tracker/unit.js?v=3"></script>
+  <script defer src="chords.js?v=2"></script>
+  <script defer src="front.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"o3chords.com","url":"https://o3chords.com/","description":"Nine projects for music and light that you can play in the browser, build at home and change. The source of each one is public."},{"@type":"ItemList","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"name":"o3Chords","url":"https://o3chords.com/o3chords/","description":"One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it."},{"@type":"ListItem","position":2,"name":"rpi-audio","url":"https://o3chords.com/rpi-audio/","description":"Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card."},{"@type":"ListItem","position":3,"name":"zero-synth","url":"https://o3chords.com/zero-synth/","description":"36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob."},{"@type":"ListItem","position":4,"name":"track3r-os","url":"https://o3chords.com/track3r-os/","description":"Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card."},{"@type":"ListItem","position":5,"name":"o3-303","url":"https://o3chords.com/o3-303/","description":"Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads."},{"@type":"ListItem","position":6,"name":"o3-voc03er","url":"https://o3chords.com/o3-voc03er/","description":"Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords."},{"@type":"ListItem","position":7,"name":"o3-sdk","url":"https://o3chords.com/o3-sdk/","description":"A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there."},{"@type":"ListItem","position":8,"name":"ScratchTJ","url":"https://o3chords.com/scratchtj/","description":"A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2."},{"@type":"ListItem","position":9,"name":"KuboShow","url":"https://o3chords.com/kuboshow/","description":"A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall."}]}]}</script><!-- /data -->
   <script defer src="/counts.js" data-page="/"></script>
 </head>
-<body>
+<body class="front">
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-current="page"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>
-  <nav aria-label="Chords"><ul>
-    <li><a href="#c-major">C major</a></li>
-    <li><a href="#f-major">F major</a></li>
-    <li><a href="#g-major">G major</a></li>
-    <li><a href="agents/">Agents</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <nav aria-label="Main"><ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#start">What you need</a></li>
+    <li><a href="#agents">For agents</a></li>
+    <li><a href="https://github.com/trak3r-os">GitHub</a></li>
   </ul></nav>
 </div></header>
 
 <main id="main" tabindex="-1">
-<section class="hero">
+<section class="hero acid" id="play" tabindex="-1">
   <div class="wrap">
-    <h1>Nine projects, three chords</h1>
-    <div>
-      <p>Every project here is a note. Each one works alone, and together they make a chord. o3Chords, rpi-audio and
-        zero-synth are C, E and G, the C major it all started with.</p>
-      <p class="go"><button class="btn" data-chord="c f g c"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play the three chords</button><a class="more" href="#start">Start from what you have</a></p>
+    <div class="say">
+      <h1>Music machines to play here and build at home</h1>
+      <p>Press play: this Tracker runs its real firmware, in this page, and its pads, keys and wheel work. It is one of nine
+        projects, with the code and the guides of them all on GitHub.</p>
+      <p class="go"><button class="btn" id="go"><svg class="run" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="halt" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 1h12v12H0z"/></svg><span>Play the bass machine</span></button><a class="more" href="#projects">See the nine projects</a></p>
+      <div class="swap" role="group" aria-label="What this Tracker runs">
+        <button aria-pressed="true" data-to="acid" data-go="Play the bass machine"><b>o3-303</b> bass machine</button>
+        <button aria-pressed="false" data-to="voice" data-go="Make it sing"><b>o3-voc03er</b> vocoder</button>
+      </div>
+    </div>
+    <div class="bench">
+      <div class="machine acid" data-machine="acid">
+        <div class="device"><img src="art/line-acid.webp" srcset="art/line-acid-s.webp 560w, art/line-acid.webp 1400w" sizes="(max-width: 1000px) 100vw, 66vw" width="1400" height="910" alt="A Polyend Tracker seen from above, with the sixteen steps of o3-303 on its screen" fetchpriority="high">
+          <div class="unit" data-app="o3-303" data-first><div class="lcd"><button class="start"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play</span></button></div></div></div>
+        <ul class="tries" aria-label="Things to try on o3-303"><li><button data-do="tap:play">Play and stop</button></li><li><button data-do="tap:song tap:pattern tap:f1 turn:34 wait:900 turn:-34">Open the filter</button></li><li><button data-do="tap:song tap:pattern tap:pattern hold:shift tap:f2 let:shift">Roll a new line</button></li><li><button data-do="tap:instr">Growl</button></li><li><button data-do="tap:fx">Wobble</button></li><li><button data-do="tap:song tap:performance wait:300 down:14 wait:900 up:14 wait:200 down:15 wait:700 up:15 wait:300 down:17 wait:1900 up:17 wait:300 down:19 wait:1000 up:19">Break the beat</button></li></ul><button class="unit-off" hidden disabled>Switch off</button>
+      </div>
+      <div class="machine voice" data-machine="voice" hidden>
+        <div class="device"><img src="art/line-voice.webp" srcset="art/line-voice-s.webp 560w, art/line-voice.webp 1400w" sizes="(max-width: 1000px) 100vw, 66vw" width="1400" height="910" alt="A Polyend Tracker seen from above, with the amber voiceprint of o3-voc03er on its screen" loading="lazy">
+          <div class="unit" data-app="o3-voc03er" data-first data-voice="o3-voc03er/audio/voice.mp3"><div class="lcd"><button class="start"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play</span></button></div></div></div>
+        <ul class="tries" aria-label="Things to try on o3-voc03er"><li><button data-do="down:12 down:16 down:19 wait:2550 up:12 up:16 up:19 down:12 down:16 down:21 wait:2550 up:12 up:16 up:21 down:12 down:17 down:21 wait:2550 up:12 up:17 up:21 down:14 down:19 down:23 wait:2550 up:14 up:19 up:23">Make it sing</button></li><li><button data-do="tap:performance tap:f1 wait:100 down:12 down:16 down:19 wait:2550 up:12 up:16 up:19 down:12 down:17 down:21 wait:2550 up:12 up:17 up:21">The next voice</button></li><li><button data-do="tap:performance down:12 down:16 down:19 wait:700 down:46 wait:1500 up:46 down:36 wait:1500 up:36 down:41 wait:900 up:41 up:12 up:16 up:19">Smaller, bigger</button></li><li><button data-do="tap:performance down:12 down:19 wait:700 down:9 wait:1600 up:9 down:10 wait:700 up:10 down:11 wait:700 up:11 wait:500 up:12 up:19">Add vibrato and bend</button></li><li><button class="unit-mic" aria-pressed="false" disabled>Use my voice</button></li></ul><button class="unit-off" hidden disabled>Switch off</button>
+      </div>
+      <p class="fine">A 3D render of a Polyend Tracker with live controls. These are community projects, with no link to Polyend.</p>
     </div>
   </div>
-  <div class="wrap"><div class="keys" id="keys" role="group" aria-label="The nine projects on a keyboard"><button class="o3" data-play="o3" aria-label="C, o3Chords"><span>C</span><b>o3Chords</b></button><button class="black" style="left:8.33%" data-note="C#4" aria-label="C sharp"></button><button data-note="D4" aria-label="D"></button><button class="black" style="left:16.67%" data-note="D#4" aria-label="D sharp"></button><button class="rpi" data-play="rpi" aria-label="E, rpi-audio"><span>E</span><b>rpi-audio</b></button><button class="os" data-play="os" aria-label="F, track3r-os"><span>F</span><b>track3r-os</b></button><button class="black" style="left:33.33%" data-note="F#4" aria-label="F sharp"></button><button class="zero" data-play="zero" aria-label="G, zero-synth"><span>G</span><b>zero-synth</b></button><button class="black" style="left:41.67%" data-note="G#4" aria-label="G sharp"></button><button class="acid" data-play="acid" aria-label="A, o3-303"><span>A</span><b>o3-303</b></button><button class="black" style="left:50.00%" data-note="A#4" aria-label="A sharp"></button><button class="kit" data-play="kit" aria-label="B, o3-sdk"><span>B</span><b>o3-sdk</b></button><button class="voice" data-play="voice" aria-label="C, o3-voc03er"><span>C</span><b>o3-voc03er</b></button><button class="black" style="left:66.67%" data-note="C#5" aria-label="C sharp"></button><button class="tj" data-play="tj" aria-label="D, ScratchTJ"><span>D</span><b>ScratchTJ</b></button><button class="black" style="left:75.00%" data-note="D#5" aria-label="D sharp"></button><button data-note="E5" aria-label="E"></button><button data-note="F5" aria-label="F"></button><button class="black" style="left:91.67%" data-note="F#5" aria-label="F sharp"></button><button class="kubo" data-play="kubo" aria-label="G, KuboShow"><span>G</span><b>KuboShow</b></button></div>
-    <p class="heard" id="heard" aria-live="polite">Press a coloured key to hear a project.</p></div>
 </section>
 
-<section class="chord" id="c-major" tabindex="-1" aria-labelledby="c-name">
-  <div class="wrap"><button class="btn" data-chord="c"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>C major</button>
-    <h2 id="c-name">Three devices that work as one</h2><p>A controller, a hub and a synthesizer: the first three, and the reason for the name.</p></div>
-  <div class="line" data-row="c">
-    <article class="unit o3">
-      <header><button class="note" data-play="o3" aria-label="Play C, the note of o3Chords">C</button><p class="role">Controller</p></header>
+<section class="row" id="projects" tabindex="-1" aria-labelledby="r1">
+  <div class="wrap"><h2 id="r1">Three devices that work as one</h2><p>A controller, a hub and a synthesizer. Print the cases, wire them up and join them with USB cables.</p></div>
+  <div class="line">
+    <article class="panel o3">
+      <p class="role">Controller</p>
       <h3><a href="o3chords/">o3Chords</a></h3>
-      <img src="art/line-o3.webp" width="1400" height="910" alt="o3Chords: a cream case with a screen, a knob and a joystick on the left and sixteen keys on the right" fetchpriority="high">
+      <img src="art/line-o3.webp" width="1400" height="910" alt="o3Chords: a cream case with a screen, a knob and a joystick on the left and sixteen keys on the right" loading="lazy" decoding="async">
       <p class="does">One key plays a whole chord. The joystick bends it, repeats it or improvises over it.</p>
-      <span class="see" aria-hidden="true">See o3Chords</span>
+      <span class="see" aria-hidden="true">Bend a chord</span>
     </article>
-    <article class="unit rpi">
-      <header><button class="note" data-play="rpi" aria-label="Play E, the note of rpi-audio">E</button><p class="role">Hub</p></header>
+    <article class="panel rpi">
+      <p class="role">Hub</p>
       <h3><a href="rpi-audio/">rpi-audio</a></h3>
-      <img src="art/line-rpi.webp" width="1400" height="910" alt="rpi-audio: a light grey case with a black front panel, a screen and a red knob" fetchpriority="high">
+      <img src="art/line-rpi.webp" width="1400" height="910" alt="rpi-audio: a light grey case with a black front panel, a screen and a red knob" loading="lazy" decoding="async">
       <p class="does">Joins your USB instruments, mixers and controllers, and gives them to your computer as one sound card.</p>
-      <span class="see" aria-hidden="true">See rpi-audio</span>
+      <span class="see" aria-hidden="true">Turn its knob</span>
     </article>
-    <article class="unit zero">
-      <header><button class="note" data-play="zero" aria-label="Play G, the note of zero-synth">G</button><p class="role">Synthesizer</p></header>
+    <article class="panel zero">
+      <p class="role">Synthesizer</p>
       <h3><a href="zero-synth/">zero-synth</a></h3>
-      <img src="art/line-zero.webp" width="1400" height="910" alt="zero-synth: a white case with a small screen and one dark knob" fetchpriority="high">
+      <img src="art/line-zero.webp" width="1400" height="910" alt="zero-synth: a white case with a small screen and one dark knob" loading="lazy" decoding="async">
       <p class="does">36 engines and 2132 sounds in a Raspberry Pi Zero, with one knob to reach them all.</p>
-      <span class="see" aria-hidden="true">See zero-synth</span>
+      <span class="see" aria-hidden="true">Play its 36 engines</span>
     </article>
   </div>
 </section>
 
-<section class="chord" id="f-major" tabindex="-1" aria-labelledby="f-name">
-  <div class="wrap"><button class="btn" data-chord="f"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>F major</button>
-    <h2 id="f-name">One Tracker, three machines</h2><p>Three programs for the Polyend Tracker. Load one from the card and the same box is another instrument.</p></div>
-  <div class="line" data-row="f">
-    <article class="unit os">
-      <header><button class="note" data-play="os" aria-label="Play F, the note of track3r-os">F</button><p class="role">Operating system</p></header>
+<section class="row" id="tracker" tabindex="-1" aria-labelledby="r2">
+  <div class="wrap"><h2 id="r2">One Tracker, three machines</h2><p>Three programs for the Polyend Tracker. Load one from the card and the same box is another instrument; the way back is the same.</p></div>
+  <div class="line">
+    <article class="panel os">
+      <p class="role">Operating system</p>
       <h3><a href="track3r-os/">track3r-os</a></h3>
       <img src="art/line-os.webp" srcset="art/line-os-s.webp 560w, art/line-os.webp 1400w" sizes="(max-width: 760px) 90vw, min(31vw, 490px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the track3r-os Pattern screen" loading="lazy" decoding="async">
       <p class="does">A new system for the Tracker. Your projects still open, and new synths and apps load from the card.</p>
-      <span class="see" aria-hidden="true">See track3r-os</span>
+      <span class="see" aria-hidden="true">Hear songs made with it</span>
     </article>
-    <article class="unit acid">
-      <header><button class="note" data-play="acid" aria-label="Play A, the note of o3-303">A</button><p class="role">Bass machine</p></header>
+    <article class="panel acid">
+      <p class="role">Bass machine</p>
       <h3><a href="o3-303/">o3-303</a></h3>
       <img src="art/line-acid.webp" srcset="art/line-acid-s.webp 560w, art/line-acid.webp 1400w" sizes="(max-width: 760px) 90vw, min(31vw, 490px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the sixteen steps of o3-303" loading="lazy" decoding="async">
       <p class="does">Acid lines with slides and accents, and growl, wobble and rolls to play over them on the 48 pads.</p>
-      <span class="see" aria-hidden="true">See o3-303</span>
+      <span class="see" aria-hidden="true">Play the whole panel</span>
     </article>
-    <article class="unit voice">
-      <header><button class="note" data-play="voice" aria-label="Play C, the note of o3-voc03er">C</button><p class="role">Vocoder</p></header>
+    <article class="panel voice">
+      <p class="role">Vocoder</p>
       <h3><a href="o3-voc03er/">o3-voc03er</a></h3>
       <img src="art/line-voice.webp" srcset="art/line-voice-s.webp 560w, art/line-voice.webp 1400w" sizes="(max-width: 760px) 90vw, min(31vw, 490px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the amber voiceprint of o3-voc03er" loading="lazy" decoding="async">
       <p class="does">Speak into the Tracker and play your voice as chords. Five machines, from a vocoder to a robot.</p>
-      <span class="see" aria-hidden="true">See o3-voc03er</span>
+      <span class="see" aria-hidden="true">Speak through it</span>
     </article>
   </div>
 </section>
 
-<section class="chord" id="g-major" tabindex="-1" aria-labelledby="g-name">
-  <div class="wrap"><button class="btn" data-chord="g"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>G major</button>
-    <h2 id="g-name">Make your own</h2><p>A kit for writing instruments, a turntable to print, and a light show for the wall behind you.</p></div>
-  <div class="line" data-row="g">
-    <article class="unit kit">
-      <header><button class="note" data-play="kit" aria-label="Play B, the note of o3-sdk">B</button><p class="role">Kit</p></header>
+<section class="row" id="make" tabindex="-1" aria-labelledby="r3">
+  <div class="wrap"><h2 id="r3">Make your own</h2><p>A kit for writing instruments, a turntable to print, and a light show for the wall behind you.</p></div>
+  <div class="line">
+    <article class="panel kit">
+      <p class="role">Kit</p>
       <h3><a href="o3-sdk/">o3-sdk</a></h3>
       <img src="art/line-kit.webp" srcset="art/line-kit-s.webp 560w, art/line-kit.webp 1400w" sizes="(max-width: 760px) 90vw, min(31vw, 490px)" width="1400" height="910" alt="3D render of the original Polyend Tracker showing the o3-sdk example in its light theme" loading="lazy" decoding="async">
       <p class="does">Write your own instrument for the Tracker. You make the sound; the kit brings the screens and the simulator.</p>
-      <span class="see" aria-hidden="true">See o3-sdk</span>
+      <span class="see" aria-hidden="true">See what you can write</span>
     </article>
-    <article class="unit tj">
-      <header><button class="note" data-play="tj" aria-label="Play D, the note of ScratchTJ">D</button><p class="role">Turntable</p></header>
+    <article class="panel tj">
+      <p class="role">Turntable</p>
       <h3><a href="scratchtj/">ScratchTJ</a></h3>
       <img src="art/line-tj.webp" width="1400" height="910" alt="ScratchTJ: a small black case with a shining platter, a fader and a display" loading="lazy">
       <p class="does">A deck you can print, with the platter of an old hard disk and a real fader. Scratch your own sounds.</p>
-      <span class="see" aria-hidden="true">See ScratchTJ</span>
+      <span class="see" aria-hidden="true">Scratch a record</span>
     </article>
-    <article class="unit kubo">
-      <header><button class="note" data-play="kubo" aria-label="Play G, the note of KuboShow">G</button><p class="role">Light show</p></header>
+    <article class="panel kubo">
+      <p class="role">Light show</p>
       <h3><a href="kuboshow/">KuboShow</a></h3>
       <img src="art/line-house.webp" width="1400" height="910" alt="A model house with glowing pictures around its windows and door, and a small projector in front" loading="lazy">
       <p class="does">Light for walls, houses and parties, from a Raspberry Pi and a phone. The audience plays too.</p>
-      <span class="see" aria-hidden="true">See KuboShow</span>
+      <span class="see" aria-hidden="true">Watch it light a house</span>
     </article>
+  </div>
+</section>
+
+<section class="film" id="together-film" tabindex="-1">
+  <div class="wrap">
+    <h2>See three of them play together</h2>
+    <p class="lead">o3Chords sends the notes, zero-synth plays them, and rpi-audio carries everything to your speakers
+      or your computer. <a href="together/">Ways to connect them, and which one you need</a>.</p>
+    <div class="player" id="family-film" data-video="absddkiOmu8" data-title="The film of o3Chords, rpi-audio and zero-synth">
+      <img src="art/film-family.webp" srcset="art/film-family-s.webp 800w, art/film-family.webp 1600w" sizes="(max-width:1360px) 100vw, 1280px" width="1600" height="900" loading="lazy" alt="o3Chords and zero-synth connected to rpi-audio, which plays through two speakers">
+      <a class="start" href="https://www.youtube.com/watch?v=absddkiOmu8"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the film</span></a></div>
+    <ol class="chapters" id="chapters"></ol>
+    <p class="fine">A 3D film made from the files of the cases you can print. The three devices show their real screens; the laptop, the phone
+      and the other gear are drawings. All the music is played by zero-synth's firmware. The film loads from YouTube when you play it, or you can
+      <a href="https://www.youtube.com/watch?v=absddkiOmu8">watch it there</a>.</p>
   </div>
 </section>
 
@@ -144,106 +173,32 @@
       <div><dt>A Raspberry Pi</dt><dd><a href="zero-synth/build.html">Pi Zero: a synthesizer</a><a href="scratchtj/#build">Pi 2: a scratch turntable</a><a href="kuboshow/">Pi 4: a light show</a><a href="rpi-audio/build/">Pi 5 or 4: a USB hub for your gear</a></dd></div>
       <div><dt>An ESP32-S3</dt><dd><a href="o3chords/build.html">A chord controller</a></dd></div>
       <div><dt>A projector and a wall</dt><dd><a href="kuboshow/">A show the audience can play</a></dd></div>
-      <div><dt>An AI agent</dt><dd><a href="agents/">The catalogue, the guides and the commands, as files it can read</a></dd></div>
     </dl>
   </div>
 </section>
 
-<section class="film" id="together-film" tabindex="-1">
+<section class="ask" id="agents" tabindex="-1">
   <div class="wrap">
-    <h2>How the C major plays together</h2>
-    <p class="lead">o3Chords sends the notes, zero-synth plays them, and rpi-audio carries everything to your speakers
-      or your computer.</p>
-    <div class="player" id="family-film" data-video="absddkiOmu8" data-title="The film of o3Chords, rpi-audio and zero-synth">
-      <img src="art/film-family.webp" srcset="art/film-family-s.webp 800w, art/film-family.webp 1600w" sizes="(max-width:1360px) 100vw, 1280px" width="1600" height="900" loading="lazy" alt="o3Chords and zero-synth connected to rpi-audio, which plays through two speakers">
-      <a class="start" href="https://www.youtube.com/watch?v=absddkiOmu8"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the film</span></a></div>
-    <ol class="chapters" id="chapters"></ol>
-    <p class="fine">A 3D film made from the files of the cases you can print. The three devices show their real screens; the laptop, the phone
-      and the other gear are drawings. All the music is played by zero-synth's firmware. The film loads from YouTube when you play it, or you can
-      <a href="https://www.youtube.com/watch?v=absddkiOmu8">watch it there</a>.</p>
-  </div>
-</section>
-
-<section class="setups" id="setups" tabindex="-1">
-  <div class="wrap">
-    <h2>What you can do with those three</h2>
-    <div class="desk">
-      <ul class="ways" id="ways">
-        <li><button aria-pressed="true" data-wires="o3-rpi rpi-zero zero-rpi rpi-out">Play without a computer</button>
-          <p>o3Chords sends the chords, zero-synth plays them, and the sound leaves through the line output of the hub.</p></li>
-        <li><button aria-pressed="false" data-wires="o3-rpi rpi-zero zero-rpi rpi-host" data-host="Computer or sampler">Record every part</button>
-          <p>One USB cable goes to your computer or sampler. Each device keeps its own channels, up to 26 in and 26 out.</p></li>
-        <li><button aria-pressed="false" data-wires="rpi-zero zero-rpi gear-notes gear-rpi rpi-out rpi-host" data-host="Computer or sampler">Add the gear you have</button>
-          <p>Mixers, keyboards, guitar processors and trackers join over USB, and a keyboard can play zero-synth. A
-            scene brings your levels and connections back.</p></li>
-        <li><button aria-pressed="false" data-wires="o3-host host-zero zero-host" data-host="Phone, tablet or computer">Use one by itself</button>
-          <p>o3Chords plays any music app that takes MIDI, over USB or Bluetooth. zero-synth plugs into a Linux computer as a sound card with MIDI.</p></li>
-      </ul>
-      <div class="map" id="map">
-        <svg aria-hidden="true"></svg>
-        <div class="node o3" data-n="o3"><img src="art/line-o3-s.webp" width="280" height="182" alt=""><p><strong>o3Chords</strong> plays the chords</p></div>
-        <div class="node rpi" data-n="rpi"><img src="art/line-rpi-s.webp" width="280" height="182" alt=""><p><strong>rpi-audio</strong> connects and mixes</p></div>
-        <div class="node zero" data-n="zero"><img src="art/line-zero-s.webp" width="280" height="182" alt=""><p><strong>zero-synth</strong> makes the sound</p></div>
-        <div class="node" data-n="out"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 2h18v28H7z"/><circle cx="16" cy="20" r="5.5"/><circle cx="16" cy="9" r="2.5"/></svg><p><strong>Speakers</strong></p></div>
-        <div class="node" data-n="host"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v15H5zM1 26h30"/></svg><p><strong id="host">Computer or sampler</strong></p></div>
-        <div class="node" data-n="gear"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3v26M16 3v26M25 3v26M4 20h6M13 10h6M22 16h6"/></svg><p><strong>Your gear</strong></p></div>
-      </div>
-      <p class="key"><span class="midi">Notes</span><span class="audio">Sound</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="together" id="together" tabindex="-1">
-  <div class="wrap">
-    <h2>Try it here</h2>
-    <p class="lead">Seven keys, one chord each, as on o3Chords. The sound and the screen come from zero-synth's own firmware,
-      running in this page.</p>
-    <div class="console">
-      <div class="pads" id="pads" role="group" aria-label="Chords in C major"></div>
-      <div class="synth">
-        <canvas id="oled" width="512" height="256" role="img" aria-label="The screen of zero-synth"></canvas>
-        <div class="sounds" id="sounds" role="group" aria-label="Sound"></div>
-      </div>
-      <div class="foot">
-        <button class="btn" id="power">Turn on the sound</button>
-        <button class="btn quiet" id="quiet" hidden>Stop</button>
-        <p id="say" aria-live="polite">Loads the synth, then press the keys, or 1 to 7 on your keyboard.</p>
-      </div>
-    </div>
-    <ul class="demos"><li class="o3"><a href="o3chords/#play">Try the joystick of o3Chords</a></li><li class="rpi"><a href="rpi-audio/">Turn the knob of rpi-audio</a></li><li class="zero"><a href="zero-synth/">Play all 36 engines of zero-synth</a></li></ul>
-  </div>
-</section>
-
-<section class="compare" id="compare" tabindex="-1">
-  <div class="wrap">
-    <h2 id="first">Which of the three do you need?</h2>
-    <table>
-      <thead><tr><td></td>
-        <th scope="col" class="o3"><img src="art/line-o3-s.webp" width="280" height="182" alt=""><b>o3Chords</b><span>Controller</span></th>
-        <th scope="col" class="rpi"><img src="art/line-rpi-s.webp" width="280" height="182" alt=""><b>rpi-audio</b><span>Hub</span></th>
-        <th scope="col" class="zero"><img src="art/line-zero-s.webp" width="280" height="182" alt=""><b>zero-synth</b><span>Synthesizer</span></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Choose it if</th><td data-l="o3Chords">you want to play harmony without a keyboard</td><td data-l="rpi-audio">you have several USB instruments and one computer or sampler</td><td data-l="zero-synth">you want a small box full of sounds</td></tr>
-        <tr><th scope="row">Makes sound alone</th><td data-l="o3Chords">No. It sends MIDI to your sounds</td><td data-l="rpi-audio">No. It carries the sound of your gear, and can play it through its own line output</td><td data-l="zero-synth">Yes, when something plays it. The sound leaves over USB; it has no audio jack</td></tr>
-        <tr><th scope="row">Connects by</th><td data-l="o3Chords">USB and Bluetooth MIDI</td><td data-l="rpi-audio">USB audio and MIDI, line output</td><td data-l="zero-synth">USB audio and MIDI, on one cable</td></tr>
-        <tr><th scope="row">Controls</th><td data-l="o3Chords">Screen, knob, two buttons, joystick, 16 keys</td><td data-l="rpi-audio">Screen, knob, two buttons</td><td data-l="zero-synth">Screen and knob</td></tr>
-        <tr><th scope="row">Runs on</th><td data-l="o3Chords">ESP32-S3 DevKitC-1</td><td data-l="rpi-audio">Raspberry Pi 5, or a Pi 4</td><td data-l="zero-synth">Raspberry Pi Zero, the original</td></tr>
-        <tr><th scope="row">Printed case</th><td data-l="o3Chords">169 × 120 × 56 mm</td><td data-l="rpi-audio">133 × 118 × 52 mm</td><td data-l="zero-synth">133 × 118 × 39 mm</td></tr>
-        <tr><th scope="row">Licence</th><td data-l="o3Chords">CC BY-NC-SA 4.0</td><td data-l="rpi-audio">GPL 3.0 or later</td><td data-l="zero-synth">MIT</td></tr>
-        <tr class="build"><th scope="row">Build it</th><td data-l="o3Chords"><a href="o3chords/build.html">Build guide</a><a href="o3chords/#bom">Parts list</a></td><td data-l="rpi-audio"><a href="rpi-audio/build/">Build guide</a><a href="rpi-audio/build/#parts">Parts list</a></td><td data-l="zero-synth"><a href="zero-synth/build.html">Build guide</a><a href="zero-synth/build.html#parts">Parts list</a></td></tr>
-      </tbody>
-    </table>
+    <div><h2>Or ask your agent to do it</h2>
+      <p class="lead">Every page here is also a text file that an AI agent can read: what each project needs, the commands that build it and test it,
+        and what it must ask you first.</p>
+      <p class="files"><a href="llms.txt">llms.txt</a><a href="agents/catalog-v2.json">The catalogue, in JSON</a><a href="agents/guide.md">The guide</a><a href="agents/">Everything for agents</a></p></div>
+    <ul>
+<li><h3>Find a project</h3><p>Read https://o3chords.com/llms.txt. I have a Raspberry Pi Zero, a small OLED screen and a knob. What can I build, and what do I still need?</p><button class="copy" data-copy>Copy</button></li>
+<li><h3>Write an instrument</h3><p>Read https://o3chords.com/o3-sdk/index.md and the AGENTS.md of that repository. Make me a drum machine for the Polyend Tracker and run it in the simulator.</p><button class="copy" data-copy>Copy</button></li>
+<li><h3>Run a light show</h3><p>Read https://o3chords.com/kuboshow/index.md. Start KuboShow with --simulate, connect to its MCP server and build me a show for a birthday party.</p><button class="copy" data-copy>Copy</button></li>
+    </ul>
   </div>
 </section>
 </main>
 
 <!-- foot --><footer class="foot-page"><div class="wrap">
-<div class="own" id="contact"><a class="brand" href="./"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a><p>Contact: <a href="mailto:admin@o3chords.com">admin@o3chords.com</a></p></div>
-<nav aria-label="C major"><h2>C major</h2><ul><li><a href="o3chords/">o3Chords</a></li><li><a href="rpi-audio/">rpi-audio</a></li><li><a href="zero-synth/">zero-synth</a></li></ul></nav>
-<nav aria-label="F major"><h2>F major</h2><ul><li><a href="track3r-os/">track3r-os</a></li><li><a href="o3-303/">o3-303</a></li><li><a href="o3-voc03er/">o3-voc03er</a></li></ul></nav>
-<nav aria-label="G major"><h2>G major</h2><ul><li><a href="o3-sdk/">o3-sdk</a></li><li><a href="scratchtj/">ScratchTJ</a></li><li><a href="kuboshow/">KuboShow</a></li></ul></nav>
+<div class="own" id="contact"><a class="brand" href="./"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a><p class="why">Why o3chords? Every project has a note, and every three make a chord. <button id="hear">Hear them</button></p><p>Contact: <a href="mailto:admin@o3chords.com">admin@o3chords.com</a></p></div>
+<nav aria-label="Three devices"><h2>Three devices</h2><ul><li><a href="o3chords/">o3Chords</a></li><li><a href="rpi-audio/">rpi-audio</a></li><li><a href="zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="On a Polyend Tracker"><h2>On a Polyend Tracker</h2><ul><li><a href="track3r-os/">track3r-os</a></li><li><a href="o3-303/">o3-303</a></li><li><a href="o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="Make your own"><h2>Make your own</h2><ul><li><a href="o3-sdk/">o3-sdk</a></li><li><a href="scratchtj/">ScratchTJ</a></li><li><a href="kuboshow/">KuboShow</a></li></ul></nav>
 <nav aria-label="More"><h2>More</h2><ul><li><a href="agents/">For agents</a></li><li><a href="llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
-<p class="fine">The pictures of the devices are 3D renders. <a href="zero-synth/player/LICENSES.txt">Licences of the synth on this page</a> · <a href="art/licenses.txt">Licences of the typefaces</a> · <a href="agents/">Agent Hub</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow demo tools in this tab</label> <span role="status" id="agent-status"></span></p>
+<p class="fine">The pictures of the devices are 3D renders. <a href="works/tracker/LICENSES.txt">Licences of the machine on this page</a> · <a href="art/licenses.txt">Licences of the typefaces</a> · <a href="agents/">Agent Hub</a></p>
 </div></footer><!-- /foot -->
 </body>
 </html>

@@ -1,16 +1,18 @@
 <!-- Copy of https://o3chords.com/ for agents. Made by tools/pages.py. -->
 
-# Nine projects, three chords
+# Music machines to play here and build at home
 
-Every project here is a note. Each one works alone, and together they make a chord. o3Chords, rpi-audio and zero-synth are C, E and G, the C major it all started with.
+Press play: this Tracker runs its real firmware, in this page, and its pads, keys and wheel work. It is one of nine projects, with the code and the guides of them all on GitHub.
 
-[Start from what you have](https://o3chords.com/#start)
+[See the nine projects](https://o3chords.com/#projects)
 
-Press a coloured key to hear a project.
+[Picture: A Polyend Tracker seen from above, with the sixteen steps of o3-303 on its screen]
+
+A 3D render of a Polyend Tracker with live controls. These are community projects, with no link to Polyend.
 
 ## Three devices that work as one
 
-A controller, a hub and a synthesizer: the first three, and the reason for the name.
+A controller, a hub and a synthesizer. Print the cases, wire them up and join them with USB cables.
 
 Controller
 
@@ -38,7 +40,7 @@ Synthesizer
 
 ## One Tracker, three machines
 
-Three programs for the Polyend Tracker. Load one from the card and the same box is another instrument.
+Three programs for the Polyend Tracker. Load one from the card and the same box is another instrument; the way back is the same.
 
 Operating system
 
@@ -92,6 +94,14 @@ Light show
 
 Light for walls, houses and parties, from a Raspberry Pi and a phone. The audience plays too.
 
+## See three of them play together
+
+o3Chords sends the notes, zero-synth plays them, and rpi-audio carries everything to your speakers or your computer. [Ways to connect them, and which one you need](https://o3chords.com/together/).
+
+[Picture: o3Chords and zero-synth connected to rpi-audio, which plays through two speakers] [Play the film](https://www.youtube.com/watch?v=absddkiOmu8)
+
+A 3D film made from the files of the cases you can print. The three devices show their real screens; the laptop, the phone and the other gear are drawings. All the music is played by zero-synth's firmware. The film loads from YouTube when you play it, or you can [watch it there](https://www.youtube.com/watch?v=absddkiOmu8).
+
 ## Start from what you have
 
 **Only this browser**
@@ -114,58 +124,20 @@ Light for walls, houses and parties, from a Raspberry Pi and a phone. The audien
 
 [A show the audience can play](https://o3chords.com/kuboshow/)
 
-**An AI agent**
+## Or ask your agent to do it
 
-[The catalogue, the guides and the commands, as files it can read](https://o3chords.com/agents/)
+Every page here is also a text file that an AI agent can read: what each project needs, the commands that build it and test it, and what it must ask you first.
 
-## How the C major plays together
+[llms.txt](https://o3chords.com/llms.txt) [The catalogue, in JSON](https://o3chords.com/agents/catalog-v2.json) [The guide](https://o3chords.com/agents/guide.md) [Everything for agents](https://o3chords.com/agents/)
 
-o3Chords sends the notes, zero-synth plays them, and rpi-audio carries everything to your speakers or your computer.
+### Find a project
 
-[Picture: o3Chords and zero-synth connected to rpi-audio, which plays through two speakers] [Play the film](https://www.youtube.com/watch?v=absddkiOmu8)
+- Read https://o3chords.com/llms.txt. I have a Raspberry Pi Zero, a small OLED screen and a knob. What can I build, and what do I still need?
 
-A 3D film made from the files of the cases you can print. The three devices show their real screens; the laptop, the phone and the other gear are drawings. All the music is played by zero-synth's firmware. The film loads from YouTube when you play it, or you can [watch it there](https://www.youtube.com/watch?v=absddkiOmu8).
+### Write an instrument
 
-## What you can do with those three
+- Read https://o3chords.com/o3-sdk/index.md and the AGENTS.md of that repository. Make me a drum machine for the Polyend Tracker and run it in the simulator.
 
-- o3Chords sends the chords, zero-synth plays them, and the sound leaves through the line output of the hub.
-- One USB cable goes to your computer or sampler. Each device keeps its own channels, up to 26 in and 26 out.
-- Mixers, keyboards, guitar processors and trackers join over USB, and a keyboard can play zero-synth. A scene brings your levels and connections back.
-- o3Chords plays any music app that takes MIDI, over USB or Bluetooth. zero-synth plugs into a Linux computer as a sound card with MIDI.
+### Run a light show
 
-**o3Chords** plays the chords
-
-**rpi-audio** connects and mixes
-
-**zero-synth** makes the sound
-
-**Speakers**
-
-**Computer or sampler**
-
-**Your gear**
-
-Notes Sound
-
-## Try it here
-
-Seven keys, one chord each, as on o3Chords. The sound and the screen come from zero-synth's own firmware, running in this page.
-
-Loads the synth, then press the keys, or 1 to 7 on your keyboard.
-
-- [Try the joystick of o3Chords](https://o3chords.com/o3chords/#play)
-- [Turn the knob of rpi-audio](https://o3chords.com/rpi-audio/)
-- [Play all 36 engines of zero-synth](https://o3chords.com/zero-synth/)
-
-## Which of the three do you need?
-
-|  | o3Chords Controller | rpi-audio Hub | zero-synth Synthesizer |
-| --- | --- | --- | --- |
-| Choose it if | you want to play harmony without a keyboard | you have several USB instruments and one computer or sampler | you want a small box full of sounds |
-| Makes sound alone | No. It sends MIDI to your sounds | No. It carries the sound of your gear, and can play it through its own line output | Yes, when something plays it. The sound leaves over USB; it has no audio jack |
-| Connects by | USB and Bluetooth MIDI | USB audio and MIDI, line output | USB audio and MIDI, on one cable |
-| Controls | Screen, knob, two buttons, joystick, 16 keys | Screen, knob, two buttons | Screen and knob |
-| Runs on | ESP32-S3 DevKitC-1 | Raspberry Pi 5, or a Pi 4 | Raspberry Pi Zero, the original |
-| Printed case | 169 × 120 × 56 mm | 133 × 118 × 52 mm | 133 × 118 × 39 mm |
-| Licence | CC BY-NC-SA 4.0 | GPL 3.0 or later | MIT |
-| Build it | [Build guide](https://o3chords.com/o3chords/build.html) [Parts list](https://o3chords.com/o3chords/#bom) | [Build guide](https://o3chords.com/rpi-audio/build/) [Parts list](https://o3chords.com/rpi-audio/build/#parts) | [Build guide](https://o3chords.com/zero-synth/build.html) [Parts list](https://o3chords.com/zero-synth/build.html#parts) |
+- Read https://o3chords.com/kuboshow/index.md. Start KuboShow with --simulate, connect to its MCP server and build me a show for a birthday party.
