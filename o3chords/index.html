@@ -13,6 +13,8 @@
   <link rel="preload" href="../art/havana.webp" as="image">
   <link rel="stylesheet" href="../family.css?v=3">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="player/controller.css">
+  <script type="module" src="player/controller.mjs"></script>
   <script defer src="navigation.js?v=4"></script>
   <script defer src="film.js?v=4"></script>
   <script defer src="demo.js?v=6"></script>
@@ -133,6 +135,48 @@
  <div class="wrap">
   <div class="tag"><i class="bars"></i>02 / Interactive demo</div>
   <h2>Play the chords</h2>
+  <section id="controller" aria-label="Virtual o3Chords" tabindex="0">
+   <div class="fw-row">
+    <h3>o3Chords <small> / firmware</small></h3>
+    <button id="fw-start">Start instrument</button>
+    <button id="fw-audio" aria-pressed="true">Monitor on</button>
+    <button id="fw-panic" disabled>Panic · Esc</button>
+   </div>
+   <p id="fw-state" role="status">Start to play the firmware. Local sound is optional. MIDI out starts off.</p>
+   <div class="fw-body" hidden>
+    <div class="fw-side">
+     <div class="fw-screen">
+      <canvas width="128" height="64" aria-label="Firmware OLED" aria-describedby="fw-text"></canvas>
+      <div id="fw-text" aria-live="polite"></div>
+     </div>
+     <div class="fw-ctrl">
+      <div id="fw-stick" tabindex="0" role="group" aria-label="Joystick. Drag or use arrow keys together."><i></i></div>
+      <div class="fw-dial">
+       <button id="fw-knob" aria-label="Encoder. Drag up or down, scroll or press to confirm">↻</button>
+       <button data-action="less" aria-label="Turn left">−</button><button data-action="more" aria-label="Turn right">+</button>
+       <button data-action="back">BAK</button><button data-action="confirm">CON</button>
+      </div>
+     </div>
+    </div>
+    <div class="fw-grid" role="group" aria-label="16 pads"></div>
+   </div>
+   <div id="fw-midi" hidden>
+    <div class="fw-row">
+     <button id="fw-link">Enable MIDI OUT</button>
+     <label>Output<select id="fw-port" disabled><option>Choose output</option></select></label>
+     <label>Channel<select id="fw-channel"></select></label>
+    </div>
+    <p id="fw-connection" role="status"></p>
+   </div>
+   <details>
+    <summary>Controls, presets &amp; MIDI setup</summary>
+    <p>Focus the instrument, then hold 1–7 for chords. 8 / 9 change inversion, A / B change key and C / D change octave. Use arrows together or drag the stick. Tap 0 for CHORD / JOY. Hold 0 and press a pad to pick a preset, tap D for tempo or turn the dial for BPM.</p>
+    <p>Drag or scroll the dial, or use [ and ]. Enter confirms (CON), Backspace steps back (BAK). Z is * (hold for panic), X is # (hold for System). Escape silences the instrument. Tab away to release it.</p>
+    <p>For a DAW or USB synth, enable MIDI, choose a dedicated output and channel, then focus a pad. The OLED plug is virtual. Port names stay private, outputs follow browser order. Use Panic before unplugging. Settings are saved locally.</p>
+    <a href="player/guide.md">Full map, limitations &amp; licence ↗</a>
+   </details>
+  </section>
+  <h3>Quick practice · local audio</h3>
   <p>Pick one of the 22 Scale settings. Click, tap or press 1–7. Turn on Beat for bass and percussion. Then push the stick: it solos over your chord, morphs it, plays it in rhythm or strums it.</p>
   <div class="console">
    <div class="settings">

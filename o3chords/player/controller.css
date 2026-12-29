@@ -1,0 +1,44 @@
+#controller{background:var(--cream);color:var(--ink);margin:28px 0 52px;padding:clamp(16px,3vw,36px);border-radius:12px;box-shadow:0 7px #c98642}
+#controller [hidden]{display:none}
+#controller:focus-visible,#controller :focus-visible{outline:3px solid #118789;outline-offset:4px}
+.fw-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fw-row h3{margin-right:auto;font:clamp(22px,3vw,38px) Fugaz,sans-serif;letter-spacing:-.055em}
+.fw-row small{font:700 18px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#controller button{background:var(--paper);border:2px solid var(--ink);box-shadow:0 3px;border-radius:7px;min-height:44px;padding:6px 12px;font-weight:800;touch-action:manipulation}
+#controller button:disabled{opacity:.55;cursor:default}
+#controller #fw-start,#controller #fw-panic{background:var(--fire)}
+#controller button:is(:active,.down),#controller [aria-pressed=true]{background:var(--sun);box-shadow:none;transform:translateY(3px)}
+#controller p,#controller details{margin-top:14px;font:550 16px/1.5 DM,sans-serif;max-width:none}
+#controller summary,#controller a{font-weight:800;text-decoration:underline;cursor:pointer}
+.fw-body{display:grid;grid-template-columns:minmax(250px,2fr) 3fr;gap:4%;align-items:stretch;margin:24px auto;max-width:940px;user-select:none;-webkit-user-select:none}
+.fw-side{display:grid;gap:18px}
+.fw-screen{background:#14161b;color:#afffec;border:5px solid #36333d;border-radius:10px;padding:9px;text-align:center}
+#controller canvas{image-rendering:pixelated;display:block;width:88%;max-width:256px;margin:auto}
+#fw-text{font:13px/1.4 monospace;margin-top:6px;min-height:2.8em;overflow-wrap:anywhere}
+.fw-ctrl{display:flex;align-items:center;justify-content:space-evenly;gap:8px}
+#fw-stick{width:min(49%,162px);aspect-ratio:1;border:6px solid #36333d;border-radius:50%;position:relative;background:repeating-conic-gradient(#ffebc577 0 2deg,var(--ink) 2deg 45deg);touch-action:none;cursor:grab}
+#fw-stick i{position:absolute;inset:30%;background:radial-gradient(circle at 46% 38%,#ff8857,var(--fire) 63%,#b93917 65%);border-radius:50%;box-shadow:0 4px 9px #000b}
+.fw-dial{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#controller .fw-dial button{padding:4px 10px}
+#controller #fw-knob{grid-column:span 2;justify-self:center;border-radius:50%;width:66px;height:66px;background:var(--ink);border:4px dashed #696574;color:var(--paper);font-size:25px;cursor:ns-resize;touch-action:none}
+.fw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:clamp(7px,1vw,15px)}
+#controller .fw-grid button{touch-action:none;font:clamp(21px,3.4vw,45px) Fugaz,sans-serif;padding:5px 0;box-shadow:0 5px}
+.fw-grid small{display:block;font:700 clamp(12px,1.4vw,17px) DM,sans-serif}
+#controller .fw-grid button:nth-child(4n){background:#9ed8c8}
+#controller .fw-grid button.down{background:var(--fire);box-shadow:0 2px}
+#fw-midi{padding-top:15px;border-top:2px solid var(--line)}
+#fw-midi label{display:flex;align-items:center;gap:8px;font-weight:700}
+#fw-midi select{margin:0;width:auto;min-height:44px;background:var(--paper)}
+@media(max-width:720px){
+ #controller{margin-inline:-3%}
+ .fw-row{gap:8px}
+ .fw-row h3{width:100%}
+ #controller .fw-row button{font-size:14px;padding:6px 9px}
+ .fw-body{grid-template-columns:1fr;gap:18px;margin:14px 0 22px}
+ .fw-side{gap:10px}
+ #controller canvas{max-width:212px}
+ #controller .fw-grid button{min-height:55px}
+ #controller #fw-knob{width:48px;height:48px;font-size:18px}
+ #fw-stick{max-width:132px}
+ #fw-midi label{font-size:14px}
+}

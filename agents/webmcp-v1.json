@@ -214,7 +214,7 @@
       }
     },
     "stop_demo": {
-      "description": "Silence or switch off the current demo. Start WASM or the deck manually first.",
+      "description": "Silence or switch off the current demo. On o3Chords this only stops Quick practice. Start WASM or the deck manually first.",
       "effect": "session",
       "inputSchema": {
         "type": "object",
@@ -358,7 +358,7 @@
       }
     },
     "set_scale": {
-      "description": "Select a scale or genre on the virtual keypad with the beat off. Stops any phrase.",
+      "description": "Select a scale or genre in o3Chords Quick practice only, with the beat off. Stops any phrase.",
       "effect": "session",
       "inputSchema": {
         "type": "object",

@@ -57,6 +57,7 @@
    "agent_entry": "https://github.com/trak3r-os/esp-o3Chords/blob/main/CLAUDE.md",
    "docs": {
     "Build guide": "https://o3chords.com/o3chords/build.html",
+    "Browser controls and MIDI OUT": "https://o3chords.com/o3chords/player/guide.md",
     "Learn to play it": "https://o3chords.com/o3chords/learn.html",
     "README": "https://github.com/trak3r-os/esp-o3Chords/blob/main/README.md",
     "Manual": "https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md",
@@ -80,10 +81,10 @@
     "CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.",
     "Before you flash a board that already works, back up its flash: see Before the first flash."
    ],
-   "revision": "98725abdf58f093c854cc749ef959808a23552d2",
+   "revision": "d9a0fada9487232f20140d03f3ffb2ed51e30ef6",
    "browser": {
-    "kind": "simulation",
-    "scope": "Chord and joystick model with browser audio. No MIDI output."
+    "kind": "wasm",
+    "scope": "Firmware engine, menus, OLED, 16 pads and 12 joystick presets. Optional local monitor and manual Web MIDI OUT on one channel. Browser tests use simulated MIDI. WebMCP only controls Quick practice."
    },
    "verification": {
     "status": "owner-confirmed",
