@@ -1,8 +1,6 @@
 <!-- Copy of https://o3chords.com/o3chords/ for agents. Made by tools/pages.py. -->
 
-# o3Chords — A pocket MIDI chord instrument
-
-MIDI instrument / ESP32-S3
+# o3Chords
 
 > o3Chords: One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.
 
@@ -19,8 +17,14 @@ MIDI instrument / ESP32-S3
 - Note: The joystick screens live in the branch feature/live-joystick; main and its manual are older.
 - Note: CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.
 - Note: Before you flash a board that already works, back up its flash: see Before the first flash.
-
-# o3Chords
+- [Reviewed source](https://github.com/trak3r-os/esp-o3Chords/blob/d486b7cc6d775bfaaacb7654e7a21b3085f0efc9/README.md)
+- [Release index](https://github.com/trak3r-os/esp-o3Chords/releases) (availability varies)
+- Browser scales and genres · Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths, Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&B, Pop, Trap, Motown, Flamenco
+- Verification (owner-confirmed): Assembly video is a 3D preview. The project owner confirms hardware and enclosure testing.
+- [Browser page](https://o3chords.com/o3chords/#play) (simulation): Chord and joystick model with browser audio. No MIDI output.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `set_scale`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.
 

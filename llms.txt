@@ -16,14 +16,21 @@ Ask the person before you install a firmware, run anything with `sudo` or change
 - [ScratchTJ](https://o3chords.com/scratchtj/index.md): Turntable, D5 in G major. A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2. Licence GPL-2.0-only.
 - [KuboShow](https://o3chords.com/kuboshow/index.md): Light show, G5 in G major. A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall. Licence GPL-3.0-only.
 
-To try something without hardware, open in a browser: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
+## Browser demos
+
+Open a browser demo without hardware: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
 
 ## For agents
 
+- [WebMCP by page](https://o3chords.com/agents/webmcp-v1.json): discover read-only queries, gallery navigation and session controls with JSON input schemas. Registration requires opt-in. [Directory schema](https://o3chords.com/agents/schema-webmcp-v1.json).
 - [Catalogue of the nine projects](https://o3chords.com/agents/catalog-v2.json): JSON with repositories, branches, licences, the file to read first, build and test commands, and limits.
 - [Schema of the catalogue](https://o3chords.com/agents/schema-v2.json): JSON Schema 2020-12.
 - [Guide](https://o3chords.com/agents/guide.md): how to help somebody choose, build, change or play a project, and what not to assume.
 - [Everything in one file](https://o3chords.com/llms-full.txt): the guide and the Markdown of the nine project pages.
+
+## Videos
+
+- [ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz
 
 ## Guides
 

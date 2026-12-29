@@ -16,14 +16,21 @@ Ask the person before you install a firmware, run anything with `sudo` or change
 - [ScratchTJ](https://o3chords.com/scratchtj/index.md): Turntable, D5 in G major. A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2. Licence GPL-2.0-only.
 - [KuboShow](https://o3chords.com/kuboshow/index.md): Light show, G5 in G major. A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall. Licence GPL-3.0-only.
 
-To try something without hardware, open in a browser: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
+## Browser demos
+
+Open a browser demo without hardware: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
 
 ## For agents
 
+- [WebMCP by page](https://o3chords.com/agents/webmcp-v1.json): discover read-only queries, gallery navigation and session controls with JSON input schemas. Registration requires opt-in. [Directory schema](https://o3chords.com/agents/schema-webmcp-v1.json).
 - [Catalogue of the nine projects](https://o3chords.com/agents/catalog-v2.json): JSON with repositories, branches, licences, the file to read first, build and test commands, and limits.
 - [Schema of the catalogue](https://o3chords.com/agents/schema-v2.json): JSON Schema 2020-12.
 - [Guide](https://o3chords.com/agents/guide.md): how to help somebody choose, build, change or play a project, and what not to assume.
 - [Everything in one file](https://o3chords.com/llms-full.txt): the guide and the Markdown of the nine project pages.
+
+## Videos
+
+- [ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz
 
 ## Guides
 
@@ -64,10 +71,10 @@ Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema
 
 ## Installing on a Polyend Tracker, and going back
 
-It is the same for track3r-os, o3-303, o3-voc03er and an app made with o3-sdk. The person does it, or asks you to.
+It is the same for track3r-os, o3-303, o3-voc03er and an app made with o3-sdk. The device owner handles installation. Browser tools cannot install anything.
 
 1. Back up the whole SD card, and keep on a computer the `.ptf` that the unit runs now (official files come from Polyend).
-2. Download the `.ptf` from the releases of the project.
+2. Use the project release for a published firmware, or follow the SDK tutorial for your own build.
 3. Move every `.ptf` out of `Firmware/` on the card. Copy the new one in and rename the copy `PolyendTracker_0.0.1.ptf`.
 4. Put the card back and press the Tracker's hidden reset button.
 
@@ -90,7 +97,7 @@ The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-
 - Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
 - Get firmware only from the releases of each repository.
 - The licences are different (above). The shaders of KuboShow have licences of their own.
-- The pictures of the devices on the front page are 3D renders, and the Trackers in them are drawings. Polyend does not take part in these projects.
+- The pictures of the devices on the front page are 3D renders. The Tracker displays use project captures. Polyend does not take part in these projects.
 - Do not promise that something works on a model that the page does not name.
 - If a page and a repository say different things, trust the repository and say so.
 
@@ -116,7 +123,7 @@ Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build
 
 ## KuboShow over MCP
 
-The desk is an MCP server over HTTP at `/mcp`, port 8090. On your user's Pi, with their Pi's name in place of `kshow.local`: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. To try it on a computer without a Pi:
+This static site has no remote MCP server and never connects to a desk. KuboShow has a separate, operator-hosted MCP server over HTTP at `/mcp`, port 8090. On your user's Pi, with their Pi's name in place of `kshow.local`: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. To try it on a computer without a Pi:
 
 ```sh
 git clone https://github.com/trak3r-os/kuboshow.git
@@ -130,17 +137,51 @@ The last command keeps running. In another terminal: `claude mcp add --transport
 
 [Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on the front page.
 
+## Reading the evidence
+
+Use `id` to join the v2 catalogue to the [page directory](https://o3chords.com/agents/webmcp-v1.json). The [directory schema](https://o3chords.com/agents/schema-webmcp-v1.json) describes the file. Each tool also has its own JSON input schema. No API, key or browser extension is needed to read the files.
+
+`revision` pins the upstream source reviewed for a project. Open `repository/blob/revision/README.md` with the corresponding field values, or use the reviewed source link in each Markdown page. A revision can differ from the build shipped in the browser. Check the release notes for a particular image. Only explicit `release_status` values describe release maturity. An absent status is unknown.
+
+`verification.status` separates owner confirmation for the first three builds from project-reported checks in upstream documentation. Read `scope` for the limits of each report. Neither implies independent certification. Tests in a browser do not verify a physical instrument. Build, test, install and run arrays are reference text. Review commands, dependencies and privileges before using them. No tool on this site can execute them.
+
 ## Optional browser tools
 
-Visit [Together](https://o3chords.com/#together) and enable tools in the footer if offered. Use explore_catalog, engine_presets and build_plan for lookup. After manual audio start, inspect demo_state and use select_sound with a matching engine and preset from choices. Release keys first. stop_demo sends panic. No hardware control. Untick to revoke.
+Open a page below. Tick the agent tools box at the bottom in a supported browser. Untick to revoke. Navigation and reload clear permission. This choice is independent of analytics. Without WebMCP, use the JSON and Markdown links. On every listed page:
+
+- `explore_catalog({})` returns project IDs, browser modes, links and the current tool names.
+- `build_plan({project})` reads one of the nine records. For the first three, the existing v1 parts and step fields remain available alongside the full v2 record in `project`.
+- `page_tools({page})` looks up a project ID, `home` or `agents`. It returns a path and the tool specifications. Follow the link manually and opt in there. A lookup grants no control over another page.
+
+<!-- tools -->
+| Page | Tools in addition to the three lookups |
+| --- | --- |
+| [home](https://o3chords.com/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
+| [agents](https://o3chords.com/agents/) | `engine_presets` |
+| [o3Chords](https://o3chords.com/o3chords/) | `demo_state`, `set_scale`, `stop_demo` |
+| [rpi-audio](https://o3chords.com/rpi-audio/) | `demo_state`, `panel_action` |
+| [zero-synth](https://o3chords.com/zero-synth/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
+| [track3r-os](https://o3chords.com/track3r-os/) | `demo_state`, `show_track3r_os_screen`, `set_theme` |
+| [o3-303](https://o3chords.com/o3-303/) | `demo_state`, `show_o3_303_screen`, `turn_wheel`, `stop_demo` |
+| [o3-voc03er](https://o3chords.com/o3-voc03er/) | `demo_state`, `show_o3_voc03er_screen`, `turn_wheel`, `stop_demo` |
+| [o3-sdk](https://o3chords.com/o3-sdk/) | `demo_state`, `show_o3_sdk_screen` |
+| [ScratchTJ](https://o3chords.com/scratchtj/) | `demo_state`, `mute_beat`, `stop_demo` |
+| [KuboShow](https://o3chords.com/kuboshow/) | `demo_state`, `show_kuboshow_screen` |
+<!-- /tools -->
+
+### Session controls and limits
+
+- `demo_state({})` reads local UI state. On a gallery it reports the selected screenshot. The `show_*_screen({screen})` tools and `set_theme({theme})` only switch the displayed example. They cannot run code, change firmware, project a scene or operate a KuboShow desk.
+- On o3Chords, `set_scale({scale})` updates the virtual keypad and ends a phrase. Turn the beat off first. On rpi-audio, wait for the panel to load and call `panel_action({action})` with `cw`, `ccw`, `confirm` or `back`. The result includes the screen text and a message at the edge of the simulation.
+- Use `engine_presets({engine})` to read the shipped bank. Start the synth yourself, release the keys and use `select_sound({engine,preset})`. Together accepts only pairs in `explore_catalog().choices`. The zero-synth page accepts the full bank. No notes are sent by selection. The synth reports the new state asynchronously.
+- Start the Tracker demos or ScratchTJ by hand. On a running Tracker demo, release Shift and use `turn_wheel({direction})` with `left` or `right` for one detent. The current screen determines the effect. The returned wheel position is relative to page load. `mute_beat({})` only turns off the deck backing beat. `stop_demo({})` uses the page stop control, sending panic on a synth or powering off a deck or Tracker. No tool starts playback, grants microphone access, loads a video or sends MIDI.
+- Supply exactly the required fields. Unknown IDs, extra fields, invalid types or mismatched presets fail before mutation. A missing control or unloaded demo reports an error. Wait for readiness or start manually, then inspect state. After revocation, stale calls abort. If registration fails, the checkbox resets and the ordinary controls remain usable.
 
 ---
 
 <!-- Copy of https://o3chords.com/o3chords/ for agents. Made by tools/pages.py. -->
 
-# o3Chords — A pocket MIDI chord instrument
-
-MIDI instrument / ESP32-S3
+# o3Chords
 
 > o3Chords: One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.
 
@@ -157,8 +198,14 @@ MIDI instrument / ESP32-S3
 - Note: The joystick screens live in the branch feature/live-joystick; main and its manual are older.
 - Note: CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.
 - Note: Before you flash a board that already works, back up its flash: see Before the first flash.
-
-# o3Chords
+- [Reviewed source](https://github.com/trak3r-os/esp-o3Chords/blob/d486b7cc6d775bfaaacb7654e7a21b3085f0efc9/README.md)
+- [Release index](https://github.com/trak3r-os/esp-o3Chords/releases) (availability varies)
+- Browser scales and genres · Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths, Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&B, Pop, Trap, Motown, Flamenco
+- Verification (owner-confirmed): Assembly video is a 3D preview. The project owner confirms hardware and enclosure testing.
+- [Browser page](https://o3chords.com/o3chords/#play) (simulation): Chord and joystick model with browser audio. No MIDI output.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `set_scale`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.
 
@@ -488,8 +535,15 @@ Base, two panels and two button caps, drawn for the parts in this list. Print th
 - Note: install.sh changes the USB role of the Pi: read the build guide first.
 - Note: For the box with DAC and display, install with sudo ./install.sh --hat (add --network for sound over the network).
 - Note: To remove it: sudo ./install.sh --uninstall.
-- Note: The printed case fits a Pi 5 only, and no part of it has been printed or test-fitted yet.
+- Note: The printed case fits a Pi 5 only.
 - Note: Tested with a Linux laptop and an Akai Force.
+- [Reviewed source](https://github.com/trak3r-os/rpi5-audioface/blob/1a0cc3d1e3a88d1ef58f39ff887a9a643862abf3/README.md)
+- [Release index](https://github.com/trak3r-os/rpi5-audioface/releases) (availability varies)
+- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Project overview reports a 62-minute hardware session with Akai Force, tracker and mixer.
+- [Browser page](https://o3chords.com/rpi-audio/) (simulation): Panel navigation follows a graph of captured screens. It cannot route USB or change a Pi.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `panel_action`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, instruments and keyboards into it, and your computer or sampler sees a single sound card.
 
@@ -612,6 +666,14 @@ Only want to join USB gear? A Pi with its cooler, a supply and the splitter are 
 - Note: On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.
 - Note: Use one power source only; the build guide explains the USB roles.
 - Note: MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md).
+- [Reviewed source](https://github.com/trak3r-os/zero-synth/blob/a4ea15b630306571845c97b1c4e02d949691e5ed/README.md)
+- [Release index](https://github.com/trak3r-os/zero-synth/releases) (availability varies)
+- [Browser bank](https://o3chords.com/agents/catalog-v1.json) · G-FUNK VOICE, CHORUS POLY, LADDER MONO, ORACLE 5, ANALOG (FM-1), PHASE (FM-1), SOLINE, VIPER, HYPERSAW, JOVE 8, ACID, FM, FM6, SPECTRAL PAD, WAVESCAN, COMPLEX OSCILLATOR, DIGITAL, NOISE (FM-1), WHEEL (FM-1), PHYSICAL, PLAITS, LAYERED PCM, LOFI (FM-1), TRIO (FM-1), DRUM, BEATBOX, SINE, MUTANT, MOTOR, ROTOR, CRITTER, ELEMENTS, DUB SIREN, GIZMO, BROWN TROMBONE, TRACT
+- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Case images are renders.
+- [Browser page](https://o3chords.com/zero-synth/) (wasm): Browser build of the synth. USB role and physical ports are outside this demo.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `engine_presets`, `demo_state`, `select_sound`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 36 engines, 2132 factory presets, one knob and one small screen. Notes arrive over MIDI, sound leaves over USB.
 
@@ -856,11 +918,18 @@ An original Pi Zero, a 0.96 inch OLED, a rotary encoder, eight wires and a print
 - Install guide: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md
 - Write a module: https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md
 - Manual for agents: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt
+- Releases: https://github.com/trak3r-os/track3r-os/releases
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put the official PolyendTracker_….ptf alone in Firmware/ on the card and press the hidden reset button. Read the whole install guide first, with the part about going back.
 - Note: Do not use the Polyend Tool app to install it.
 - Note: Download firmware only from the releases of the repository.
 - Note: The module SDK is MIT.
+- [Reviewed source](https://github.com/trak3r-os/track3r-os/blob/a17a1ae6d4f55fc1cf8f4c7f0c4b89c981f997eb/README.md)
+- Verification (project-reported): The project reports host, QEMU and Tracker tests, including on-device CPU checks.
+- [Browser page](https://o3chords.com/track3r-os/) (gallery): Simulator captures and themes. Build the host simulator separately.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_track3r_os_screen`, `set_theme`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=1N59jWskRK0)
 
 It replaces the software and keeps the hardware you know. Your projects still open, MOD, S3M and MED songs import, and new synths, effects and small apps load from the SD card. Free, and written from scratch.
 
@@ -1008,11 +1077,19 @@ track3r-os is unofficial community firmware. It is not affiliated with or endors
 - Read first in the repository: https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md
 - Manual: https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md
 - Changelog: https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md
+- Releases: https://github.com/trak3r-os/o3-303/releases
+- Tracker sessions: https://github.com/trak3r-os/o3-303/blob/main/docs/STATUS.md
 - Note: Releases are marked as pre-releases: it needs more testing.
 - Note: Needs o3-sdk cloned next to it.
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
 - Note: Read section 2 of its manual before you install, with the part about going back: it needs more testing.
+- [Reviewed source](https://github.com/trak3r-os/o3-303/blob/b509d9a22ae01b8cc9c8e1a1bd966dc0b8e846cd/README.md)
+- Verification (project-reported): The project records individual Tracker sessions in docs/STATUS.md. Check the notes for the exact release.
+- [Browser page](https://o3chords.com/o3-303/) (wasm): In-memory Tracker firmware demo without an SD card.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_303_screen`, `turn_wheel`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=bUtB6O8NINg)
 
 o3-303 is a whole firmware: a voice in the spirit of the TB-303, a sequencer you play on the 48 pads, and a screen made for performing.
 
@@ -1143,10 +1220,17 @@ o3-303 is a pre-release and needs more testing. It is unofficial: not affiliated
 - Read first in the repository: https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md
 - Manual: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md
 - Changelog: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md
+- Releases: https://github.com/trak3r-os/o3-voc03er/releases
 - Note: Releases are marked as pre-releases: it needs more testing.
 - Note: Needs o3-sdk cloned next to it.
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
+- [Reviewed source](https://github.com/trak3r-os/o3-voc03er/blob/7c37738833d4ed4e89ac22502878af3f7254b211/README.md)
+- Verification (project-reported): The project reports unit checks for BANDS, project save and reload, and USB MIDI. See the changelog for coverage.
+- [Browser page](https://o3chords.com/o3-voc03er/) (wasm): Tracker firmware demo with a recorded voice. Only the visitor can enable microphone input.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_voc03er_screen`, `turn_wheel`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=w21x74SoRpc)
 
 o3-voc03er turns the Tracker into a vocoder and talkbox. Speak, sing or sample into it, and play your voice as chords on the 48 pads.
 
@@ -1270,6 +1354,13 @@ o3-voc03er is a pre-release and needs more testing. It is unofficial: not affili
 - Reference: https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md
 - Note: An app made with the kit is a whole firmware: it replaces the one on the unit until you load another.
 - Note: The image for the unit also needs the Arm GNU toolchain 15.3.rel1. The tutorial says how to install it on a unit and how to go back.
+- [Reviewed source](https://github.com/trak3r-os/o3-sdk/blob/a8d296f09bb856eabf183f5e1d4ed7f209a038e2/README.md)
+- [Release index](https://github.com/trak3r-os/o3-sdk/releases) (availability varies)
+- Verification (project-reported): The SDK reports USB boot, input and audio checks on HELLO and o3-303. Coverage varies by feature and app.
+- [Browser page](https://o3chords.com/o3-sdk/) (gallery): Example screenshots. Build the simulator locally to run an app.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_sdk_screen`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://o3chords.com/o3-sdk/film.mp4)
 
 o3-sdk is a kit for making whole instruments out of the Tracker’s pads, keys, screen and sound chip. You write the engine: the sound, the screens and what the pads do. The rest is already there, and it runs on your computer before it runs on the unit.
 
@@ -1397,6 +1488,13 @@ o3-sdk is unofficial. It is not affiliated with or endorsed by Polyend; “Polye
 - Note: Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.
 - Note: make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.
 - Note: The deck in the browser is a model: it does not run the code of the instrument.
+- [Reviewed source](https://github.com/trak3r-os/scratchTJ/blob/615b79b2e589873ac2d8b6aba314ecbca8329114/README.md)
+- [Release index](https://github.com/trak3r-os/scratchTJ/releases) (availability varies)
+- Verification (project-reported): The project reports building and testing on Raspberry Pi 2 Model B. Compiling hw_test alone does not exercise hardware.
+- [Browser page](https://o3chords.com/scratchtj/) (simulation): Browser turntable model with its own audio engine. It does not run xwax.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `mute_beat`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=dSP_wy3YE4I)
 
 ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and sounds, no laptop.
 
@@ -1408,7 +1506,9 @@ Drag the platter. Hold X to cut the sound. One finger on the platter, another on
 
 [Picture: ScratchTJ on a table while somebody scratches] [Play the demo](https://www.youtube.com/watch?v=dSP_wy3YE4I)
 
-These are the prototypes, from before the printed case below. The videos load from YouTube when you play one.
+[ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz · Open the Short on YouTube
+
+Choose a clip to load YouTube. The earlier videos show prototypes from before the printed case below.
 
 ## How it works
 
@@ -1498,6 +1598,13 @@ ScratchTJ is a fork of [SC1000](https://github.com/rasteri/SC1000) by the_raster
 - Note: The tests need the Python packages Pillow, numpy and av.
 - Note: Operator access is off by default: anyone on the network can edit and project.
 - Agents can control it: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. kshow.local stands for the name or address of your Pi. With --simulate on this computer, use http://localhost:8090/mcp. It is not a public service. If operator access is on, send the header Authorization: Bearer with its token.
+- [Reviewed source](https://github.com/trak3r-os/kuboshow/blob/4fff7599ce8eadb65aaf32baf1d0bd78f32d4804/README.md)
+- [Release index](https://github.com/trak3r-os/kuboshow/releases) (availability varies)
+- Verification (project-reported): The project reports Raspberry Pi 4 performance for specific looks and resolutions. Results depend on the show and setup.
+- [Browser page](https://o3chords.com/kuboshow/) (gallery): Desk screenshots. Run the desk separately for simulation or real projection.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_kuboshow_screen`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://o3chords.com/kuboshow/film.mp4)
 
 KuboShow Live is a desk for live visuals and projection mapping. It fits pictures to the windows and doors of a real building, moves them with the music, and lets the audience play on the wall.
 

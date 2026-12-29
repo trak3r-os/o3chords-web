@@ -16,6 +16,14 @@
 - Note: On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.
 - Note: Use one power source only; the build guide explains the USB roles.
 - Note: MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md).
+- [Reviewed source](https://github.com/trak3r-os/zero-synth/blob/a4ea15b630306571845c97b1c4e02d949691e5ed/README.md)
+- [Release index](https://github.com/trak3r-os/zero-synth/releases) (availability varies)
+- [Browser bank](https://o3chords.com/agents/catalog-v1.json) · G-FUNK VOICE, CHORUS POLY, LADDER MONO, ORACLE 5, ANALOG (FM-1), PHASE (FM-1), SOLINE, VIPER, HYPERSAW, JOVE 8, ACID, FM, FM6, SPECTRAL PAD, WAVESCAN, COMPLEX OSCILLATOR, DIGITAL, NOISE (FM-1), WHEEL (FM-1), PHYSICAL, PLAITS, LAYERED PCM, LOFI (FM-1), TRIO (FM-1), DRUM, BEATBOX, SINE, MUTANT, MOTOR, ROTOR, CRITTER, ELEMENTS, DUB SIREN, GIZMO, BROWN TROMBONE, TRACT
+- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Case images are renders.
+- [Browser page](https://o3chords.com/zero-synth/) (wasm): Browser build of the synth. USB role and physical ports are outside this demo.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `engine_presets`, `demo_state`, `select_sound`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 36 engines, 2132 factory presets, one knob and one small screen. Notes arrive over MIDI, sound leaves over USB.
 

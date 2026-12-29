@@ -15,13 +15,26 @@ from urllib.parse import urljoin
 
 import jsonschema
 
+from webmcp import directory
+
 root = Path(__file__).resolve().parents[1]
 SITE = 'https://o3chords.com/'
 catalog = json.loads((root / 'agents/catalog-v2.json').read_text())
 jsonschema.validate(catalog, json.loads((root / 'agents/schema-v2.json').read_text()))
 projects = {p['id']: p for p in catalog['projects']}
 assert [i for c in catalog['chords'] for i in c['projects']] == list(projects), 'The chords and the projects must agree'
-NEW = ['track3r-os', 'o3-303', 'o3-voc03er', 'o3-sdk', 'scratchtj', 'kuboshow']
+assert len(projects) == len(catalog['projects']) == 9
+bank = json.loads((root / 'agents/catalog-v1.json').read_text())
+legacy = {p['id']: p for p in bank['projects']}
+for i, p in projects.items():
+    assert p['page'] == SITE + i + '/' and p['markdown'] == p['page'] + 'index.md'
+    assert p['chord'] == next(c['name'] for c in catalog['chords'] if i in c['projects'])
+    if i in legacy:
+        assert p['verification'] == dict(status=legacy[i]['status'], scope=legacy[i]['evidence'])
+        assert p['docs']['Build guide'] == legacy[i]['build']
+manifest = directory(root, projects, bank)
+jsonschema.validate(manifest, json.loads((root / 'agents/schema-webmcp-v1.json').read_text()))
+NEW = [i for i in projects if i not in legacy]
 PAGES = ['index.html', 'o3chords/index.html', 'o3chords/learn.html', 'o3chords/build.html', 'rpi-audio/index.html', 'rpi-audio/manual/index.html',
          'rpi-audio/build/index.html', 'zero-synth/index.html', 'zero-synth/play.html', 'zero-synth/build.html'] + [f'{i}/index.html' for i in NEW]
 stale = []
@@ -44,6 +57,47 @@ def link(page, target):
     here = '/' + page.rsplit('/', 1)[0] if '/' in page else '/'
     way = relpath('/' + target, here) if target else relpath('/', here)
     return ('./' if way == '.' else way + ('/' if not target or target.endswith('/') else ''))
+
+
+write('agents/webmcp-v1.json', json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+
+
+def tools_for(i):
+    return manifest['pages'][i]['tools']
+
+
+def reviewed(p):
+    return p['repository'] + '/blob/' + p['revision'] + '/README.md'
+
+
+def agent_links(page, source):
+    # These blocks can be reinserted after importing a new upstream page.
+    source = re.sub(r'<!-- discovery -->.*?<!-- /discovery -->\n?', '', source, flags=re.S)
+    source = re.sub(r'<!-- access -->.*?<!-- /access -->', '', source, flags=re.S)
+    i = page.split('/')[0] if '/' in page else 'home'
+    links = []
+    if 'type="text/markdown"' not in source:
+        links.append('<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">')
+    if i in legacy:
+        p = projects[i]
+        body = {'@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': p['name'],
+                'url': p['page'], 'description': p['summary'], 'codeRepository': p['repository'],
+                'license': 'https://spdx.org/licenses/' + p['license'] + '.html'}
+        links.append('<script type="application/ld+json">' + json.dumps(body, ensure_ascii=False) + '</script>')
+    if i != 'agents':
+        links.append('<link rel="alternate" type="application/json" href="/agents/catalog-v2.json" title="Project catalogue">')
+    links += ['<link rel="describedby" type="application/json" href="/agents/webmcp-v1.json" title="WebMCP page tools">',
+              f'<script defer src="/agents/enable.js" data-project="{i}"></script>']
+    block = '<!-- discovery -->' + '\n'.join(links) + '<!-- /discovery -->\n'
+    if i != 'home':
+        end = '</main>' if i == 'agents' else '</footer>'
+        access = ('<!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px">'
+                  '<a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> '
+                  '<label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> '
+                  'Allow agent tools on this page</label> <span role="status" id="agent-status"></span></div><!-- /access -->')
+        assert end in source
+        source = source.replace(end, end + access)
+    return source.replace('</head>', block + '</head>')
 
 
 # ---- The strip and the footer
@@ -92,6 +146,10 @@ def data(page):
         body = {'@context': 'https://schema.org', '@type': 'SoftwareSourceCode' if kit else 'SoftwareApplication', 'name': p['name'], 'description': p['summary'], 'url': p['page'],
                 'image': p['page'] + 'social.jpg', 'license': 'https://spdx.org/licenses/' + p['license'] + '.html', 'isAccessibleForFree': True, 'sameAs': p['repository']}
         body |= {'codeRepository': p['repository'], 'programmingLanguage': 'C++'} if kit else {'applicationCategory': 'MultimediaApplication', 'operatingSystem': p['needs'][0], 'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}
+        if 'short' in p:
+            clip = p['short']
+            body['subjectOf'] = {'@type': 'VideoObject', 'name': clip['title'], 'url': clip['url'],
+                                 'author': {'@type': 'Person', 'name': clip['author']}}
     return '<script type="application/ld+json">' + json.dumps(body, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 
 
@@ -246,6 +304,8 @@ def twin(page, source):
     reader.feed(source)
     out = f'<!-- Copy of {address(page)} for agents. Made by tools/pages.py. -->\n\n'
     body = reader.text()
+    if page == 'o3chords/index.html' and '\n# o3Chords\n' in body:
+        body = '# o3Chords\n' + body.split('\n# o3Chords\n', 1)[1]
     if not body.startswith('# '):
         out += f'# {head(r"<title>(.*?)</title>")}\n\n'
     p = projects.get(page.split('/')[0])
@@ -262,6 +322,21 @@ def twin(page, source):
 ''' + ''.join(f'- {k}: {v}\n' for k, v in p['docs'].items()) + ''.join(f'- Note: {c}\n' for c in p['caveats'])
         if 'agent_control' in p:
             facts += f'- Agents can control it: `{p["agent_control"]["add"]}`. {p["agent_control"]["note"]}\n'
+        facts += f'- [Reviewed source]({reviewed(p)})\n'
+        if 'Releases' not in p['docs']:
+            facts += f'- [Release index]({p["repository"]}/releases) (availability varies)\n'
+        if p['id'] == 'zero-synth':
+            engines = bank['demo']['engines']
+            facts += f'- [Browser bank]({SITE}agents/catalog-v1.json) · ' + ', '.join(e['name'] for e in engines) + '\n'
+        if p['id'] == 'o3chords':
+            scales = manifest['tools']['set_scale']['inputSchema']['properties']['scale']['enum']
+            facts += '- Browser scales and genres · ' + ', '.join(scales) + '\n'
+        facts += f'- Verification ({p["verification"]["status"]}): {p["verification"]["scope"]}\n'
+        facts += f'- [Browser page]({p.get("play_in_browser", p["page"])}) ({p["browser"]["kind"]}): {p["browser"]["scope"]}\n'
+        facts += f'- [WebMCP tools]({catalog["webmcp"]}) after opt-in: ' + ', '.join(f'`{t}`' for t in tools_for(p['id'])) + '\n'
+        facts += f'- [Conditions and errors]({SITE}agents/guide.md) · [Build and test commands]({SITE}agents/catalog-v2.json)\n'
+        if 'film' in p:
+            facts += f'- [Film]({p["film"]})\n'
         body = facts + rest
     return out + body + '\n'
 
@@ -278,6 +353,18 @@ for page in PAGES:
         for name, content in (('foot', footer(page)), ('data', data(page))):
             source, n = re.subn(rf'<!-- {name} -->.*?<!-- /{name} -->', lambda _: f'<!-- {name} -->{content}<!-- /{name} -->', source, count=1, flags=re.S)
             assert n == 1, f'{page} has no place for {name}'
+    if page == 'scratchtj/index.html':
+        clip = projects['scratchtj']['short']
+        video = clip['url'].split('/shorts/')[1].split('?')[0]
+        title, author = html.escape(clip['title']), html.escape(clip['author'])
+        short = (f'<li><button data-video="{video}" data-manual><b>{title}</b><span>{author}</span></button></li>')
+        fallback = f'<p class="fine"><a href="{clip["url"]}">{title}</a> by {author} · Open the Short on YouTube</p>'
+        for name, fragment in [('short', short), ('fallback', fallback)]:
+            source, n = re.subn(f'<!-- {name} -->.*?<!-- /{name} -->',
+                                lambda _: f'<!-- {name} -->{fragment}<!-- /{name} -->', source, flags=re.S)
+            assert n == 1
+    if page == 'index.html' or page in [i + '/index.html' for i in projects]:
+        source = agent_links(page, source)
     write(page, source)
     copy = page.removesuffix('.html') + '.md'
     twins[page] = twin(page, source)
@@ -286,9 +373,30 @@ for page in PAGES:
 # ---- The table of the Agent Hub
 hub = (root / 'agents/index.html').read_text()
 CLASS = dict(zip(projects, 'o3 rpi zero os acid voice kit tj kubo'.split()))
-rows = ''.join(f'<tr class="{CLASS[p["id"]]}"><th scope="row">{p["name"]}</th><td><a href="{p["agent_entry"] or p["repository"] + "#readme"}">{(p["agent_entry"] or "/README.md").rsplit("/", 1)[1]}</a></td>'
-               f'<td>{p["license"]}</td><td><a href="{p["markdown"].replace(SITE, "/")}">The page as Markdown</a></td></tr>\n' for p in projects.values())
-write('agents/index.html', re.sub(r'<!-- entries -->.*?<!-- /entries -->', lambda _: f'<!-- entries -->\n{rows}<!-- /entries -->', hub, flags=re.S))
+
+def hub_row(p):
+    i = p['id']
+    entry = p['agent_entry'] or p['repository'] + '#readme'
+    browser = p['browser']
+    evidence = p['verification']
+    return (f'<tr class="{CLASS[i]}"><th scope="row"><a href="/{i}/">{p["name"]}</a></th>'
+            f'<td><a href="{entry}">Start here</a> · <a href="/{i}/index.md">Markdown</a><br>{p["license"]}</td>'
+            f'<td><b>{browser["kind"].upper() if browser["kind"] == "wasm" else browser["kind"].title()}</b> · {html.escape(browser["scope"])}'
+            f'<br><a href="{reviewed(p)}">Source</a> · {evidence["status"]}</td></tr>\n')
+
+
+rows = ''.join(map(hub_row, projects.values()))
+hub = re.sub(r'<!-- entries -->.*?<!-- /entries -->', lambda _: f'<!-- entries -->\n{rows}<!-- /entries -->', hub, flags=re.S)
+write('agents/index.html', agent_links('agents/index.html', hub))
+guide = (root / 'agents/guide.md').read_text()
+table = ['| Page | Tools in addition to the three lookups |', '| --- | --- |']
+for i, route in manifest['pages'].items():
+    label = projects[i]['name'] if i in projects else i
+    extra = ', '.join(f'`{t}`' for t in route['tools'][3:])
+    table.append(f'| [{label}]({SITE.rstrip("/")}{route["path"]}) | {extra} |')
+guide, count = re.subn(r'<!-- tools -->.*?<!-- /tools -->', lambda _: '<!-- tools -->\n' + '\n'.join(table) + '\n<!-- /tools -->', guide, flags=re.S)
+assert count == 1
+write('agents/guide.md', guide)
 
 entry = lambda p: f'- [{p["name"]}]({p["markdown"]}): {p["role"]}, {p["note"]} in {p["chord"]}. {p["summary"]} Licence {p["license"]}.'
 playable = ', '.join(f'[{p["name"]}]({p["play_in_browser"]})' for p in projects.values() if 'play_in_browser' in p)
@@ -304,14 +412,21 @@ Ask the person before you install a firmware, run anything with `sudo` or change
 
 {chr(10).join(entry(p) for p in projects.values())}
 
-To try something without hardware, open in a browser: {playable}. The guide also has the simulators that run on a computer.
+## Browser demos
+
+Open a browser demo without hardware: {playable}. The guide also has the simulators that run on a computer.
 
 ## For agents
 
+- [WebMCP by page]({catalog["webmcp"]}): discover read-only queries, gallery navigation and session controls with JSON input schemas. Registration requires opt-in. [Directory schema]({SITE}agents/schema-webmcp-v1.json).
 - [Catalogue of the nine projects](https://o3chords.com/agents/catalog-v2.json): JSON with repositories, branches, licences, the file to read first, build and test commands, and limits.
 - [Schema of the catalogue](https://o3chords.com/agents/schema-v2.json): JSON Schema 2020-12.
 - [Guide](https://o3chords.com/agents/guide.md): how to help somebody choose, build, change or play a project, and what not to assume.
 - [Everything in one file](https://o3chords.com/llms-full.txt): the guide and the Markdown of the nine project pages.
+
+## Videos
+
+- [{projects["scratchtj"]["short"]["title"]}]({projects["scratchtj"]["short"]["url"]}) by {projects["scratchtj"]["short"]["author"]}
 
 ## Guides
 

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://o3chords.com/agents/schema-webmcp-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "site", "consent", "pages", "tools"],
+  "properties": {
+    "version": {"const": 1},
+    "site": {"const": "https://o3chords.com/"},
+    "consent": {"const": "per-document"},
+    "pages": {
+      "type": "object", "minProperties": 11,
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "tools"],
+        "properties": {
+          "path": {"type": "string", "pattern": "^/([a-z0-9-]+/)?$"},
+          "tools": {"type": "array", "uniqueItems": true, "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "tools": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["description", "effect", "inputSchema"],
+        "properties": {
+          "description": {"type": "string", "minLength": 1},
+          "effect": {"enum": ["read", "gallery", "session"]},
+          "inputSchema": {
+            "type": "object", "additionalProperties": false,
+            "required": ["properties", "required", "type", "additionalProperties"],
+            "properties": {
+              "type": {"const": "object"},
+              "properties": {"type": "object"},
+              "required": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+              "additionalProperties": {"const": false}
+            }
+          }
+        }
+      }
+    }
+  }
+}

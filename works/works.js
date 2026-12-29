@@ -50,16 +50,16 @@
       const now = chapters.findLastIndex(b => time >= +b.dataset.at - .05);
       chapters.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     };
-    const run = time => {
+    const run = (time, manual = false) => {
       hush(film);
       if (frame && ready) { if (time !== undefined) command('seekTo', time, true); command('playVideo'); return; }
       frame?.remove(); ready = false;
       frame = document.createElement('iframe');
       frame.title = film.dataset.title;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allow = (manual ? '' : 'autoplay; ') + 'encrypted-media; picture-in-picture';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = `${HOST}/embed/${video}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${Math.floor(time || 0)}`;
+      frame.src = `${HOST}/embed/${video}?autoplay=${manual ? 0 : 1}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${Math.floor(time || 0)}`;
       frame.onload = () => tell({ event: 'listening' });
       film.replaceChildren(frame);
       mark(time || 0);
@@ -72,7 +72,7 @@
     film.querySelector('.start').onclick = event => { event.preventDefault(); run(); frame.focus({ preventScroll: true }); };
     for (const button of chapters) button.onclick = () => run(+button.dataset.at);
     const choose = clip => { video = clip.dataset.video; film.dataset.title = clip.querySelector('b').textContent; clips.forEach(c => c === clip ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')); };
-    for (const clip of clips) clip.onclick = () => { choose(clip); ready = false; run(); };
+    for (const clip of clips) clip.onclick = () => { choose(clip); ready = false; run(undefined, clip.hasAttribute('data-manual')); };
     for (const link of all(`[data-film="${film.id}"]`)) link.addEventListener('click', () => run());
   }
 

@@ -12,11 +12,18 @@
 - Install guide: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md
 - Write a module: https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md
 - Manual for agents: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt
+- Releases: https://github.com/trak3r-os/track3r-os/releases
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put the official PolyendTracker_….ptf alone in Firmware/ on the card and press the hidden reset button. Read the whole install guide first, with the part about going back.
 - Note: Do not use the Polyend Tool app to install it.
 - Note: Download firmware only from the releases of the repository.
 - Note: The module SDK is MIT.
+- [Reviewed source](https://github.com/trak3r-os/track3r-os/blob/a17a1ae6d4f55fc1cf8f4c7f0c4b89c981f997eb/README.md)
+- Verification (project-reported): The project reports host, QEMU and Tracker tests, including on-device CPU checks.
+- [Browser page](https://o3chords.com/track3r-os/) (gallery): Simulator captures and themes. Build the host simulator separately.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_track3r_os_screen`, `set_theme`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=1N59jWskRK0)
 
 It replaces the software and keeps the hardware you know. Your projects still open, MOD, S3M and MED songs import, and new synths, effects and small apps load from the SD card. Free, and written from scratch.
 

@@ -46,7 +46,7 @@ main>.hero{padding-block:clamp(34px,4.2vw,64px) clamp(44px,5vw,80px)}
 @media(max-width:560px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photos img:first-child{grid-column:1/-1}}
 /* seven videos: one line on a wide screen, four and three on a middle one */
 @media(min-width:681px){.clips{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1200px){.clips{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:1200px){.clips{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* on a phone the four pads keep 44 px each, and the board under them gives way */
 @media(max-width:560px){.buttons{top:1.5%;height:max(45%,176px)}.buttons button{min-height:44px}
  .board{top:calc(1.5% + max(45%,176px) + 6px);bottom:6%;height:auto}.board canvas{left:14%;right:auto;width:72%}}

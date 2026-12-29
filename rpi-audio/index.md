@@ -14,8 +14,15 @@
 - Note: install.sh changes the USB role of the Pi: read the build guide first.
 - Note: For the box with DAC and display, install with sudo ./install.sh --hat (add --network for sound over the network).
 - Note: To remove it: sudo ./install.sh --uninstall.
-- Note: The printed case fits a Pi 5 only, and no part of it has been printed or test-fitted yet.
+- Note: The printed case fits a Pi 5 only.
 - Note: Tested with a Linux laptop and an Akai Force.
+- [Reviewed source](https://github.com/trak3r-os/rpi5-audioface/blob/1a0cc3d1e3a88d1ef58f39ff887a9a643862abf3/README.md)
+- [Release index](https://github.com/trak3r-os/rpi5-audioface/releases) (availability varies)
+- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Project overview reports a 62-minute hardware session with Akai Force, tracker and mixer.
+- [Browser page](https://o3chords.com/rpi-audio/) (simulation): Panel navigation follows a graph of captured screens. It cannot route USB or change a Pi.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `panel_action`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
 rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, instruments and keyboards into it, and your computer or sampler sees a single sound card.
 

@@ -76,7 +76,16 @@
     "The joystick screens live in the branch feature/live-joystick; main and its manual are older.",
     "CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.",
     "Before you flash a board that already works, back up its flash: see Before the first flash."
-   ]
+   ],
+   "revision": "d486b7cc6d775bfaaacb7654e7a21b3085f0efc9",
+   "browser": {
+    "kind": "simulation",
+    "scope": "Chord and joystick model with browser audio. No MIDI output."
+   },
+   "verification": {
+    "status": "owner-confirmed",
+    "scope": "Assembly video is a 3D preview. The project owner confirms hardware and enclosure testing."
+   }
   },
   {
    "id": "rpi-audio",
@@ -120,9 +129,18 @@
     "install.sh changes the USB role of the Pi: read the build guide first.",
     "For the box with DAC and display, install with sudo ./install.sh --hat (add --network for sound over the network).",
     "To remove it: sudo ./install.sh --uninstall.",
-    "The printed case fits a Pi 5 only, and no part of it has been printed or test-fitted yet.",
+    "The printed case fits a Pi 5 only.",
     "Tested with a Linux laptop and an Akai Force."
-   ]
+   ],
+   "revision": "1a0cc3d1e3a88d1ef58f39ff887a9a643862abf3",
+   "browser": {
+    "kind": "simulation",
+    "scope": "Panel navigation follows a graph of captured screens. It cannot route USB or change a Pi."
+   },
+   "verification": {
+    "status": "owner-confirmed",
+    "scope": "The project owner confirms hardware and enclosure testing. Project overview reports a 62-minute hardware session with Akai Force, tracker and mixer."
+   }
   },
   {
    "id": "zero-synth",
@@ -173,7 +191,16 @@
     "On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.",
     "Use one power source only; the build guide explains the USB roles.",
     "MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md)."
-   ]
+   ],
+   "revision": "a4ea15b630306571845c97b1c4e02d949691e5ed",
+   "browser": {
+    "kind": "wasm",
+    "scope": "Browser build of the synth. USB role and physical ports are outside this demo."
+   },
+   "verification": {
+    "status": "owner-confirmed",
+    "scope": "The project owner confirms hardware and enclosure testing. Case images are renders."
+   }
   },
   {
    "id": "track3r-os",
@@ -197,7 +224,8 @@
     "Manual": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md",
     "Install guide": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md",
     "Write a module": "https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md",
-    "Manual for agents": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt"
+    "Manual for agents": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt",
+    "Releases": "https://github.com/trak3r-os/track3r-os/releases"
    },
    "build": [
     "git clone https://github.com/trak3r-os/track3r-os.git",
@@ -215,7 +243,16 @@
     "Do not use the Polyend Tool app to install it.",
     "Download firmware only from the releases of the repository.",
     "The module SDK is MIT."
-   ]
+   ],
+   "revision": "a17a1ae6d4f55fc1cf8f4c7f0c4b89c981f997eb",
+   "browser": {
+    "kind": "gallery",
+    "scope": "Simulator captures and themes. Build the host simulator separately."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The project reports host, QEMU and Tracker tests, including on-device CPU checks."
+   }
   },
   {
    "id": "o3-303",
@@ -237,7 +274,9 @@
    "agent_entry": "https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md",
    "docs": {
     "Manual": "https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md",
-    "Changelog": "https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md"
+    "Changelog": "https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md",
+    "Releases": "https://github.com/trak3r-os/o3-303/releases",
+    "Tracker sessions": "https://github.com/trak3r-os/o3-303/blob/main/docs/STATUS.md"
    },
    "build": [
     "git clone https://github.com/trak3r-os/o3-sdk.git",
@@ -257,7 +296,17 @@
     "Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.",
     "To go back: put that file alone in Firmware/ on the card and press the hidden reset button.",
     "Read section 2 of its manual before you install, with the part about going back: it needs more testing."
-   ]
+   ],
+   "revision": "b509d9a22ae01b8cc9c8e1a1bd966dc0b8e846cd",
+   "browser": {
+    "kind": "wasm",
+    "scope": "In-memory Tracker firmware demo without an SD card."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The project records individual Tracker sessions in docs/STATUS.md. Check the notes for the exact release."
+   },
+   "release_status": "pre-release"
   },
   {
    "id": "o3-voc03er",
@@ -279,7 +328,8 @@
    "agent_entry": "https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md",
    "docs": {
     "Manual": "https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md",
-    "Changelog": "https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md"
+    "Changelog": "https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md",
+    "Releases": "https://github.com/trak3r-os/o3-voc03er/releases"
    },
    "build": [
     "git clone https://github.com/trak3r-os/o3-sdk.git",
@@ -298,7 +348,17 @@
     "Needs o3-sdk cloned next to it.",
     "Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.",
     "To go back: put that file alone in Firmware/ on the card and press the hidden reset button."
-   ]
+   ],
+   "revision": "7c37738833d4ed4e89ac22502878af3f7254b211",
+   "browser": {
+    "kind": "wasm",
+    "scope": "Tracker firmware demo with a recorded voice. Only the visitor can enable microphone input."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The project reports unit checks for BANDS, project save and reload, and USB MIDI. See the changelog for coverage."
+   },
+   "release_status": "pre-release"
   },
   {
    "id": "o3-sdk",
@@ -339,7 +399,16 @@
    "caveats": [
     "An app made with the kit is a whole firmware: it replaces the one on the unit until you load another.",
     "The image for the unit also needs the Arm GNU toolchain 15.3.rel1. The tutorial says how to install it on a unit and how to go back."
-   ]
+   ],
+   "revision": "a8d296f09bb856eabf183f5e1d4ed7f209a038e2",
+   "browser": {
+    "kind": "gallery",
+    "scope": "Example screenshots. Build the simulator locally to run an app."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The SDK reports USB boot, input and audio checks on HELLO and o3-303. Coverage varies by feature and app."
+   }
   },
   {
    "id": "scratchtj",
@@ -390,7 +459,21 @@
     "Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.",
     "make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.",
     "The deck in the browser is a model: it does not run the code of the instrument."
-   ]
+   ],
+   "revision": "615b79b2e589873ac2d8b6aba314ecbca8329114",
+   "browser": {
+    "kind": "simulation",
+    "scope": "Browser turntable model with its own audio engine. It does not run xwax."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The project reports building and testing on Raspberry Pi 2 Model B. Compiling hw_test alone does not exercise hardware."
+   },
+   "short": {
+    "title": "ScratchTJ MK2 - get down",
+    "author": "no3productionz",
+    "url": "https://youtube.com/shorts/L9gylG18938?feature=share"
+   }
   },
   {
    "id": "kuboshow",
@@ -440,7 +523,17 @@
     "add": "claude mcp add --transport http kuboshow http://kshow.local:8090/mcp",
     "tools": "http://kshow.local:8090/api/agent",
     "note": "kshow.local stands for the name or address of your Pi. With --simulate on this computer, use http://localhost:8090/mcp. It is not a public service. If operator access is on, send the header Authorization: Bearer with its token."
+   },
+   "revision": "4fff7599ce8eadb65aaf32baf1d0bd78f32d4804",
+   "browser": {
+    "kind": "gallery",
+    "scope": "Desk screenshots. Run the desk separately for simulation or real projection."
+   },
+   "verification": {
+    "status": "project-reported",
+    "scope": "The project reports Raspberry Pi 4 performance for specific looks and resolutions. Results depend on the show and setup."
    }
   }
- ]
+ ],
+ "webmcp": "https://o3chords.com/agents/webmcp-v1.json"
 }
