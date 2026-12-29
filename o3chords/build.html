@@ -8,7 +8,7 @@
   <title>Build your o3Chords · o3Chords</title>
   <meta name="description" content="Assemble the case, wire the ESP32-S3, install firmware and test the o3Chords MIDI controller.">
   <link rel="preload" href="../art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../family.css?v=2">
+  <link rel="stylesheet" href="../family.css?v=3">
   <link rel="stylesheet" href="style.css?v=4">
   <script defer src="navigation.js?v=4"></script>
   <script defer src="film.js?v=4"></script>
@@ -16,7 +16,7 @@
 <script defer src="/counts.js" data-page="/o3chords/build.html"></script>
 </head>
 <body id="top" class="book">
-<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="./" aria-current="true"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="./" aria-current="true">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li><li><a href="../track3r-os/">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 2v20l16-10z"/></symbol>
  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
@@ -129,7 +129,7 @@
     </tbody>
    </table>
    <p>The screen, encoder and buttons share one board, so it needs nine wires: power, ground and seven signals. The firmware switches on the pull-up resistors for the encoder and the buttons. The screen should answer at I²C address 0x3C. Leave the joystick switch disconnected.</p>
-   <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/src/config/pins.h">Check firmware pin definitions ↗</a>
+   <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h">Check firmware pin definitions ↗</a>
   </div>
   <figure>
    <table class="matrix" aria-label="Keypad viewed from above, rows and columns labeled by GPIO number">
@@ -156,11 +156,11 @@
    <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
    <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.</li>
   </ol>
-  <p class="notice"><b>New firmware.</b> This site describes the new version, on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. To try it, run <code>git checkout feature/live-joystick</code> before the build. Without that you get the previous one, with eight joystick presets and older screens.</p>
+  <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets, and the commands below build it. If you have an older copy of the code, run <code>git pull</code> on the <code>main</code> branch first.</p>
  </div>
  <div class="terminal">
   <h3>Get the firmware</h3>
-  <pre><code>git clone --branch feature/live-joystick https://github.com/trak3r-os/esp-o3Chords.git
+  <pre><code>git clone https://github.com/trak3r-os/esp-o3Chords.git
 cd esp-o3Chords
 pio run -e esp32s3
 pio device list</code></pre>
@@ -198,6 +198,6 @@ pio device monitor -b 115200</code></pre></details>
  <div class="more"><a href="learn.html" class="btn red">Play your first session →</a><a class="link" href="./#bom">Back to the parts list</a></div>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="./"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><a class="brand" href="./"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="mailto:admin@o3chords.com">admin@o3chords.com</a></small><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

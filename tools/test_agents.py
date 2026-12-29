@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.add_init_script("""Object.defineProperty(navigator,'modelContext',{value:undefined});
             Object.defineProperty(document,'modelContext',{value:undefined});""")
-        p.goto(base + '/')
+        p.goto(base + '/together/')
         assert p.is_hidden('#agent-option')
         p.get_by_text('Agent Hub', exact=True).click()
         p.wait_for_url(base + '/agents/')
@@ -51,7 +51,7 @@ with sync_playwright() as pw:
           signal.addEventListener('abort',()=>delete tools[t.name]);
         }
       }});""")
-    p.goto(base + '/#together')
+    p.goto(base + '/together/#together')
     assert p.evaluate('Object.keys(tools).length') == 0
     p.check('#agent-toggle')
     p.wait_for_function('Object.keys(tools).length===7')
@@ -102,7 +102,7 @@ with sync_playwright() as pw:
     native = pw.chromium.launch(executable_path=os.getenv('CHROME'),
                                 args=['--enable-experimental-web-platform-features'])
     page = native.new_page()
-    page.goto(base + '/#together')
+    page.goto(base + '/together/#together')
     if page.is_visible('#agent-toggle'):
         for _ in range(2):
             page.check('#agent-toggle')

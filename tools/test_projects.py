@@ -156,7 +156,7 @@ with sync_playwright() as pw:
         elif version == 'webmcp-v1':
             directory = payload
     definitions = directory['tools']
-    assert len(projects) == 9 and set(directory['pages']) == {'home', 'agents', *projects}
+    assert len(projects) == 9 and set(directory['pages']) == {'home', 'together', 'agents', *projects}
     for path in ('/llms.txt', '/llms-full.txt', '/scratchtj/index.md'):
         text = read(path)
         assert SHORT in text and TITLE in text and 'no3productionz' in text
@@ -186,12 +186,38 @@ with sync_playwright() as pw:
                 route.abort()
 
             page.route('**/*', intercept)
+            page.goto(BASE + '/')
+            if enabled:
+                enable('home')
+                for app in ('o3-303', 'o3-voc03er'):
+                    if app == 'o3-voc03er':
+                        page.click('.swap [data-to=voice]')
+                    info = call('demo_state')
+                    assert info['app'] == app and not info['ready']
+                    rejects('turn_wheel', direction='right')
+                    rejects('stop_demo')
+                    page.click('#go')
+                    page.wait_for_selector('.machine:not([hidden]) .unit.on canvas')
+                    assert call('turn_wheel', direction='right')['wheel'] == info['wheel'] + 1
+                    assert not call('stop_demo')['ready']
+                    assert not page.locator('.machine .unit.on').count()
+                disable()
+            else:
+                assert page.is_hidden('#agent-option')
+            page.goto('about:blank')  # A direct visit executes the legacy hash redirect on page load.
+            page.goto(BASE + '/#together')
+            page.wait_for_url(BASE + '/together/#together')
+            if enabled:
+                enable('together')
+                disable()
+            else:
+                assert page.is_hidden('#agent-option')
             for i in ['agents', *projects]:
                 page.goto(BASE + '/')
-                assert page.locator('.line article').count() == 9
+                assert page.locator('.row article.panel').count() == 9
                 external.clear()
                 files.clear()
-                target = 'a[href="agents/"]' if i == 'agents' else f'.line h3 a[href="{i}/"]'
+                target = 'a[href="agents/"]' if i == 'agents' else f'.row h3 a[href="{i}/"]'
                 link = page.locator(target).first
                 link.tap() if width == 390 else link.click()
                 page.wait_for_url(BASE + '/' + i + '/')

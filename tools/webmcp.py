@@ -22,7 +22,7 @@ def directory(root, projects, bank):
     common = [
         define('explore_catalog', 'List all projects, their pages and browser modes, plus the tools available here.'),
         define('build_plan', 'Read one project’s parts, source, setup, test scope and limits. Commands are documentation only.', project=ids),
-        define('page_tools', 'Read tool descriptions and input schemas for a site page without opening it.', page=['home', 'agents', *ids]),
+        define('page_tools', 'Read tool descriptions and input schemas for a site page without opening it.', page=['home', 'together', 'agents', *ids]),
     ]
     state = define('demo_state', 'Read the current page controls and readiness without starting anything.')
     stop = define('stop_demo', 'Silence or switch off the current demo. Start WASM or the deck manually first.', 'session')
@@ -33,7 +33,8 @@ def directory(root, projects, bank):
     wheel = define('turn_wheel', 'Move the running browser Tracker wheel by one detent. Release Shift first. The current screen determines the effect.',
                    'session', direction=['left', 'right'])
     controls = {
-        'home': [presets, state, sound, stop],
+        'home': [state, wheel, stop],
+        'together': [presets, state, sound, stop],
         'agents': [presets],
         'o3chords': [state, define('set_scale', 'Select a scale or genre on the virtual keypad with the beat off. Stops any phrase.',
                                   'session', scale=scales), stop],
@@ -42,7 +43,7 @@ def directory(root, projects, bank):
         'zero-synth': [presets, state, sound, stop],
         'scratchtj': [state, define('mute_beat', 'Mute the backing beat after manual deck start. The record keeps playing.', 'session'), stop],
     }
-    for id in ['home', 'agents', *ids]:
+    for id in ['home', 'together', 'agents', *ids]:
         path = '/' if id == 'home' else '/' + id + '/'
         source = (root / path.strip('/') / 'index.html').read_text()
         names = common + controls.get(id, [state])

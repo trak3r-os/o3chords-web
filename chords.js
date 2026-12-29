@@ -1,4 +1,4 @@
-// The keyboard of the front page: every project is a note, every row of the page is a chord. Nothing is made or loaded until somebody plays.
+// The answer to "why o3chords?" in the footer: every project has a note, and every row of three is a chord. Nothing is made until somebody asks.
 (() => {
   const SEMI = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
   const hertz = name => 440 * 2 ** ((SEMI[name.slice(0, -1)] + 12 * (+name.slice(-1) + 1) - 69) / 12);
@@ -71,10 +71,11 @@
     }
   };
 
-  // ---- Who plays what
-  const lit = (who, on) => { for (const e of document.querySelectorAll(`[data-play="${who}"]`)) { e.classList.toggle('on', on); e.closest('.unit')?.classList.toggle('on', on); } };
+  // ---- Every column of the footer is a chord: its three names light up while they sound.
+  const names_of = [...document.querySelectorAll('.foot-page nav')].slice(0, 3).map(n => [...n.querySelectorAll('li a')]);
+  const where = Object.fromEntries(Object.values(rows).flatMap((row, i) => row.map((who, n) => [who, names_of[i]?.[n]])));
   function flash(who, wait, length) {
-    setTimeout(() => { lit(who, true); setTimeout(lit, length, who, false); }, wait);
+    setTimeout(() => { where[who]?.classList.add('on'); setTimeout(() => where[who]?.classList.remove('on'), length); }, wait);
   }
   function chord(names, at) {
     const mine = ++playing;
@@ -85,33 +86,7 @@
       setTimeout(() => { if (mine === playing) for (const who of rows[name]) flash(who, 0, 620); }, from * 1000);
     });
   }
-  const heard = document.getElementById('heard');
-  function tell(who) {
-    const unit = document.querySelector(`.unit.${who}`), link = unit.querySelector('h3 a'), a = document.createElement('a');
-    a.href = link.getAttribute('href'); a.textContent = link.textContent;
-    heard.replaceChildren(`${notes[who][0]} is `, a, `. ${unit.querySelector('.does').textContent}`);
-  }
-  // Phones let the sound out when the finger is lifted: what was asked for waits until then.
-  let waiting;
-  function sound(play) {
-    open();
-    const go = () => { if (waiting === play) { waiting = undefined; play(context.currentTime + .02); } };
-    waiting = play;
-    if (context.state === 'running') return go();
-    context.resume().then(go, () => {});
-  }
-  for (const end of ['pointerup', 'touchend', 'click', 'keyup']) addEventListener(end, () => { if (waiting) context.resume().then(() => waiting && sound(waiting), () => {}); });
-
-  function touch(button) {
-    const who = button.dataset.play;
-    if (who) { sound(at => voices[who](hertz(notes[who]), at)); flash(who, 0, 420); tell(who); }
-    else { sound(at => voices.o3(hertz(button.dataset.note), at)); button.classList.add('on'); setTimeout(() => button.classList.remove('on'), 300); }
-  }
-  for (const button of document.querySelectorAll('[data-play],[data-note]')) {
-    button.addEventListener('pointerdown', event => { if (event.button) return; button.releasePointerCapture?.(event.pointerId); touch(button); });
-    button.addEventListener('pointerenter', event => { if (event.buttons === 1 && event.pointerType === 'mouse' && button.closest('.keys')) touch(button); });
-    button.addEventListener('click', event => { if (!event.detail) touch(button); });       // from the keyboard or an agent
-  }
-  for (const button of document.querySelectorAll('[data-chord]')) button.addEventListener('click', () => sound(at => chord(button.dataset.chord.split(' '), at)));
-  window.chords = { get context() { return context; }, get out() { return out; } };
+  // Phones let the sound out when the finger is lifted, which is when a click arrives.
+  const button = document.getElementById('hear');
+  button?.addEventListener('click', async () => { open(); await context.resume(); chord(['c', 'f', 'g', 'c'], context.currentTime + .03); });
 })();

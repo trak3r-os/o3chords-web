@@ -93,7 +93,7 @@ Bend and Macro move pitch, vibrato and two MIDI controllers.
 
 Follow the screens in order or jump to a preset. These examples come from the firmware renderer. Values vary with your settings.
 
-**New firmware.** The tour shows the new version, which is on the [feature/live-joystick](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick) branch. The main branch has the previous one, with eight presets and older screens.
+**New firmware.** The tour shows the new version, with twelve joystick presets. If you built yours before 29 December 2026, get the code again and build it: the previous version has eight presets and older screens.
 
 Screen
 

@@ -9,7 +9,7 @@
 <link rel="alternate" type="text/markdown" href="guide.md" title="The guide for agents">
 <link rel="alternate" type="application/json" href="catalog-v2.json" title="Catalogue of the nine projects">
 <link rel="icon" href="/art/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/hub.css?v=6">
+<link rel="stylesheet" href="/hub.css?v=8">
 <style>
 main.wrap{max-width:62rem;padding-block:2.5rem 5rem}
 main h1{margin:1.6rem 0 1rem}
@@ -53,7 +53,7 @@ Make me a drum machine for the Polyend Tracker and run it in the simulator.</pre
 <p>Open a project, read its source or check its Markdown page for the scope of the reported hardware tests. A gallery lets you browse screenshots. A simulation models the controls. WASM runs a browser build of the instrument.</p>
 <table aria-label="Project resources and browser capabilities"><tbody>
 <!-- entries -->
-<tr class="o3"><th scope="row"><a href="/o3chords/">o3Chords</a></th><td><a href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md">Start here</a> · <a href="/o3chords/index.md">Markdown</a><br>CC-BY-NC-SA-4.0</td><td><b>Simulation</b> · Chord and joystick model with browser audio. No MIDI output.<br><a href="https://github.com/trak3r-os/esp-o3Chords/blob/d486b7cc6d775bfaaacb7654e7a21b3085f0efc9/README.md">Source</a> · owner-confirmed</td></tr>
+<tr class="o3"><th scope="row"><a href="/o3chords/">o3Chords</a></th><td><a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/CLAUDE.md">Start here</a> · <a href="/o3chords/index.md">Markdown</a><br>CC-BY-NC-SA-4.0</td><td><b>Simulation</b> · Chord and joystick model with browser audio. No MIDI output.<br><a href="https://github.com/trak3r-os/esp-o3Chords/blob/98725abdf58f093c854cc749ef959808a23552d2/README.md">Source</a> · owner-confirmed</td></tr>
 <tr class="rpi"><th scope="row"><a href="/rpi-audio/">rpi-audio</a></th><td><a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md">Start here</a> · <a href="/rpi-audio/index.md">Markdown</a><br>GPL-3.0-or-later</td><td><b>Simulation</b> · Panel navigation follows a graph of captured screens. It cannot route USB or change a Pi.<br><a href="https://github.com/trak3r-os/rpi5-audioface/blob/1a0cc3d1e3a88d1ef58f39ff887a9a643862abf3/README.md">Source</a> · owner-confirmed</td></tr>
 <tr class="zero"><th scope="row"><a href="/zero-synth/">zero-synth</a></th><td><a href="https://github.com/trak3r-os/zero-synth/blob/main/AGENTS.md">Start here</a> · <a href="/zero-synth/index.md">Markdown</a><br>MIT</td><td><b>WASM</b> · Browser build of the synth. USB role and physical ports are outside this demo.<br><a href="https://github.com/trak3r-os/zero-synth/blob/a4ea15b630306571845c97b1c4e02d949691e5ed/README.md">Source</a> · owner-confirmed</td></tr>
 <tr class="os"><th scope="row"><a href="/track3r-os/">track3r-os</a></th><td><a href="https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md">Start here</a> · <a href="/track3r-os/index.md">Markdown</a><br>GPL-3.0-or-later</td><td><b>Gallery</b> · Simulator captures and themes. Build the host simulator separately.<br><a href="https://github.com/trak3r-os/track3r-os/blob/a17a1ae6d4f55fc1cf8f4c7f0c4b89c981f997eb/README.md">Source</a> · project-reported</td></tr>
@@ -71,7 +71,7 @@ Make me a drum machine for the Polyend Tracker and run it in the simulator.</pre
 
 <h2>Try WebMCP</h2>
 <p>Tick the box at the bottom of a supported page to let an agent use that page’s tools. Untick it to revoke access. Reloading or leaving clears permission. The <a href="guide.md#optional-browser-tools">guide</a> lists the tools, inputs and limits for each page.</p>
-<p>Try a project lookup here or open the <a href="/#together">Together demo</a>. You start the audio yourself. An agent can change a sound silently or stop the demo. No website tool operates hardware, turns on a microphone or publishes anything.</p>
+<p>Try a project lookup here or open the <a href="/together/#together">Together demo</a>. You start the audio yourself. An agent can change a sound silently or stop the demo. No website tool operates hardware, turns on a microphone or publishes anything.</p>
 <p><a href="catalog-v1.json">Catalog v1</a> keeps the original three build plans and browser sound bank (<a href="schema-v1.json">schema</a>). The full catalogue and all manuals work without WebMCP.</p>
 </main><!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px"><a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow agent tools on this page</label> <span role="status" id="agent-status"></span></div><!-- /access -->
 </body>

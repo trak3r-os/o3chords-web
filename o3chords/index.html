@@ -11,7 +11,7 @@
   <meta name="description" content="Play chords and steer an improvised solo in your browser, then build a pocket ESP32-S3 MIDI controller with USB, Bluetooth and a printable enclosure.">
   <link rel="preload" href="../art/fugazone.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../art/havana.webp" as="image">
-  <link rel="stylesheet" href="../family.css?v=2">
+  <link rel="stylesheet" href="../family.css?v=3">
   <link rel="stylesheet" href="style.css?v=4">
   <script defer src="navigation.js?v=4"></script>
   <script defer src="film.js?v=4"></script>
@@ -25,7 +25,7 @@
 <script defer src="/agents/enable.js" data-project="o3chords"></script><!-- /discovery -->
 </head>
 <body id="top">
-<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="./" aria-current="true"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="./" aria-current="true">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li><li><a href="../track3r-os/">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 2v20l16-10z"/></symbol>
  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
@@ -179,7 +179,7 @@
  <div class="tag"><i class="bars"></i>03 / Field guide</div>
  <h2>Playing modes</h2>
  <p>Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.</p>
- <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. It is on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. The main branch has the previous one, with eight presets and older screens.</p>
+ <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets. If you built yours before 29 December 2026, get the code again and build it: the previous version has eight presets and older screens.</p>
  <div class="screens">
   <figure><img src="../art/oled-play.png" width="1024" height="512" alt="Play screen with the chord C, its degree I, the notes C E G and a keyboard"><figcaption>Play</figcaption><p>C, E and G make C major, the first degree of the key. The keyboard marks the notes that sound. The bottom bar holds the value on the knob.</p></figure>
   <figure><img src="../art/oled-presets.png" width="1024" height="512" alt="Twelve preset names in the places of the keys, 120 BPM and a Tap box"><figcaption>Presets</figcaption><p>Hold 0 and press a key to choose what the joystick does. Tap D for the tempo or turn the knob.</p></figure>
@@ -259,11 +259,11 @@
     <h3>Build your o3Chords</h3>
     <a href="learn.html">First session</a>
     <a href="build.html">Assembly &amp; wiring</a>
-    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md">Manual</a>
-    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/joystick-modes.md">Joystick guide</a>
-    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick/enclosure">Case source (CadQuery)</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md">Manual</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md">Joystick guide</a>
+    <a href="https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure">Case source (CadQuery)</a>
   </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></small><a href="#top">Back to top ↑</a></footer><!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px"><a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow agent tools on this page</label> <span role="status" id="agent-status"></span></div><!-- /access -->
+<footer class="wrap"><a class="brand" href="#top"><i class="record"></i>o3Chords</a><small>© 2026 o3Chords / no3z · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="mailto:admin@o3chords.com">admin@o3chords.com</a></small><a href="#top">Back to top ↑</a></footer><!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px"><a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow agent tools on this page</label> <span role="status" id="agent-status"></span></div><!-- /access -->
 </body>
 </html>

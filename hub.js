@@ -1,5 +1,5 @@
 (() => {
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), here = document.currentScript.src.replace(/hub\.js.*/, '');
 
   // ---- Seven chords in C major, close voicings with a bass note; o3Chords puts the same degrees on keys 1 to 7.
   const chords = [['C', 36, 60, 64, 67], ['Dm', 38, 62, 65, 69], ['Em', 40, 59, 64, 67], ['F', 41, 60, 65, 69],
@@ -43,7 +43,7 @@
       say.textContent = 'Loading the synth…';
       try {
         if (!window.Zero) throw new Error('player missing');
-        zero = await Zero.create({base: 'zero-synth/player/'});
+        zero = await Zero.create({base: here + 'zero-synth/player/'});
         zero.addEventListener('frame', event => Zero.draw(oled, event.detail, {on: '#fff', off: '#000'}));
         choose($('sounds').querySelector('[aria-pressed=true]').dataset.engine);
         power.hidden = true;
@@ -56,7 +56,7 @@
       } catch (error) {
         power.disabled = false;
         loading = undefined;
-        say.textContent = 'The synth could not start in this browser. The film above shows how it sounds.';
+        say.textContent = 'The synth could not start in this browser. The film on the front page shows how it sounds.';
         throw error;
       }
     })();
@@ -116,7 +116,7 @@
 
   // A picture on the screen before anything is loaded.
   if (window.Zero?.preview) Zero.draw(oled, Zero.preview, {on: '#fff', off: '#000'});
-  else { const still = new Image(); still.onload = () => { const pen = oled.getContext('2d'); pen.imageSmoothingEnabled = false; pen.drawImage(still, 0, 0, oled.width, oled.height); }; still.src = 'art/oled-zero.png'; }
+  else { const still = new Image(); still.onload = () => { const pen = oled.getContext('2d'); pen.imageSmoothingEnabled = false; pen.drawImage(still, 0, 0, oled.width, oled.height); }; still.src = here + 'art/oled-zero.png'; }
 
   // ---- Four ways to connect them: the chosen one shows its devices and their wires.
   const map = $('map'), svg = map.querySelector('svg'), ways = [...$('ways').querySelectorAll('button')];
@@ -157,56 +157,4 @@
   for (const b of ways) b.onclick = () => connect(b);
   connect(chosen());
   new ResizeObserver(wire).observe(map);
-
-  const film = $('family-film');
-  if (film) cinema();
-  function cinema() {
-    // ---- The film. YouTube loads only when somebody plays it; the chapters jump to their place.
-    const HOST = 'https://www.youtube-nocookie.com';
-    const chapters = [[0, 'o3Chords', 'o3'], [14.4, 'zero-synth', 'zero'], [26.4, 'rpi-audio', 'rpi'], [36, 'All three together'], [50.4, 'What you can do'], [67.2, 'Each one by itself']];
-    const list = $('chapters');
-    let frame = null, ready = false;
-    const tell = message => frame.contentWindow.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...message }), HOST);
-    const command = (func, ...args) => tell({ event: 'command', func, args });
-    const mark = time => {
-      const now = chapters.findLastIndex(([start]) => time >= start - .05);
-      list.querySelectorAll('button').forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-    };
-    const run = time => {
-      zero?.panic();                       // the film and the synth do not play over each other
-      if (frame && ready) {
-        if (time !== undefined) command('seekTo', time, true);
-        command('playVideo');
-        return;
-      }
-      frame?.remove();
-      ready = false;
-      frame = document.createElement('iframe');
-      frame.title = film.dataset.title;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuses to play without it
-      frame.src = `${HOST}/embed/${film.dataset.video}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${Math.floor(time || 0)}`;
-      frame.onload = () => tell({ event: 'listening' });
-      film.replaceChildren(frame);
-      mark(time || 0);
-    };
-    addEventListener('message', event => {
-      if (event.origin !== HOST || event.source !== frame?.contentWindow) return;
-      let news;
-      try { news = JSON.parse(event.data); } catch { return; }
-      ready = true;
-      if (typeof news.info?.currentTime === 'number') mark(news.info.currentTime);
-    });
-    film.querySelector('.start').onclick = event => { event.preventDefault(); run(); frame.focus({ preventScroll: true }); };
-    for (const [time, name, own] of chapters) {
-      const item = document.createElement('li'), button = document.createElement('button'), whole = Math.floor(time);
-      if (own) item.className = own;
-      button.innerHTML = `<span>${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}</span>${name}`;
-      button.onclick = () => run(time);
-      item.append(button);
-      list.append(item);
-    }
-    for (const link of document.querySelectorAll('[data-film]')) link.addEventListener('click', () => run());
-  }
 })();

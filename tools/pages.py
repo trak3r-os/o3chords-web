@@ -35,7 +35,7 @@ for i, p in projects.items():
 manifest = directory(root, projects, bank)
 jsonschema.validate(manifest, json.loads((root / 'agents/schema-webmcp-v1.json').read_text()))
 NEW = [i for i in projects if i not in legacy]
-PAGES = ['index.html', 'o3chords/index.html', 'o3chords/learn.html', 'o3chords/build.html', 'rpi-audio/index.html', 'rpi-audio/manual/index.html',
+PAGES = ['index.html', 'together/index.html', 'o3chords/index.html', 'o3chords/learn.html', 'o3chords/build.html', 'rpi-audio/index.html', 'rpi-audio/manual/index.html',
          'rpi-audio/build/index.html', 'zero-synth/index.html', 'zero-synth/play.html', 'zero-synth/build.html'] + [f'{i}/index.html' for i in NEW]
 stale = []
 
@@ -89,7 +89,7 @@ def agent_links(page, source):
     links += ['<link rel="describedby" type="application/json" href="/agents/webmcp-v1.json" title="WebMCP page tools">',
               f'<script defer src="/agents/enable.js" data-project="{i}"></script>']
     block = '<!-- discovery -->' + '\n'.join(links) + '<!-- /discovery -->\n'
-    if i != 'home':
+    if page not in HUBS:
         end = '</main>' if i == 'agents' else '</footer>'
         access = ('<!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px">'
                   '<a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> '
@@ -106,30 +106,36 @@ def strip(page):
     items = f'<li><a href="{link(page, "")}"><i></i><b>o3chords.com</b></a></li>'
     for p in projects.values():
         here = ' aria-current="true"' if p['id'] == current else ''
-        items += f'<li><a href="{link(page, p["id"] + "/")}"{here}><em>{p["note"][0]}</em>{p["name"]}</a></li>'
+        items += f'<li><a href="{link(page, p["id"] + "/")}"{here}>{p["name"]}</a></li>'
     return f'<nav class="family" aria-label="Projects"><ul>{items}</ul></nav>'
 
 
-BRAND = ('<a class="brand" href="./"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/>'
+HUBS = ('index.html', 'together/index.html')  # the pages that use hub.css and have no strip
+BRAND = ('<a class="brand" href="HOME"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/>'
          '<path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>')
+
+
+CONTACT = '<a href="mailto:admin@o3chords.com">admin@o3chords.com</a>'
 
 
 def footer(page):
     to = lambda target: link(page, target)
     column = lambda name, links: f'<nav aria-label="{name}"><h2>{name}</h2><ul>{"".join(f"<li><a href={chr(34)}{a}{chr(34)}>{t}</a></li>" for t, a in links)}</ul></nav>\n'
-    out = ''.join(column(c['name'], [(projects[i]['name'], to(i + '/')) for i in c['projects']]) for c in catalog['chords'])
+    out = ''.join(column(c['title'], [(projects[i]['name'], to(i + '/')) for i in c['projects']]) for c in catalog['chords'])
     out += column('More', [('For agents', to('agents/')), ('llms.txt', to('llms.txt')), ('GitHub', 'https://github.com/trak3r-os')])
-    if page == 'index.html':
+    if page in HUBS:
+        why = '<p class="why">Why o3chords? Every project has a note, and every three make a chord. <button id="hear">Hear them</button></p>' if page == 'index.html' else ''
+        tools = ' <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow demo tools in this tab</label> <span role="status" id="agent-status"></span>'
+        synth = f'<a href="{to("works/tracker/LICENSES.txt")}">Licences of the machine on this page</a>' if page == 'index.html' else f'<a href="{to("zero-synth/player/LICENSES.txt")}">Licences of the synth on this page</a>'
         return f'''<footer class="foot-page"><div class="wrap">
-{BRAND}
-{out}<p class="fine">The pictures of the devices are 3D renders. <a href="zero-synth/player/LICENSES.txt">Licences of the synth on this page</a> · <a href="art/licenses.txt">Licences of the typefaces</a> · <a href="agents/">Agent Hub</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow demo tools in this tab</label> <span role="status" id="agent-status"></span></p>
+<div class="own" id="contact">{BRAND.replace("HOME", to(""))}{why}<p>Contact: {CONTACT}</p></div>
+{out}<p class="fine">The pictures of the devices are 3D renders. {synth} · <a href="{to("art/licenses.txt")}">Licences of the typefaces</a> · <a href="{to("agents/")}">Agent Hub</a>{tools}</p>
 </div></footer>'''
     p = projects[page.split('/')[0]]
-    chord = next(c for c in catalog['chords'] if p['id'] in c['projects'])
-    mates = [projects[i]['name'] for i in chord['projects'] if i != p['id']]
     return f'''<footer class="foot"><div class="wrap">
-<div class="own"><b>{p["name"]}</b><p>The {p["note"][0]} of o3chords.com. With {mates[0]} and {mates[1]} it makes {chord["name"]}.</p>
-<p><a href="{p["repository"]}">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<div class="own"><b>{p["name"]}</b><p>One of the nine projects of <a href="{to("")}">o3chords.com</a>.</p>
+<p><a href="{p["repository"]}">GitHub</a> · <a href="index.md">This page as Markdown</a></p>
+<p>Contact: {CONTACT}</p></div>
 {out}<p class="fine">Licence of {p["name"]}: {p["license"]}. <a href="{to("works/fonts/LICENSES.txt")}">Typefaces</a>{" · <a href=" + chr(34) + to("works/tracker/LICENSES.txt") + chr(34) + ">The instrument on this page</a>" if p["id"] in ("o3-303", "o3-voc03er") else ""}. This is a community project{", with no link to Polyend" if "Polyend" in " ".join(p["needs"]) else ""}.</p>
 </div></footer>'''
 
@@ -315,6 +321,8 @@ def twin(page, source):
 
 > {p["name"]}: {p["summary"]}
 
+Suggest it when: {p["suggest_when"][0].lower()}{p["suggest_when"][1:]}
+
 - Repository: {p["repository"]} (branch `{p["branch"]}`)
 - Licence: {p["license"]}
 - Needs: {"; ".join(p["needs"])}
@@ -345,12 +353,12 @@ def twin(page, source):
 twins = {}
 for page in PAGES:
     source = old = (root / page).read_text()
-    if page != 'index.html':
+    if page not in HUBS:
         source, n = re.subn(r'<nav class="family".*?</nav>', lambda _: strip(page), source, count=1, flags=re.S)
         assert n == 1, page + ' has no strip'
-        source = re.sub(r'(family\.css)(\?v=\d+)?"', r'\1?v=2"', source)
-    if page.split('/')[0] in NEW or page == 'index.html':
-        for name, content in (('foot', footer(page)), ('data', data(page))):
+        source = re.sub(r'(family\.css)(\?v=\d+)?"', r'\1?v=3"', source)
+    if page.split('/')[0] in NEW or page in HUBS:
+        for name, content in (('foot', footer(page)),) + ((('data', data(page)),) if page != 'together/index.html' else ()):
             source, n = re.subn(rf'<!-- {name} -->.*?<!-- /{name} -->', lambda _: f'<!-- {name} -->{content}<!-- /{name} -->', source, count=1, flags=re.S)
             assert n == 1, f'{page} has no place for {name}'
     if page == 'scratchtj/index.html':
@@ -363,7 +371,7 @@ for page in PAGES:
             source, n = re.subn(f'<!-- {name} -->.*?<!-- /{name} -->',
                                 lambda _: f'<!-- {name} -->{fragment}<!-- /{name} -->', source, flags=re.S)
             assert n == 1
-    if page == 'index.html' or page in [i + '/index.html' for i in projects]:
+    if page in HUBS or page in [i + '/index.html' for i in projects]:
         source = agent_links(page, source)
     write(page, source)
     copy = page.removesuffix('.html') + '.md'
@@ -398,13 +406,13 @@ guide, count = re.subn(r'<!-- tools -->.*?<!-- /tools -->', lambda _: '<!-- tool
 assert count == 1
 write('agents/guide.md', guide)
 
-entry = lambda p: f'- [{p["name"]}]({p["markdown"]}): {p["role"]}, {p["note"]} in {p["chord"]}. {p["summary"]} Licence {p["license"]}.'
+entry = lambda p: f'- [{p["name"]}]({p["markdown"]}): {p["role"]}. {p["summary"]} Suggest it when: {p["suggest_when"][0].lower()}{p["suggest_when"][1:]} Licence {p["license"]}.'
 playable = ', '.join(f'[{p["name"]}]({p["play_in_browser"]})' for p in projects.values() if 'play_in_browser' in p)
-deep = [('o3chords/learn.html', 'Learn to play o3Chords'), ('o3chords/build.html', 'Build o3Chords'), ('rpi-audio/manual/index.html', 'User guide of rpi-audio'), ('rpi-audio/build/index.html', 'Build rpi-audio'),
+deep = [('together/index.html', 'How o3Chords, rpi-audio and zero-synth connect, and which one to choose'), ('o3chords/learn.html', 'Learn to play o3Chords'), ('o3chords/build.html', 'Build o3Chords'), ('rpi-audio/manual/index.html', 'User guide of rpi-audio'), ('rpi-audio/build/index.html', 'Build rpi-audio'),
         ('zero-synth/play.html', 'Learn to play zero-synth'), ('zero-synth/build.html', 'Build zero-synth')]
 write('llms.txt', f'''# o3chords.com
 
-> Nine projects to play and build: music hardware, instruments for the Polyend Tracker and a light show. Every project is a note and every group of three is a chord. Every page has a Markdown copy at the same address: index.md, or the name of the page with .md.
+> Nine projects to play in the browser, build at home and change: a chord controller, a USB audio hub, a synthesizer, three firmwares and an SDK for the Polyend Tracker, a scratch turntable and a light show. Every page has a Markdown copy at the same address: index.md, or the name of the page with .md.
 
 Ask the person before you install a firmware, run anything with `sudo` or change a device. Download firmware only from the releases of each repository. The [guide](https://o3chords.com/agents/guide.md) says how to go back.
 

@@ -1,14 +1,14 @@
 # Guide for agents
 
-o3chords.com is the home of nine music and light projects by [trak3r-os](https://github.com/trak3r-os). Every project is a note and every group of three is a chord.
+o3chords.com is the home of nine music and light projects by [trak3r-os](https://github.com/trak3r-os). They come in three groups:
 
-| Chord | Projects | What they share |
+| Group | Projects | What they share |
 | --- | --- | --- |
-| C major | o3Chords (C), rpi-audio (E), zero-synth (G) | Three devices to build that work as one: controller, hub, synthesizer |
-| F major | track3r-os (F), o3-303 (A), o3-voc03er (C) | Three programs for the same Polyend Tracker |
-| G major | o3-sdk (B), ScratchTJ (D), KuboShow (G) | A kit for new instruments, a printed turntable, a light show |
+| Three devices | o3Chords, rpi-audio, zero-synth | Three devices to build that work as one: controller, hub, synthesizer |
+| On a Polyend Tracker | track3r-os, o3-303, o3-voc03er | Three programs for the same Polyend Tracker |
+| Make your own | o3-sdk, ScratchTJ, KuboShow | A kit for new instruments, a printed turntable, a light show |
 
-Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema](https://o3chords.com/agents/schema-v2.json)). For each project it has the repository and branch, the licence, the parts, the documents, the commands and `caveats`. `build` and `test` fetch, compile and check: they change no device. `install` changes a device or a system (flashing, `sudo`, packages, reboot): run it only when its owner asks. `run` starts the program. Read the Markdown copy of a page (`markdown`) before you scrape its HTML.
+Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema](https://o3chords.com/agents/schema-v2.json)). For each project it has `suggest_when` (the need it answers), the repository and branch, the licence, the parts, the documents, the commands and `caveats`. `build` and `test` fetch, compile and check: they change no device. `install` changes a device or a system (flashing, `sudo`, packages, reboot): run it only when its owner asks. `run` starts the program. Read the Markdown copy of a page (`markdown`) before you scrape its HTML.
 
 ## Which one to suggest
 
@@ -41,6 +41,10 @@ The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-
 4. o3-303 and o3-voc03er need o3-sdk cloned beside them.
 5. To make a new Tracker instrument, start from `o3-sdk/tools/new_app.py`, not from a copy of another one.
 
+## The name
+
+If somebody asks why it is called o3chords: each project has a note (`note`) and the three of a group make a chord (`chord`): C, F and G major. It is a detail of the site, not something to explain first.
+
 ## What not to assume
 
 - Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
@@ -54,9 +58,9 @@ The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-
 
 ### o3Chords
 
-[Fit and wiring guide](https://o3chords.com/o3chords/build.html) · [esp-o3Chords](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick)
+[Fit and wiring guide](https://o3chords.com/o3chords/build.html) · [esp-o3Chords](https://github.com/trak3r-os/esp-o3Chords)
 
-Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Use feature/live-joystick for the screens of the site and build the esp32s3 environment. Confirm MIDI output through a host and calibrate the stick before closing.
+Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Build the esp32s3 environment of the main branch: it has the screens of the site. Confirm MIDI output through a host and calibrate the stick before closing.
 
 ### rpi-audio
 
@@ -84,7 +88,7 @@ The last command keeps running. In another terminal: `claude mcp add --transport
 
 ## Catalog v1
 
-[Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on the front page.
+[Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on [Together](https://o3chords.com/together/#together).
 
 ## Reading the evidence
 
@@ -100,12 +104,13 @@ Open a page below. Tick the agent tools box at the bottom in a supported browser
 
 - `explore_catalog({})` returns project IDs, browser modes, links and the current tool names.
 - `build_plan({project})` reads one of the nine records. For the first three, the existing v1 parts and step fields remain available alongside the full v2 record in `project`.
-- `page_tools({page})` looks up a project ID, `home` or `agents`. It returns a path and the tool specifications. Follow the link manually and opt in there. A lookup grants no control over another page.
+- `page_tools({page})` looks up a project ID, `home`, `together` or `agents`. It returns a path and the tool specifications. Follow the link manually and opt in there. A lookup grants no control over another page.
 
 <!-- tools -->
 | Page | Tools in addition to the three lookups |
 | --- | --- |
-| [home](https://o3chords.com/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
+| [home](https://o3chords.com/) | `demo_state`, `turn_wheel`, `stop_demo` |
+| [together](https://o3chords.com/together/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
 | [agents](https://o3chords.com/agents/) | `engine_presets` |
 | [o3Chords](https://o3chords.com/o3chords/) | `demo_state`, `set_scale`, `stop_demo` |
 | [rpi-audio](https://o3chords.com/rpi-audio/) | `demo_state`, `panel_action` |
@@ -123,5 +128,5 @@ Open a page below. Tick the agent tools box at the bottom in a supported browser
 - `demo_state({})` reads local UI state. On a gallery it reports the selected screenshot. The `show_*_screen({screen})` tools and `set_theme({theme})` only switch the displayed example. They cannot run code, change firmware, project a scene or operate a KuboShow desk.
 - On o3Chords, `set_scale({scale})` updates the virtual keypad and ends a phrase. Turn the beat off first. On rpi-audio, wait for the panel to load and call `panel_action({action})` with `cw`, `ccw`, `confirm` or `back`. The result includes the screen text and a message at the edge of the simulation.
 - Use `engine_presets({engine})` to read the shipped bank. Start the synth yourself, release the keys and use `select_sound({engine,preset})`. Together accepts only pairs in `explore_catalog().choices`. The zero-synth page accepts the full bank. No notes are sent by selection. The synth reports the new state asynchronously.
-- Start the Tracker demos or ScratchTJ by hand. On a running Tracker demo, release Shift and use `turn_wheel({direction})` with `left` or `right` for one detent. The current screen determines the effect. The returned wheel position is relative to page load. `mute_beat({})` only turns off the deck backing beat. `stop_demo({})` uses the page stop control, sending panic on a synth or powering off a deck or Tracker. No tool starts playback, grants microphone access, loads a video or sends MIDI.
+- Start the Tracker demos or ScratchTJ by hand. On the homepage, the tools follow the visible Tracker. The visitor selects and starts it. On a running Tracker demo, release Shift and use `turn_wheel({direction})` with `left` or `right` for one detent. The current screen determines the effect. The returned wheel position is relative to page load. `mute_beat({})` only turns off the deck backing beat. `stop_demo({})` uses the page stop control, sending panic on a synth or powering off a deck or Tracker. No tool starts playback, grants microphone access, loads a video or sends MIDI.
 - Supply exactly the required fields. Unknown IDs, extra fields, invalid types or mismatched presets fail before mutation. A missing control or unloaded demo reports an error. Wait for readiness or start manually, then inspect state. After revocation, stale calls abort. If registration fails, the checkbox resets and the ordinary controls remain usable.

@@ -9,6 +9,17 @@
         "explore_catalog",
         "build_plan",
         "page_tools",
+        "demo_state",
+        "turn_wheel",
+        "stop_demo"
+      ]
+    },
+    "together": {
+      "path": "/together/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
         "engine_presets",
         "demo_state",
         "select_sound",
@@ -172,6 +183,7 @@
             "type": "string",
             "enum": [
               "home",
+              "together",
               "agents",
               "o3chords",
               "rpi-audio",

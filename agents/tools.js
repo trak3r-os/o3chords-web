@@ -25,9 +25,16 @@ function choose(options, matches) {
   button.click();
 }
 
+// The homepage hosts two machines. Resolve the visible one again for each call.
+const trackerPanel = id => id === 'home' ? control('.machine:not([hidden])') : document;
 function state(id, together) {
   switch (id) {
-    case 'home': return together.state();
+    case 'together': return together.state();
+    case 'home': {
+      const machine = trackerPanel(id);
+      return {app: machine.querySelector('.unit').dataset.app, ready: !machine.querySelector('.unit-off').disabled,
+        wheel: Number(machine.querySelector('.dial').getAttribute('aria-valuenow'))};
+    }
     case 'o3chords': return {ready: !!control('#scale').onchange, scale: control('#scale').value, beat: pressed('#beat')};
     case 'rpi-audio': {
       const display = control('#reads').textContent;
@@ -91,9 +98,9 @@ export async function register(context, signal, id, together) {
     demo_state: current,
     select_sound({engine, preset}) {
       if (!engineInfo(engine).presets.includes(preset) ||
-          (id === 'home' && !choices.some(c => c.engine === engine && c.preset === preset))) throw Error('Invalid pair');
+          (id === 'together' && !choices.some(c => c.engine === engine && c.preset === preset))) throw Error('Invalid pair');
       if (running().active) throw Error('Release all keys first');
-      if (id === 'home') {
+      if (id === 'together') {
         together.choose(engine);
         return current();
       }
@@ -103,12 +110,13 @@ export async function register(context, signal, id, together) {
     },
     stop_demo() {
       running();
-      if (id === 'home') {
+      if (id === 'together') {
         together.stop();
         return {panicSent: true};
       }
       if (id === 'zero-synth') window.synth.silence();
-      else control(id === 'o3chords' ? '#stop' : id === 'scratchtj' ? '#off' : '.unit-off').click();
+      else if (id === 'o3chords' || id === 'scratchtj') control(id === 'o3chords' ? '#stop' : '#off').click();
+      else trackerPanel(id).querySelector('.unit-off').click();
       return current();
     },
     set_scale({scale}) {
@@ -126,8 +134,9 @@ export async function register(context, signal, id, together) {
     },
     turn_wheel({direction}) {
       running();
-      if (document.querySelector('.unit .k-shift.down')) throw Error('Release Shift first');
-      const wheel = control('.unit .dial');
+      const panel = trackerPanel(id);
+      if (panel.querySelector('.unit .k-shift.down')) throw Error('Release Shift first');
+      const wheel = panel.querySelector('.unit .dial');
       if (!wheel.onkeydown) throw Error('Control unavailable');
       wheel.dispatchEvent(new KeyboardEvent('keydown', {key: direction === 'right' ? 'ArrowRight' : 'ArrowLeft'}));
       return current();

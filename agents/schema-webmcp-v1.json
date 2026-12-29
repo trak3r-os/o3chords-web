@@ -9,7 +9,7 @@
     "site": {"const": "https://o3chords.com/"},
     "consent": {"const": "per-document"},
     "pages": {
-      "type": "object", "minProperties": 11,
+      "type": "object", "minProperties": 12,
       "additionalProperties": {
         "type": "object", "additionalProperties": false,
         "required": ["path", "tools"],

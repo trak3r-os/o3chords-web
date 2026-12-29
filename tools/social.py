@@ -26,8 +26,8 @@ def one(p):
     title = html.unescape(re.search(r'<h1[^>]*>(.*?)</h1>', (root / p['id'] / 'index.html').read_text(), re.S)[1])
     return BASE + f'''<body style="background:{ground};color:{ink}">
 <img src="art/line-{picture}.webp" style="position:absolute;right:-50px;bottom:-34px;width:830px">
-<div style="position:absolute;inset:52px 60px"><div style="display:flex;align-items:center;gap:20px"><span style="width:74px;height:74px;border:3px solid;border-radius:50%;display:grid;place-items:center;font-size:36px">{p['note'][0]}</span>{p['role']}</div>
-<p style="font-size:92px;line-height:1.05;margin-top:16px">{p['name']}</p>
+<div style="position:absolute;inset:52px 60px"><p>{p['role']}</p>
+<p style="font-size:100px;line-height:1.05;margin-top:6px">{p['name']}</p>
 <p style="width:12.5em;font-size:34px;font-weight:500;margin-top:14px;text-wrap:balance">{title}</p></div>
 <p class="mark" style="position:absolute;left:60px;bottom:46px">{MARK(ink, ink, ink)}o3chords.com</p>'''
 
@@ -39,7 +39,7 @@ def front():
         x, y = n % 3, n // 3
         cells += f'<div style="position:absolute;left:{470 + x * 250 - y * 38}px;top:{y * 212}px;width:276px;height:206px;background:{ground};clip-path:polygon(38px 0,100% 0,calc(100% - 38px) 100%,0 100%)"><img src="art/line-{picture}-s.webp" style="position:absolute;width:262px;left:8px;top:18px"></div>'
     return BASE + f'''<body style="background:#fff;color:#15181d">{cells}
-<p style="position:absolute;left:56px;top:150px;width:390px;font-size:70px;line-height:1.04">Nine projects, three chords</p>
+<p style="position:absolute;left:56px;top:118px;width:400px;font-size:62px;line-height:1.05">Music machines to play online and build at home</p>
 <p class="mark" style="position:absolute;left:56px;bottom:52px;font-size:30px">{MARK('#ff5025', '#b3123f', '#1a3cff')}o3chords.com</p>'''
 
 
@@ -55,8 +55,8 @@ async def main():
             Image.open(io.BytesIO(await page.screenshot())).convert('RGB').save(root / target, quality=86, optimize=True)
             draft.unlink()
             if p:
-                ground, ink, _ = LOOK[p['id']]
-                (root / p['id'] / 'icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="{ground}" d="M14 2h33L34 46H1z"/><text x="24" y="35" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="31" fill="{ink}">{p["note"][0]}</text></svg>\n')
+                ground = LOOK[p['id']][0]
+                (root / p['id'] / 'icon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="{ground}" d="M18 2h25L30 46H5z"/></svg>\n')
             print(target)
         await browser.close()
 

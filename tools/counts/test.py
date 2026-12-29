@@ -52,7 +52,8 @@ with sync_playwright() as pw:
         assert not config['send_page_view'] and not config['allow_google_signals']
         assert not config['allow_ad_personalization_signals']
         assert config['page_referrer'] == 'https://synthtopia.com/' and 'secret' not in str(events)
-        for path, selector, demo in [('/', '#power', 'together'),
+        for path, selector, demo in [('/', '#go', 'front'),
+                                     ('/together/', '#power', 'together'),
                                      ('/o3chords/', '.keys button:first-child', 'o3chords'),
                                      ('/zero-synth/', '#power', 'zero_os'),
                                      ('/rpi-audio/', '#cw', 'rpi_audio')]:
@@ -62,13 +63,13 @@ with sync_playwright() as pw:
                 p.tap(selector)
             else:
                 p.click(selector)
-            if selector != '#power':
+            if selector not in ('#power', '#go'):
                 p.click(selector)
             p.wait_for_function('window.events?.length >= 6')
             events = p.evaluate('window.events')
             assert 'secret' not in str(events)
             assert [a[1] for a in events if a[0] == 'event'] == ['page_view', 'demo_' + demo]
-        assert len(loads) == 4 and all('referer' not in r.headers for r in loads)
+        assert len(loads) == 5 and all('referer' not in r.headers for r in loads)
         assert '_ga=mock' in p.evaluate('document.cookie')
         decline.click()
         assert '_ga=' not in p.evaluate('document.cookie')
@@ -76,6 +77,6 @@ with sync_playwright() as pw:
         p.click('#cw')
         p.reload()
         p.click('#cw')
-        assert len(loads) == 4 and not errors, errors
+        assert len(loads) == 5 and not errors, errors
         print(width, 'GA consent, sanitized inputs, demo events and withdrawal OK')
         p.close()

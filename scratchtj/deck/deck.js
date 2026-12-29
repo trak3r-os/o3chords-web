@@ -6,7 +6,7 @@
   const TURN = 1.8, NAMES = ['FRESH', 'AHH', 'YEAH'], COLOURS = ['#4aa3ff', '#ffd23c', '#3ddc84'];
   let context, node, record, rate = 24000, at = 0, speed = 0, open = 1, hand = null, slide = null, on = false, beat = true, peaks = [], loading;
   const send = data => node?.port.postMessage(data);
-  const used = () => dispatchEvent(new Event('o3-demo-used'));
+  const used = () => document.dispatchEvent(new Event('o3-demo-used'));
 
   async function sound(url) { const data = await (await fetch(url)).arrayBuffer(); return new Int16Array(data, 44); }
   const load = () => loading ??= Promise.all([sound('deck/record.wav'), sound('deck/beat.wav')]).then(all => {

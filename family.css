@@ -1,15 +1,14 @@
-/* The strip above every page of o3chords.com: nine projects, each with its note. tools/pages.py writes it. Nothing here touches the page below it. */
+/* The strip above every page of o3chords.com: the nine projects. tools/pages.py writes it. Nothing here touches the page below it. */
 .family{all:initial;display:block;background:#15181d;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative;z-index:9}
 .family *{all:unset;box-sizing:border-box}
 .family ul{display:flex;align-items:stretch;width:min(94%,1400px);margin:auto;overflow-x:auto;scrollbar-width:none}
 .family ul::-webkit-scrollbar{display:none}
 .family li{display:block;flex:none}
-.family a{display:flex;align-items:center;gap:7px;height:44px;padding:0 11px;cursor:pointer;color:#fff;white-space:nowrap}
+.family a{display:flex;align-items:center;height:44px;padding:0 11px;cursor:pointer;color:#fff;white-space:nowrap}
 .family li:first-child{margin-right:auto}
 .family li:first-child a{padding-left:0;gap:10px}
 .family li:nth-child(3n+2):not(:nth-child(2)){margin-left:12px}
 .family i{display:block;width:26px;height:12px;transform:skew(-24deg);background:linear-gradient(90deg,#ff5025 0 28%,transparent 0 36%,#d61a4e 0 64%,transparent 0 72%,#3f5bff 0)}
-.family em{color:var(--mark);font-weight:700}
 .family a:hover{text-decoration:underline;text-underline-offset:4px}
 .family a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 .family a[aria-current]{box-shadow:inset 0 -4px var(--mark)}
