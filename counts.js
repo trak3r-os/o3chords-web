@@ -62,13 +62,16 @@
       const domain = source();
       tag('consent', 'default', {analytics_storage: 'granted', ad_storage: 'denied',
         ad_user_data: 'denied', ad_personalization: 'denied'});
-      tag('js', new Date());
-      tag('config', measurementId, {
+      // Apply defaults before the tag can initialize automatic page measurement.
+      const settings = {
         send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
         cookie_domain: location.hostname, cookie_path: '/', cookie_expires: 60 * 60 * 24 * 90,
         cookie_update: false, page_location: location.origin + page, page_title: page,
         page_referrer: domain.includes('.') ? 'https://' + domain + '/' : ''
-      });
+      };
+      tag('set', settings);
+      tag('js', new Date());
+      tag('config', measurementId, settings);
       emit('page_view');
       if (pending) emit('demo_' + demos.get(page));
       const script = doc.createElement('script');

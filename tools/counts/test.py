@@ -43,11 +43,12 @@ with sync_playwright() as pw:
         p.goto(base + '/?private=secret', referer='https://www.synthtopia.com/post?secret')
         allow.click()
         allow.click()
-        p.wait_for_function('window.events?.length === 4')
+        p.wait_for_function('window.events?.length === 5')
         events = p.evaluate('window.events')
-        assert events[2][:2] == ['config', 'G-TESTONLY']
+        assert events[3][:2] == ['config', 'G-TESTONLY']
         assert events[0][2]['ad_storage'] == 'denied'
-        config = events[2][2]
+        config = events[3][2]
+        assert events[1] == ['set', config] and events[2][0] == 'js'
         assert not config['send_page_view'] and not config['allow_google_signals']
         assert not config['allow_ad_personalization_signals']
         assert config['page_referrer'] == 'https://synthtopia.com/' and 'secret' not in str(events)
@@ -63,7 +64,7 @@ with sync_playwright() as pw:
                 p.click(selector)
             if selector != '#power':
                 p.click(selector)
-            p.wait_for_function('window.events?.length >= 5')
+            p.wait_for_function('window.events?.length >= 6')
             events = p.evaluate('window.events')
             assert 'secret' not in str(events)
             assert [a[1] for a in events if a[0] == 'event'] == ['page_view', 'demo_' + demo]
