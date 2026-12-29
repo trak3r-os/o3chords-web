@@ -60,6 +60,9 @@ BRAND = ('<a class="brand" href="./"><svg viewBox="0 0 45 18" aria-hidden="true"
          '<path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>')
 
 
+CONTACT = '<a href="mailto:admin@o3chords.com">admin@o3chords.com</a>'
+
+
 def footer(page):
     to = lambda target: link(page, target)
     column = lambda name, links: f'<nav aria-label="{name}"><h2>{name}</h2><ul>{"".join(f"<li><a href={chr(34)}{a}{chr(34)}>{t}</a></li>" for t, a in links)}</ul></nav>\n'
@@ -67,7 +70,7 @@ def footer(page):
     out += column('More', [('For agents', to('agents/')), ('llms.txt', to('llms.txt')), ('GitHub', 'https://github.com/trak3r-os')])
     if page == 'index.html':
         return f'''<footer class="foot-page"><div class="wrap">
-{BRAND}
+<div class="own" id="contact">{BRAND}<p>Contact: {CONTACT}</p></div>
 {out}<p class="fine">The pictures of the devices are 3D renders. <a href="zero-synth/player/LICENSES.txt">Licences of the synth on this page</a> · <a href="art/licenses.txt">Licences of the typefaces</a> · <a href="agents/">Agent Hub</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow demo tools in this tab</label> <span role="status" id="agent-status"></span></p>
 </div></footer>'''
     p = projects[page.split('/')[0]]
@@ -75,7 +78,8 @@ def footer(page):
     mates = [projects[i]['name'] for i in chord['projects'] if i != p['id']]
     return f'''<footer class="foot"><div class="wrap">
 <div class="own"><b>{p["name"]}</b><p>The {p["note"][0]} of o3chords.com. With {mates[0]} and {mates[1]} it makes {chord["name"]}.</p>
-<p><a href="{p["repository"]}">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<p><a href="{p["repository"]}">GitHub</a> · <a href="index.md">This page as Markdown</a></p>
+<p>Contact: {CONTACT}</p></div>
 {out}<p class="fine">Licence of {p["name"]}: {p["license"]}. <a href="{to("works/fonts/LICENSES.txt")}">Typefaces</a>{" · <a href=" + chr(34) + to("works/tracker/LICENSES.txt") + chr(34) + ">The instrument on this page</a>" if p["id"] in ("o3-303", "o3-voc03er") else ""}. This is a community project{", with no link to Polyend" if "Polyend" in " ".join(p["needs"]) else ""}.</p>
 </div></footer>'''
 

@@ -161,7 +161,7 @@ td a{display:inline-block;margin-right:22px;padding:6px 0;font-weight:600}
 
 .foot-page{background:var(--ink);color:#fff;padding:clamp(44px,5vw,72px) 0 40px}
 .foot-page .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:36px 32px}
-.foot-page .brand{align-self:start;min-height:0}.foot-page .rpi{--own:#d61a4e}.foot-page .zero{--own:#3f5bff}
+.foot-page .brand{min-height:0}.foot-page .own p{margin-top:14px;color:#c6ccd4}.foot-page .own p a{color:#fff}.foot-page .rpi{--own:#d61a4e}.foot-page .zero{--own:#3f5bff}
 .foot-page h2{font-size:17px;letter-spacing:0;font-stretch:100%;margin-bottom:8px}
 .foot-page li a{display:inline-block;padding:6px 0;color:#c6ccd4;text-decoration:none}
 .foot-page li a:hover{color:#fff;text-decoration:underline}
@@ -201,10 +201,11 @@ td a{display:inline-block;margin-right:22px;padding:6px 0;font-weight:600}
  tbody td{border:0;padding:5px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr)}
  tbody td::before{content:attr(data-l);color:var(--slate)}
  .build td{grid-template-columns:6.5em auto 1fr;align-items:baseline}
- .foot-page .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-page .brand{grid-column:1/-1}
+ .foot-page .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-page .own{grid-column:1/-1}
  .keys{margin-inline:-14px;height:236px;gap:2px;padding:0 2px 2px}.keys button{padding:0 0 10px;justify-content:flex-end;gap:8px}.keys b{writing-mode:vertical-rl;rotate:180deg;font-size:14px;line-height:1;order:-1}.keys span{font-size:20px}.keys .black{height:38%;border-width:2px;border-top:0}
  .chord .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.chord .btn{justify-self:start;order:3;margin-top:8px}
  .note{width:50px;height:50px}
  .start-from dl div{grid-template-columns:minmax(0,1fr)}.start-from dd{gap:0 24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map path.midi{animation:none}.map path.pulse{display:none}.unit img{transition:none}}
+@media(max-width:480px){.top a[href="#contact"]{display:none}}
