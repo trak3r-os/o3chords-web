@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 base = 'http://127.0.0.1:8210'
 source = Path('counts.js').read_text()
+assert "const measurementId = 'G-WYL4QTXFE0'" in source
 disabled = re.sub(r"const measurementId = '[^']*'", "const measurementId = ''", source)
 script = disabled.replace('https://o3chords.com', base).replace("measurementId = ''", "measurementId = 'G-TESTONLY'")
 mock = """document.cookie='_ga=mock;path=/';
@@ -44,6 +45,7 @@ with sync_playwright() as pw:
         allow.click()
         p.wait_for_function('window.events?.length === 4')
         events = p.evaluate('window.events')
+        assert events[2][:2] == ['config', 'G-TESTONLY']
         assert events[0][2]['ad_storage'] == 'denied'
         config = events[2][2]
         assert not config['send_page_view'] and not config['allow_google_signals']

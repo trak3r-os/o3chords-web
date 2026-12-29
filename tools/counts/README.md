@@ -1,14 +1,13 @@
 # Optional GA4 on GitHub Pages
 
-The empty measurementId in counts.js disables the integration. Search Console verification alone supplies no GA4 measurement ID. No backend, paid plan, DNS change or API secret is needed.
+Only https://o3chords.com can start measurement. The dedicated o3Chords property (571888832) uses the o3Chords Web stream (16645843554), measurement ID `G-WYL4QTXFE0`. Keep enhanced measurement, Google signals, user-provided data, granular location/device collection and personalized advertising off. No GTM container or second tag is required.
 
-## Configure only the dedicated o3Chords property
+## Production verification after deployment
 
-1. Sign in to [Analytics](https://analytics.google.com/) with the Google identity used for Search Console. In the property selector check for a dedicated o3Chords property. Verify its web stream URL is https://o3chords.com and that no other site or linked tag destination uses it. Never reuse another project's stream or property.
-2. If missing, an Analytics account editor can use Admin → Create → Property in the authorized account. Choose standard GA4, name it o3Chords, select reporting time zone and currency, complete the business details and choose web traffic. If only the first-time Start measuring screen appears, ask the administrator for access to an existing Analytics account or a dedicated stream. Do not proceed with account creation without authorization.
-3. Admin → Data collection and modification → Data streams → Add stream → Web. Choose HTTPS, enter o3chords.com and name it o3Chords. Turn off enhanced measurement, including history page views. Create the stream. For an existing stream check the same settings. Leave Google signals, user-provided data collection and ads links off. Disable granular location/device collection and ads personalization for all regions. Use the shortest available event retention. Do not install another tag.
-4. Open that web stream and copy its public **Measurement ID** beginning with G-. Only that string is needed. Set measurementId in counts.js by reviewed change after checking the privacy notice. No numeric property ID, password or secret. Local and preview origins stay disabled.
-5. After deployment, verify Network with a fresh profile. Before Allow and after Decline there should be no analytics traffic. After Allow check one page_view, sanitized location and referrer, then the relevant demo event in Realtime. Verify withdrawal removes the frame and GA cookies. An in-flight request cannot be recalled.
+1. Open https://o3chords.com/ in a fresh browser profile with Network recording. Before Allow and after Decline, reload and check for zero requests to gtag/js and Analytics collect endpoints. Check that no _ga cookies appear.
+2. Accept explicitly. Check one gtag/js load and one page_view per document. Verify the collect destination tid is G-WYL4QTXFE0 and that the page and referral fields contain no query strings or fragments.
+3. Use each demo twice on its page and confirm one matching demo event per document in Network. In Analytics select o3Chords → Reports → Realtime and verify the page and event names. This live check will contribute to production counts.
+4. Decline again. Confirm the analytics frame and cookies disappear and no further measurement occurs on interaction or reload. Previously sent events cannot be recalled.
 
 ## Reports
 

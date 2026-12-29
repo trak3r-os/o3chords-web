@@ -1,6 +1,6 @@
-// Empty until the dedicated collector has been provisioned and reviewed.
+// Dedicated o3Chords Web stream. Load gtag only after explicit consent.
 (() => {
-  const measurementId = '';
+  const measurementId = 'G-WYL4QTXFE0';
   const page = document.currentScript.dataset.page;
   const key = 'o3.ga4.v1';
   const sent = new Set();
