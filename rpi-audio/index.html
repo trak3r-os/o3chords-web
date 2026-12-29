@@ -203,7 +203,8 @@ figcaption { margin-top:12px; color:var(--quiet); font-size:15px; line-height:1.
  .places ul { gap:26px 16px; } .places span { font-size:16px; line-height:1.4; display:block; }
 }
 @media (prefers-reduced-motion:reduce) { .rig path.flow { animation:none; } }
-</style></head><body>
+</style><script defer src="/counts.js" data-page="/rpi-audio/"></script>
+</head><body>
 <nav class="family" style="--mark:#f0446f" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li>
 <li><a href="../o3chords/">o3Chords</a></li>
 <li><a href="../rpi-audio/" aria-current="true">rpi-audio</a></li>
@@ -400,6 +401,7 @@ function act(event) {
 
 function touch(event) {
   if (!graph) return;
+  document.dispatchEvent(new Event("o3-demo-used"));
   stop();
   const note = act(event) ? graph.nodes[at][CW] === LIVE ? "The box would now stop. Touch any control to go on." : hint
     : "The demo stops here. The box itself goes on: the guide says what comes next.";
@@ -412,6 +414,7 @@ function stop() {
 }
 
 function play(button, silent, steps) {
+  document.dispatchEvent(new Event("o3-demo-used"));
   stop();
   button.ariaPressed = "true";
   reset(silent);
@@ -491,6 +494,7 @@ Promise.all([unpack("bitmaps"), unpack("moments")]).then(([pixels, rest]) => {
                   Object.assign(document.createElement("span"), {textContent: says}));
     button.onclick = () => {
       stop(); reset(false); show(node);
+      document.dispatchEvent(new Event("o3-demo-used"));
       $("note").textContent = hint;
       $("panel").scrollIntoView({block: "center"});
       knob.focus({preventScroll: true});
