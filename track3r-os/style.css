@@ -1,0 +1,34 @@
+/* track3r-os: the colours and the bitmap font of its own screens. The page follows its three themes. */
+@font-face{font-family:"T3 Pixel";src:url(../works/fonts/t3pixel.woff2) format("woff2");font-display:swap}
+:root{--bg:#aab2c6;--ink:#0a0e1a;--soft:#2f384f;--rule:#7f89a3;--panel:#0a0e1a;--own:#1f56d6;--on:#fff;--mark:#ff8a00;--lit:#b9c0d1;--head:"T3 Pixel";--h-weight:400;--h-track:-.05em;--h-lead:1.02;--r:0px;--hero:#0a0e1a;--hero-ink:#fff;--bar:#1f56d6;--bar-ink:#fff}
+[data-look=black]{--bg:#0c0d10;--ink:#eceff4;--soft:#a3abba;--rule:#3a404d;--panel:#1b1e26;--own:#eceff4;--on:#0c0d10;--lit:#14161b;--hero:#000;--bar:#e8ebf0;--bar-ink:#0c0d10;color-scheme:dark}
+[data-look=white]{--bg:#fff;--ink:#101318;--soft:#545c6b;--rule:#c3c8d2;--panel:#eef0f4;--lit:#eef0f4;--own:#101318;--on:#fff;--hero:#e4e7ed;--hero-ink:#101318;--bar:#101318;--bar-ink:#fff}
+h1{font-size:clamp(44px,4.6vw,68px)}h2{font-size:clamp(32px,3.6vw,48px)}
+/* focus rings in a colour that shows: the buttons' own text colour is white on a light page */
+:root{--focus:var(--ink)}.hero{--focus:var(--hero-ink)}.code,.player{--focus:#fff}[data-look=white] .code{--focus:var(--ink)}
+/* a heading is the row that plays: a bar across the page, as on the Pattern screen */
+main>section:not(.hero) h2{position:relative;color:var(--bar-ink);padding:.16em 0 .2em;isolation:isolate}
+main>section:not(.hero) h2::before{content:"";position:absolute;inset:0 -100vw;background:var(--bar);z-index:-1}
+.lit{background:var(--lit);overflow-x:clip}
+.name{font-size:28px}
+.top{background:var(--bg);border-bottom:2px solid var(--ink)}
+.hero{background:var(--hero);color:var(--hero-ink);--soft:currentColor}
+main>.hero{padding-block:clamp(36px,4.4vw,68px) clamp(44px,5vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{margin-top:22px}.hero .go{margin-top:28px}
+.screen{border:10px solid;border-color:#d5dae6 #6d7690 #6d7690 #d5dae6;background:#aab2c6;padding:6px}
+.screen img{width:100%}
+.themes{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:14px;font-size:16px}
+.themes [role=group]{display:flex}
+.themes button{min-height:44px;padding:0 16px;border:1px solid currentColor;background:none;margin-left:-1px;font-weight:500}
+.themes button[aria-pressed=true]{background:var(--mark);color:#0a0e1a;border-color:var(--mark)}
+.hero kbd,.foot kbd{background:#d5dae6;color:#0a0e1a;box-shadow:inset 0 -2px #8d96ad}
+kbd{background:#d5dae6;color:#0a0e1a;box-shadow:inset 0 -2px #8d96ad;border-radius:0}
+.rest{margin-top:clamp(26px,3vw,40px)}.after{margin-top:22px}
+.two>h2{grid-column:1/-1}.two .lead{color:var(--soft)}.two .code{margin-top:0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:start}
+#build .note{margin-top:36px}
+.code pre{color:#e9edf6}[data-look=white] .code pre{color:var(--ink)}
+.code button{color:var(--ink)}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+/* hard pixels only on dense screens: at 1x the pictures are shown smaller than they are and letters lose strokes */
+@media(max-resolution:1.4dppx){.pixel{image-rendering:auto}}

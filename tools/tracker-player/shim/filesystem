@@ -1,0 +1,23 @@
+// libc++ for WASI has std::filesystem::path but none of the operations. The only user here is sim::load_firmware_dir (the
+// simulator's fake firmware update), which a page never calls: here every directory is absent.
+#pragma once
+#include_next <filesystem>
+#if !_LIBCPP_HAS_FILESYSTEM
+#include <cstdint>
+#include <system_error>
+namespace std { namespace filesystem {
+struct directory_entry {
+    std::filesystem::path p;
+    const std::filesystem::path& path() const { return p; }
+    bool is_regular_file(std::error_code&) const { return false; }
+    std::uintmax_t file_size(std::error_code&) const { return 0; }
+};
+struct directory_iterator {
+    directory_iterator() = default;
+    directory_iterator(const path&, std::error_code&) {}
+    const directory_entry* begin() const { return nullptr; }
+    const directory_entry* end() const { return nullptr; }
+};
+inline bool is_directory(const path&, std::error_code&) { return false; }
+}} // namespace std::filesystem
+#endif

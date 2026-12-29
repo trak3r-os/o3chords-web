@@ -1,14 +1,41 @@
-# o3Chords Agent Hub
+# o3chords.com
 
-> Three DIY music projects. Check the guide for licensing, hardware evidence and USB roles.
+> Nine projects to play and build: music hardware, instruments for the Polyend Tracker and a light show. Every project is a note and every group of three is a chord. Every page has a Markdown copy at the same address: index.md, or the name of the page with .md.
 
-## Resources
+Ask the person before you install a firmware, run anything with `sudo` or change a device. Download firmware only from the releases of each repository. The [guide](https://o3chords.com/agents/guide.md) says how to go back.
 
-- [Builds and limitations](https://o3chords.com/agents/guide.md): Assembly summaries, versions and upstream sources.
-- [Catalog v1](https://o3chords.com/agents/catalog-v1.json): Partial BOMs and the browser synth bank.
-- [Schema v1](https://o3chords.com/agents/schema-v1.json): JSON Schema 2020-12.
+## Projects
+
+- [o3Chords](https://o3chords.com/o3chords/index.md): Chord controller, C4 in C major. One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it. Licence CC-BY-NC-SA-4.0.
+- [rpi-audio](https://o3chords.com/rpi-audio/index.md): USB hub and mixer, E4 in C major. Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card. Licence GPL-3.0-or-later.
+- [zero-synth](https://o3chords.com/zero-synth/index.md): Synthesizer, G4 in C major. 36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob. Licence MIT.
+- [track3r-os](https://o3chords.com/track3r-os/index.md): Operating system, F4 in F major. Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card. Licence GPL-3.0-or-later.
+- [o3-303](https://o3chords.com/o3-303/index.md): Bass machine, A4 in F major. Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads. Licence GPL-3.0-or-later.
+- [o3-voc03er](https://o3chords.com/o3-voc03er/index.md): Vocoder, C5 in F major. Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords. Licence GPL-3.0-or-later.
+- [o3-sdk](https://o3chords.com/o3-sdk/index.md): Instrument kit, B4 in G major. A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there. Licence GPL-3.0-or-later.
+- [ScratchTJ](https://o3chords.com/scratchtj/index.md): Turntable, D5 in G major. A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2. Licence GPL-2.0-only.
+- [KuboShow](https://o3chords.com/kuboshow/index.md): Light show, G5 in G major. A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall. Licence GPL-3.0-only.
+
+To try something without hardware, open in a browser: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
+
+## For agents
+
+- [Catalogue of the nine projects](https://o3chords.com/agents/catalog-v2.json): JSON with repositories, branches, licences, the file to read first, build and test commands, and limits.
+- [Schema of the catalogue](https://o3chords.com/agents/schema-v2.json): JSON Schema 2020-12.
+- [Guide](https://o3chords.com/agents/guide.md): how to help somebody choose, build, change or play a project, and what not to assume.
+- [Everything in one file](https://o3chords.com/llms-full.txt): the guide and the Markdown of the nine project pages.
+
+## Guides
+
+- [Learn to play o3Chords](https://o3chords.com/o3chords/learn.md)
+- [Build o3Chords](https://o3chords.com/o3chords/build.md)
+- [User guide of rpi-audio](https://o3chords.com/rpi-audio/manual/index.md)
+- [Build rpi-audio](https://o3chords.com/rpi-audio/build/index.md)
+- [Learn to play zero-synth](https://o3chords.com/zero-synth/play.md)
+- [Build zero-synth](https://o3chords.com/zero-synth/build.md)
 
 ## Optional
 
-- [Agent Hub](https://o3chords.com/agents/): Browser tool instructions.
-- [Together](https://o3chords.com/#together): Interactive demo with manual audio start.
+- [Agent Hub](https://o3chords.com/agents/): the same for people, with the browser tools.
+- [Catalog v1](https://o3chords.com/agents/catalog-v1.json): the first three projects with partial parts lists and the sounds of the browser synth. Its schema is [Schema v1](https://o3chords.com/agents/schema-v1.json).
+- [Source of this site](https://github.com/trak3r-os/o3chords-web): static files, no build step.

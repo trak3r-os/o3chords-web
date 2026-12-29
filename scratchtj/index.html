@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScratchTJ: a scratch turntable you can print</title>
+<meta name="description" content="A portable digital scratch instrument to build yourself: Raspberry Pi 2, a hard disk platter with a magnetic sensor, a real scratch fader and a 3D-printed case. Try it in the browser.">
+<meta name="theme-color" content="#0c5f4d">
+<link rel="canonical" href="https://o3chords.com/scratchtj/">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
+<meta property="og:title" content="ScratchTJ: a scratch turntable you can print">
+<meta property="og:description" content="A portable digital scratch instrument to build yourself: Raspberry Pi 2, a hard disk platter with a magnetic sensor, a real scratch fader and a 3D-printed case. Try it in the browser.">
+<meta property="og:image" content="https://o3chords.com/scratchtj/social.jpg">
+<meta property="og:image:alt" content="ScratchTJ, a small black turntable with a metal platter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../family.css?v=2">
+<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../works/works.js"></script>
+<script defer src="deck/deck.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScratchTJ","description":"A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2.","url":"https://o3chords.com/scratchtj/","image":"https://o3chords.com/scratchtj/social.jpg","license":"https://spdx.org/licenses/GPL-2.0-only.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/scratchTJ","applicationCategory":"MultimediaApplication","operatingSystem":"Raspberry Pi 2","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script><!-- /data -->
+<script defer src="/counts.js" data-page="/scratchtj/"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="../o3chords/"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="./" aria-current="true"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<header class="top"><div class="wrap"><a class="name" href="./">ScratchTJ</a>
+<nav aria-label="ScratchTJ"><a href="#film">Watch</a><a href="#how">How it works</a><a href="#case">The case</a><a href="#parts">Parts</a><a href="#build">Build</a><a href="https://github.com/trak3r-os/scratchTJ">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<div class="say"><h1>A scratch turntable you can print</h1>
+<p class="lead">ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and
+sounds, no laptop.</p>
+<p class="go"><a class="btn" href="#build">Build one</a><a class="more" href="#film">See the real one</a></p></div>
+<div class="play"><div class="deck" role="group" aria-label="A ScratchTJ you can play">
+<div class="step"></div>
+<button class="btn" id="power"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Switch it on</span></button>
+<div class="buttons"><button data-beat aria-pressed="true"><i style="--c:#e0322a"></i>Beat</button><button data-cue="2"><i style="--c:#23a055"></i>Yeah</button><button data-cue="1"><i style="--c:#f2c21b"></i>Ahh</button><button data-cue="0"><i style="--c:#2f7fe0"></i>Fresh</button></div>
+<div class="board"><span class="knob"></span><span class="key"></span><canvas width="240" height="240" aria-hidden="true"></canvas></div>
+<div class="platter" tabindex="0" role="slider" aria-label="Platter: drag it, or use the arrow keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="The record"><div class="metal"></div><div class="disc"><i></i></div><div class="cap"></div></div>
+<div class="fader" tabindex="0" role="slider" aria-label="Fader: left cuts the record" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div></div>
+<div class="under"><p><span class="fine-pointer">Drag the platter. Hold <kbd>X</kbd> to cut the sound.</span><span class="touch">One finger on the platter, another on the fader.</span></p>
+<p class="go"><button class="btn quiet" id="show" aria-pressed="false" disabled>Show me</button><button class="btn quiet" id="off" disabled>Switch off</button></p></div></div></div></section>
+<section class="film" id="film" tabindex="-1"><div class="wrap"><h2>The real one, under real hands</h2>
+<div class="player" data-video="dSP_wy3YE4I" data-title="Scratching, with two extra buttons"><img src="img/film.webp" width="1280" height="720" alt="ScratchTJ on a table while somebody scratches" loading="lazy">
+<a class="start" href="https://www.youtube.com/watch?v=dSP_wy3YE4I"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the demo</span></a></div>
+<ol class="clips">
+<li><button data-video="dSP_wy3YE4I" aria-current="true"><b>Scratching, with two extra buttons</b><span>5:39</span></button></li>
+<li><button data-video="LH9r2fsUk-c"><b>Scratch demo</b><span>2:56</span></button></li>
+<li><button data-video="6zyM5B6j0_E"><b>Randomize</b><span>3:00</span></button></li>
+<li><button data-video="rufXcn8hjYE"><b>Demo scratching</b><span>0:48</span></button></li>
+<li><button data-video="ob8X8q4Xurs"><b>Build tests</b><span>0:46</span></button></li>
+<li><button data-video="jpz3jol8UZQ"><b>A tour of the menus</b><span>1:01</span></button></li>
+<li><button data-video="uF4GSIXVzZU"><b>The Config menu</b><span>1:13</span></button></li>
+</ol>
+<p class="fine">These are the prototypes, from before the printed case below. The videos load from YouTube when you play one.</p></div></section>
+
+<section id="how" class="mat"><div class="wrap"><h2>How it works</h2>
+<ol class="path">
+<li><b>Your hand</b><p>The platter knows when you touch it, through its own bearing.</p></li>
+<li><b>A magnet</b><p>It turns over a sensor with 16,384 steps a turn. Nothing rubs, so nothing wears.</p></li>
+<li><b>The Pi</b><p>xwax, a DJ engine, moves the sound exactly as the platter moves. Let go and it slips back to speed.</p></li>
+<li><b>The fader</b><p>An Innofader Mini Pro with a hall sensor. It cuts sharp, or follows a curve you set.</p></li>
+<li><b>The sound card</b><p>Beat and scratch come out together, and it records what you plug in.</p></li>
+</ol></div></section>
+
+<section id="case"><div class="wrap"><h2>Nine printed parts, no supports</h2>
+<p class="lead">168 × 168 mm, so it fits a small printer. The parts screw together with M2 and M3 screws, and the model is open: change a number and print it again.</p>
+<figure class="apart"><div><img src="img/exploded.webp" width="1500" height="1150" alt="ScratchTJ taken apart: the tray, the two decks, the parts of the platter axle and the boards, each one floating over its place" loading="lazy"><span aria-hidden="true"><i style="left:29.0%;top:80.0%">1</i><i style="left:39.0%;top:40.0%">2</i><i style="left:18.5%;top:28.5%">3</i><i style="left:7.0%;top:72.0%">4</i><i style="left:47.0%;top:23.6%">5</i><i style="left:60.6%;top:28.5%">6</i><i style="left:49.5%;top:33.1%">7</i><i style="left:49.5%;top:12.2%">8</i><i style="left:60.4%;top:54.9%">9</i></span></div>
+<figcaption><b>The numbers are those of the files to print</b><ol>
+<li>Tray</li>
+<li>High deck</li>
+<li>Low deck</li>
+<li>Display carrier</li>
+<li>Platter hub</li>
+<li>Hub spacer</li>
+<li>Bearing retainer</li>
+<li>Platter cap</li>
+<li>Bearing collar</li>
+</ol></figcaption></figure>
+<div class="photos"><img src="img/top.webp" width="900" height="1200" alt="The prototype from above: platter, fader, screen, knob and four coloured buttons" loading="lazy"><img src="img/wiring.webp" width="1200" height="900" alt="The inside: the Raspberry Pi with its sound card, the wires and the axle of the platter" loading="lazy"><img src="img/arduino.webp" width="1200" height="900" alt="The Arduino Nano that reads the fader, the touch and the buttons" loading="lazy"></div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/scratchTJ/tree/main/enclosure/stl">The nine STL files</a><a class="more" href="https://github.com/trak3r-os/scratchTJ/blob/main/enclosure/README.md">Print settings, screws and order</a></p></div></section>
+
+<section id="parts" class="mat"><div class="wrap"><h2>What you need</h2>
+<table class="sheet stack"><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row">Raspberry Pi 2 Model B</th><td>Runs the sound, the menus and the screen</td></tr>
+<tr><th scope="row">AudioInjector Stereo card</th><td>Sound out to RCA and headphones, line in for recording</td></tr>
+<tr><th scope="row">Arduino Nano</th><td>Reads the fader, the touch and the buttons</td></tr>
+<tr><th scope="row">MT6701 sensor and a 4 mm magnet</th><td>Measure the angle of the platter</td></tr>
+<tr><th scope="row">Innofader Mini Pro</th><td>The scratch fader</td></tr>
+<tr><th scope="row">Platter of a 3.5″ hard disk</th><td>What you scratch, 95 mm across</td></tr>
+<tr><th scope="row">626ZZ bearing, M6 bolt and nut</th><td>The axle</td></tr>
+<tr><th scope="row">1.54″ ST7789 screen with a knob</th><td>Waveform, files and settings</td></tr>
+<tr><th scope="row">Four push buttons</th><td>Cue points, pitch, volume, change of file</td></tr>
+</tbody></table>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md">The full list, with sizes and wiring</a></p></div></section>
+
+<section id="build" tabindex="-1"><div class="wrap"><h2>Build it</h2>
+<ol class="steps">
+<li><div><p><b>Print the case.</b> Nine files, ready in print orientation.</p></div></li>
+<li><div><p><b>Wire it</b> with the <a href="https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md#wiring">pin tables</a>.</p><p>Jumper wires, one resistor and a thin wire for the touch.</p></div></li>
+<li><div><p><b>Flash the Arduino</b> with <code>arduino_nano.ino</code>.</p></div></li>
+<li><div><p><b>Set up the Pi and compile.</b> The <a href="https://github.com/trak3r-os/scratchTJ/blob/main/docs/INSTALLATION.md">installation guide</a> goes line by line.</p></div></li>
+<li><div><p><b>Add your music.</b> Beats go in <code>~/beats</code>, scratch sounds in <code>~/samples</code>.</p><p>By USB stick, or over the network.</p></div></li>
+</ol>
+<div class="code"><pre><code>git clone https://github.com/trak3r-os/scratchTJ.git ~/ScratchTJ
+cd ~/ScratchTJ/software
+make -j4
+sudo LC_ALL=en_GB.utf8 nice -n -19 ./xwax</code></pre></div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/scratchTJ/blob/main/docs/USAGE.md">How to play it</a><a class="more" href="https://github.com/trak3r-os/scratchTJ/blob/main/docs/SETTINGS.md">Every setting, explained</a></p>
+<p class="note">ScratchTJ is a fork of <a href="https://github.com/rasteri/SC1000">SC1000</a> by the_rasteri and is built on <a href="http://www.xwax.co.uk/">xwax</a> by Mark Hills. GPL-2.0. The deck on this page is a model for the browser: its platter follows the same idea, not the same code.</p></div></section>
+</main>
+<!-- foot --><footer class="foot"><div class="wrap">
+<div class="own"><b>ScratchTJ</b><p>The D of o3chords.com. With o3-sdk and KuboShow it makes G major.</p>
+<p><a href="https://github.com/trak3r-os/scratchTJ">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<nav aria-label="C major"><h2>C major</h2><ul><li><a href="../o3chords/">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="F major"><h2>F major</h2><ul><li><a href="../track3r-os/">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="G major"><h2>G major</h2><ul><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="./">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
+<nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
+<p class="fine">Licence of ScratchTJ: GPL-2.0-only. <a href="../works/fonts/LICENSES.txt">Typefaces</a>. This is a community project.</p>
+</div></footer><!-- /foot -->
+</body>
+</html>

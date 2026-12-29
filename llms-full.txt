@@ -1,0 +1,1596 @@
+# o3chords.com
+
+> Nine projects to play and build: music hardware, instruments for the Polyend Tracker and a light show. Every project is a note and every group of three is a chord. Every page has a Markdown copy at the same address: index.md, or the name of the page with .md.
+
+Ask the person before you install a firmware, run anything with `sudo` or change a device. Download firmware only from the releases of each repository. The [guide](https://o3chords.com/agents/guide.md) says how to go back.
+
+## Projects
+
+- [o3Chords](https://o3chords.com/o3chords/index.md): Chord controller, C4 in C major. One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it. Licence CC-BY-NC-SA-4.0.
+- [rpi-audio](https://o3chords.com/rpi-audio/index.md): USB hub and mixer, E4 in C major. Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card. Licence GPL-3.0-or-later.
+- [zero-synth](https://o3chords.com/zero-synth/index.md): Synthesizer, G4 in C major. 36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob. Licence MIT.
+- [track3r-os](https://o3chords.com/track3r-os/index.md): Operating system, F4 in F major. Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card. Licence GPL-3.0-or-later.
+- [o3-303](https://o3chords.com/o3-303/index.md): Bass machine, A4 in F major. Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads. Licence GPL-3.0-or-later.
+- [o3-voc03er](https://o3chords.com/o3-voc03er/index.md): Vocoder, C5 in F major. Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords. Licence GPL-3.0-or-later.
+- [o3-sdk](https://o3chords.com/o3-sdk/index.md): Instrument kit, B4 in G major. A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there. Licence GPL-3.0-or-later.
+- [ScratchTJ](https://o3chords.com/scratchtj/index.md): Turntable, D5 in G major. A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2. Licence GPL-2.0-only.
+- [KuboShow](https://o3chords.com/kuboshow/index.md): Light show, G5 in G major. A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall. Licence GPL-3.0-only.
+
+To try something without hardware, open in a browser: [o3Chords](https://o3chords.com/o3chords/#play), [rpi-audio](https://o3chords.com/rpi-audio/), [zero-synth](https://o3chords.com/zero-synth/), [o3-303](https://o3chords.com/o3-303/), [o3-voc03er](https://o3chords.com/o3-voc03er/), [ScratchTJ](https://o3chords.com/scratchtj/). The guide also has the simulators that run on a computer.
+
+## For agents
+
+- [Catalogue of the nine projects](https://o3chords.com/agents/catalog-v2.json): JSON with repositories, branches, licences, the file to read first, build and test commands, and limits.
+- [Schema of the catalogue](https://o3chords.com/agents/schema-v2.json): JSON Schema 2020-12.
+- [Guide](https://o3chords.com/agents/guide.md): how to help somebody choose, build, change or play a project, and what not to assume.
+- [Everything in one file](https://o3chords.com/llms-full.txt): the guide and the Markdown of the nine project pages.
+
+## Guides
+
+- [Learn to play o3Chords](https://o3chords.com/o3chords/learn.md)
+- [Build o3Chords](https://o3chords.com/o3chords/build.md)
+- [User guide of rpi-audio](https://o3chords.com/rpi-audio/manual/index.md)
+- [Build rpi-audio](https://o3chords.com/rpi-audio/build/index.md)
+- [Learn to play zero-synth](https://o3chords.com/zero-synth/play.md)
+- [Build zero-synth](https://o3chords.com/zero-synth/build.md)
+
+## Optional
+
+- [Agent Hub](https://o3chords.com/agents/): the same for people, with the browser tools.
+- [Catalog v1](https://o3chords.com/agents/catalog-v1.json): the first three projects with partial parts lists and the sounds of the browser synth. Its schema is [Schema v1](https://o3chords.com/agents/schema-v1.json).
+- [Source of this site](https://github.com/trak3r-os/o3chords-web): static files, no build step.
+
+---
+
+# Guide for agents
+
+o3chords.com is the home of nine music and light projects by [trak3r-os](https://github.com/trak3r-os). Every project is a note and every group of three is a chord.
+
+| Chord | Projects | What they share |
+| --- | --- | --- |
+| C major | o3Chords (C), rpi-audio (E), zero-synth (G) | Three devices to build that work as one: controller, hub, synthesizer |
+| F major | track3r-os (F), o3-303 (A), o3-voc03er (C) | Three programs for the same Polyend Tracker |
+| G major | o3-sdk (B), ScratchTJ (D), KuboShow (G) | A kit for new instruments, a printed turntable, a light show |
+
+Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema](https://o3chords.com/agents/schema-v2.json)). For each project it has the repository and branch, the licence, the parts, the documents, the commands and `caveats`. `build` and `test` fetch, compile and check: they change no device. `install` changes a device or a system (flashing, `sudo`, packages, reboot): run it only when its owner asks. `run` starts the program. Read the Markdown copy of a page (`markdown`) before you scrape its HTML.
+
+## Which one to suggest
+
+- No hardware: o3-303, o3-voc03er, ScratchTJ, o3Chords and zero-synth can be played in the browser (`play_in_browser`), and rpi-audio shows the panel of its box there. track3r-os and o3-sdk have a simulator and KuboShow has `--simulate`: those three run on a computer from the repository.
+- A Polyend Tracker: track3r-os to keep making songs, o3-303 for bass lines, o3-voc03er for voices, o3-sdk to write a new one. They are whole firmwares: the unit runs one at a time, and its owner chooses it from the card.
+- A Raspberry Pi: Zero v1.3 for zero-synth, Pi 2 for ScratchTJ, Pi 4 for KuboShow, Pi 5 or 4 for rpi-audio.
+- An ESP32-S3: o3Chords.
+- Three things that go together: o3Chords plays, zero-synth sounds, rpi-audio connects them and gives the sound to a computer.
+
+## Installing on a Polyend Tracker, and going back
+
+It is the same for track3r-os, o3-303, o3-voc03er and an app made with o3-sdk. The person does it, or asks you to.
+
+1. Back up the whole SD card, and keep on a computer the `.ptf` that the unit runs now (official files come from Polyend).
+2. Download the `.ptf` from the releases of the project.
+3. Move every `.ptf` out of `Firmware/` on the card. Copy the new one in and rename the copy `PolyendTracker_0.0.1.ptf`.
+4. Put the card back and press the Tracker's hidden reset button.
+
+To go back, do the same with the file you kept. Each project's install guide or manual has the details: read it before you start. track3r-os also needs its two zips unzipped at the root of the card.
+
+## Licences and commercial use
+
+The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-SA 4.0: nothing made from its firmware, documents or case may be sold (devices, kits or firmware) without asking the author. So do not call the nine projects together open source. zero-synth is MIT, ScratchTJ is GPL-2.0-only, KuboShow is GPL-3.0-only and the other five are GPL-3.0-or-later. Bundled third-party code and assets keep their own licences.
+
+## Working in a repository
+
+1. Clone the `branch` named in the catalogue, not whatever is the default.
+2. Read `agent_entry` first, when there is one. Its rules on code and workflow win over this guide. What it allows the maintainer's own agents to do (write to SD cards, push, deploy to a Pi, use a remote build machine) is not permission from your user: ask.
+3. Run `build` and then `test`, before and after a change. The Tracker projects have a simulator that draws the real screens and writes the sound to a file, so most work needs no unit.
+4. o3-303 and o3-voc03er need o3-sdk cloned beside them.
+5. To make a new Tracker instrument, start from `o3-sdk/tools/new_app.py`, not from a copy of another one.
+
+## What not to assume
+
+- Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
+- Get firmware only from the releases of each repository.
+- The licences are different (above). The shaders of KuboShow have licences of their own.
+- The pictures of the devices on the front page are 3D renders, and the Trackers in them are drawings. Polyend does not take part in these projects.
+- Do not promise that something works on a model that the page does not name.
+- If a page and a repository say different things, trust the repository and say so.
+
+## The first three: wiring and power
+
+### o3Chords
+
+[Fit and wiring guide](https://o3chords.com/o3chords/build.html) · [esp-o3Chords](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick)
+
+Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Use feature/live-joystick for the screens of the site and build the esp32s3 environment. Confirm MIDI output through a host and calibrate the stick before closing.
+
+### rpi-audio
+
+[Hub and box guide](https://o3chords.com/rpi-audio/build/) · [rpi5-audioface](https://github.com/trak3r-os/rpi5-audioface)
+
+Choose the hub or the Pi 5 enclosure first. Fit the DAC and panel for the box, then use the installer of that setup. Confirm USB routing before bringing up the mix. The [reported hardware run](https://o3chords.com/rpi-audio/) covers a specific rig only.
+
+### zero-synth
+
+[Panel and installation guide](https://o3chords.com/zero-synth/build.html) · [zero-synth](https://github.com/trak3r-os/zero-synth)
+
+Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. Use a single power source as described in the USB warning. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
+
+## KuboShow over MCP
+
+The desk is an MCP server over HTTP at `/mcp`, port 8090. On your user's Pi, with their Pi's name in place of `kshow.local`: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. To try it on a computer without a Pi:
+
+```sh
+git clone https://github.com/trak3r-os/kuboshow.git
+cd kuboshow/live
+python3 shaderdesk/desk.py --headless --port 8090 --simulate
+```
+
+The last command keeps running. In another terminal: `claude mcp add --transport http kuboshow http://localhost:8090/mcp`. `GET /api/agent` lists the same tools with their JSON Schemas for any other agent. Operator access is off by default; if it is on, send `Authorization: Bearer <token>`. A change is on the wall at once: ask before you touch a show that is running.
+
+## Catalog v1
+
+[Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on the front page.
+
+## Optional browser tools
+
+Visit [Together](https://o3chords.com/#together) and enable tools in the footer if offered. Use explore_catalog, engine_presets and build_plan for lookup. After manual audio start, inspect demo_state and use select_sound with a matching engine and preset from choices. Release keys first. stop_demo sends panic. No hardware control. Untick to revoke.
+
+---
+
+<!-- Copy of https://o3chords.com/o3chords/ for agents. Made by tools/pages.py. -->
+
+# o3Chords — A pocket MIDI chord instrument
+
+MIDI instrument / ESP32-S3
+
+> o3Chords: One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.
+
+- Repository: https://github.com/trak3r-os/esp-o3Chords (branch `feature/live-joystick`)
+- Licence: CC-BY-NC-SA-4.0
+- Needs: ESP32-S3 DevKitC-1; 4x4 keypad; joystick; module with 1.3 inch OLED (SH1106), encoder and two buttons; USB-C data cable; printed case; PlatformIO to build
+- Read first in the repository: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md
+- Build guide: https://o3chords.com/o3chords/build.html
+- Learn to play it: https://o3chords.com/o3chords/learn.html
+- README: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/README.md
+- Manual: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md
+- Before the first flash: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/hardware-checklist.md
+- Note: It makes no sound by itself: it sends MIDI.
+- Note: The joystick screens live in the branch feature/live-joystick; main and its manual are older.
+- Note: CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.
+- Note: Before you flash a board that already works, back up its flash: see Before the first flash.
+
+# o3Chords
+
+One finger, one chord. Push the stick to bend it, pulse it or let it solo. A pocket MIDI controller you can build yourself.
+
+[Play the demo](https://o3chords.com/o3chords/#play) [Watch video · 0:58](https://o3chords.com/o3chords/#video)
+
+o3 RADIO / 01 — 03**Boardwalk 84**
+
+0:00 / 0:18
+
+One take / 58 seconds
+
+## One chord, four ways.
+
+Keys 1 to 6 play the changes. Then the stick morphs a chord, plays it in rhythm, solos over it and strums it like a harp.
+
+The firmware played every chord, rhythm and solo note in its simulator and drew every screen. Bass and percussion were added. The controller sends MIDI to your own sounds.
+
+[Play it yourself →](https://o3chords.com/o3chords/#play) [Watch the assembly →](https://o3chords.com/o3chords/build.html#assembly-film)
+
+Download the film
+
+[Landscape MP4 10.7 MB](https://o3chords.com/media/o3Chords-Jam.mp4) [Portrait MP4 10.8 MB](https://o3chords.com/media/o3Chords-Jam-Vertical.mp4) [Cover image 123 KB](https://o3chords.com/media/jam-cover.jpg)
+
+[Picture: Controller with the screen, knob and joystick on the left and the keypad on the right]
+
+3D render / 169 × 120 mm
+
+01 / The instrument
+
+## From key to MIDI
+
+Connect a USB-C data cable or pair o3Chords over Bluetooth MIDI. In your DAW, choose o3Chords as the input and load a piano on channel 1. That instrument makes the sound.
+
+01 Pick a chord
+
+The 4 × 4 matrix reads a key. The engine looks up its root and quality in the active scale. In the default C major setting, 2 plays D minor, 5 plays G and 1 lands on C. A/B move by semitones and C/D shift octaves.
+
+02 Arrange the voices
+
+The engine arranges notes by voicing and inversion. With Smooth, keys 1–4–5–1 can play C E G → C F A → B D G → C E G. Listen to how little the top voice moves.
+
+03 Time the notes
+
+Style and Trigger decide when each voice starts and stops. The scheduler sends Note On and Note Off over USB and BLE together. Disable one input in your DAW if both routes feed the same instrument.
+
+04 Push the stick
+
+The other hand adds the music on top. Solo improvises a melody over your chord, Morph turns C into Cmaj7 or Csus4 while it sounds, and Pulse plays it in one of eight rhythms. Nine more presets wait under the 0 key.
+
+[Explore the controls →](https://o3chords.com/o3chords/learn.html#controls) [Take the OLED tour →](https://o3chords.com/o3chords/learn.html#screens)
+
+02 / Interactive demo
+
+## Play the chords
+
+Pick one of the 22 Scale settings. Click, tap or press 1–7. Turn on Beat for bass and percussion. Then push the stick: it solos over your chord, morphs it, plays it in rhythm or strums it.
+
+Key Scale / genre Style Inversion —
+
+100 BPM
+
+Solo style
+
+Your browser synthesizes the examples. The solo comes from the firmware’s own improviser, compiled for the web. Beat and the radio tracks are accompaniment for this page. The hardware sends MIDI only.
+
+03 / Field guide
+
+## Playing modes
+
+Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.
+
+**New firmware.** This site describes the new version, with twelve joystick presets. It is on the [feature/live-joystick](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick) branch. The main branch has the previous one, with eight presets and older screens.
+
+[Picture: Play screen with the chord C, its degree I, the notes C E G and a keyboard]
+
+Play
+
+C, E and G make C major, the first degree of the key. The keyboard marks the notes that sound. The bottom bar holds the value on the knob.
+
+[Picture: Twelve preset names in the places of the keys, 120 BPM and a Tap box]
+
+Presets
+
+Hold 0 and press a key to choose what the joystick does. Tap D for the tempo or turn the knob.
+
+[Picture: Solo screen with the melody drawn as a line over an A minor chord]
+
+Solo
+
+Hold a chord and push the stick. The line is the melody that o3Chords improvises, and A5 is the note you hear now.
+
+[Walk through all 21 screens →](https://o3chords.com/o3chords/learn.html#screens)
+
+### Keypad / Chords
+
+Style · Chord / Strum / Arp
+
+Chord strikes the notes together. Roll spaces them by 0–60 ms in Up, Down, Out or In order. Strum plays them one after another and can repeat a Salsa, Bossa, Reggae or Funk rhythm. Arp plays one note at a time in sync with the clock.
+
+Trigger · Shot / Hold / Repeat
+
+Hold follows your finger. Shot plays for Duration even if you release the key. Repeat strikes every Duration while held. Try 250 ms for eighth notes at 120 BPM. Duration spans 20–4000 ms. Velocity spans 1–127 and starts at 90.
+
+Arp · Patterns and swing
+
+Combine quarter, eighth, sixteenth or triplet steps with 1–4 octaves. Up and Down run one way. Up-Down and Down-Up alternate. Up & Down plays the outer notes twice. Random shuffles them.
+
+Swing delays every second step, and 67% gives you triplet swing. It moves the solos of the joystick too. Accent brings out the downbeat, the backbeat or every fourth note. Humanize adds up to 40 ms of variation and starts at 6 ms.
+
+Voicing · Eight spreads
+
+Default plays the chord as written and Close packs it into one octave. Drop2 and Drop3 lower the second or third voice from the top. Open lowers every other note. Shell leaves out the fifth and Rootless makes room for a bass. Guitar spreads notes like strings.
+
+Voice leading · Off / Smooth / Common
+
+Off starts in root position. Smooth finds the nearest inversion. Common also favors keeping shared notes in the same register. Use 8/9 to cycle AUTO, ROOT, 1ST and 2ND. Off skips AUTO. The selected octave bounds the movement.
+
+Scale · 7 modes and 15 genres
+
+Major, Natural Minor, Harmonic Minor, Dorian, Mixolydian, Sus2, Sevenths.
+
+Salsa, Bossa Nova, Bachata, Reggaeton, Jazz, Neo Soul, Gospel, Lofi, Blues, Funk, R&B, Pop, Trap, Motown, Flamenco.
+
+Genres start from the major scale and assign roots and qualities per key. Select Jazz in the demo and play 1–2–3. In C you get Dm7, G7 and Cmaj7. The joystick melodies follow along: Blues brings its own blues scale.
+
+System · USB / Bluetooth / Clock
+
+Hold # for the System menu. Internal clock runs at 20–300 BPM, External follows MIDI clock and transport, and Auto falls back to the internal tempo. USB Device connects to a computer, Host takes a USB keyboard or synth, and Off disables USB. Restart after changing USB. Bluetooth switches at once.
+
+### Joystick / 12 presets
+
+Hold 0 · Pick a preset
+
+The screen shows the twelve presets in the places of the keys. Keep 0 down and press one. Tap 0 to switch between the chord screen and the joystick screen. The stick works on both. A new o3Chords starts on Solo.
+
+Solo · The device improvises
+
+Hold a chord and push. Left is calm, right is busy, up climbs and down falls. The melody uses the notes of your scale, lands on notes of your chord and follows when you change it. Choose Melodic, Blues, Bebop or Flow. Latch it and it plays on by itself.
+
+Morph · Change the held chord
+
+Push up for the seventh, right for a suspension, down to swap major and minor. Notes that both chords share keep ringing. Let go and the written chord comes back. The dial shows the outcome of each direction for the chord you play.
+
+Pulse · Play it in rhythm
+
+Eight rhythms around the dial: quarters, eighths, triplets, sixteenths, an offbeat skank, 3-3-2, dotted eighths and son clave. The push sets the loudness. Latch the rhythm and both hands are free for chords.
+
+Lead / Harp / Bass · Play the notes yourself
+
+Lead climbs and falls through the scale, one note per push. Harp lays up to twelve strings across the stick, tuned to your chord. Sweep to strum them. Bass puts eight notes around the dial, two octaves down.
+
+Colors / Discover / Voicings · Shape what comes next
+
+Colors gives every chord you play the type you choose, from thirteen palettes. Discover sorts the palette for the last chord, from calm at the top to strange at the bottom. Voicings changes the spread, even of the chord you hold.
+
+Drone / Bend / Macro · Add to it
+
+Drone switches a sustained chord on per direction. Push the same way again to end it. Bend moves between the notes of your chord on X and adds vibrato on Y. Match your synth’s bend range, initially 12 semitones. Macro sends CC 1 and CC 11, or the controllers you choose.
+
+Panic · Keys as stick · Defaults
+
+Hold * to silence everything. With Keys as stick, 1–9 become the eight directions around 5. Settings save themselves about a second after a change. In System you can restore the defaults, calibrate the stick or start the USB update mode.
+
+04 / Techniques
+
+## Find the pocket
+
+Pick a drill. Load its settings in the demo and play the numbers at your own pace.
+
+01 Montuno / 1 – 2 – 3 – 2
+
+Salsa in C. Count “one and two and three and four and”. Hit key 1 on one, 2 on the and of two, 3 on three and 2 on the last and. On hardware try Shot at 140 ms.
+
+[Load Salsa ↑](https://o3chords.com/o3chords/#play)
+
+02 Jazz / II – V – I
+
+Play 1 and 2 for two beats each and let 3 ring for four. Hear the seventh of G7 (F) fall to E in Cmaj7. Set Common on the device to hold shared notes.
+
+[Load Jazz ↑](https://o3chords.com/o3chords/#play)
+
+03 Bossa Nova / 1 – 5 – 2 – 3
+
+With Strum, alternate a hit on beat one with another just ahead of three. Try Cmaj7, Fmaj7, Dm7 and G7. On the device shorten Strum time until the notes blend into a single gesture.
+
+[Load Bossa Nova ↑](https://o3chords.com/o3chords/#play)
+
+04 Neo Soul / 1 – 3 – 4 – 1
+
+Listen for the ninth at the end of the Cmaj9 arpeggio. Move through Dm9 and G7 and return home. On hardware mix Up-Down, eighth notes and two octaves with your DAW clock.
+
+[Load Neo Soul ↑](https://o3chords.com/o3chords/#play)
+
+05 Blues solo / 1 – 3 – 5 – 1
+
+Press Play phrase and push the stick to the right. The Blues style answers its own riffs and leaves gaps. Let it breathe: pull back to the left over key 5. On hardware hold 0, press 2 and set Style to Blues.
+
+[Load Blues ↑](https://o3chords.com/o3chords/#play)
+
+06 Pop pulse / 1 – 2 – 3 – 4
+
+Turn on Latch and push down-left for 3-3-2. Now both hands are free: change chords on the first beat only. Push the same way again to stop. On hardware hold 0 and press 5.
+
+[Load Pop ↑](https://o3chords.com/o3chords/#play)
+
+[Picture: Hands playing congas]
+
+[Picture: The control panel up close: screen, knob, BAK and CON buttons]
+
+05 / Printed case / 169 × 120 mm
+
+## Print the case.
+
+The screen, the knob and the BAK and CON buttons are one module. Four screws hold it to the lid from inside, so none show on the front. The joystick sits just below.
+
+**01 Fit test, print it first** [STL](https://o3chords.com/cad/fit_test.stl) [STEP](https://o3chords.com/cad/fit_test.step)
+
+**02 Base with USB-C opening** [STL](https://o3chords.com/cad/base.stl) [STEP](https://o3chords.com/cad/base.step)
+
+**03 Control panel** [STL](https://o3chords.com/cad/controls.stl) [STEP](https://o3chords.com/cad/controls.step)
+
+**04 Keypad panel** [STL](https://o3chords.com/cad/keypad.stl) [STEP](https://o3chords.com/cad/keypad.step)
+
+**05 Button cap, print two** [STL](https://o3chords.com/cad/button.stl) [STEP](https://o3chords.com/cad/button.step)
+
+Before you print
+
+Print the fit test first: it is the part of the lid around the module and uses about 8 g. The picture should sit centred, the knob should turn freely and both buttons should click.
+
+Print both lids face down. Only the shallow recess of the keypad panel needs supports. The base measures 169 × 120 × 56 mm.
+
+Building with a separate 0.96″ OLED, encoder and buttons? [The previous case](https://o3chords.com/o3Chords-studio.zip) is for those.
+
+[Step-by-step assembly →](https://o3chords.com/o3chords/build.html) [Wiring diagram →](https://o3chords.com/o3chords/build.html#wiring)
+
+[Download all · ZIP](https://o3chords.com/o3Chords-case.zip)
+
+06 / Hardware checklist
+
+## Bill of materials.
+
+Parts for one o3Chords. Check the dimensions of each supplier’s example before ordering.
+
+[Assembly guide →](https://o3chords.com/o3chords/build.html) [GPIO map →](https://o3chords.com/o3chords/build.html#wiring) [Flash the firmware →](https://o3chords.com/o3chords/build.html#flash)
+
+1
+
+### ESP32-S3 DevKitC-1
+
+The firmware targets this board. Choose a version with native USB; use its USB port for MIDI.
+
+[Espressif · board & suppliers](https://www.espressif.com/en/dev-board/esp32-s3-devkitc-1-en)
+
+1
+
+### 4×4 matrix keypad
+
+Adafruit PID 3844 — the case is designed around the 69 × 65.5 × 9.7 mm panel-mount footprint.
+
+[Adafruit 3844](https://www.adafruit.com/product/3844) [EU supplier](https://www.makersheet.com/en/negozio/prodotti/4x4-matrix-keypad/)
+
+1
+
+### Analog XY joystick
+
+Two analog outputs, powered at 3.3 V; push switch unused. The case expects a 32 × 24 mm board with holes at 27 × 19 mm. KY-023 variants differ in size; verify before printing.
+
+[Microwire · KY-023 example](https://www.microwire.es/modulo-joystick-analogico-con-boton-ky-023)
+
+1
+
+### OLED screen with rotary encoder
+
+One module with everything on it: a 1.3″ 128×64 screen (SH1106, I²C), an EC11 encoder with push switch and the CON and BAK buttons. Runs on 3.3 V. The board measures 65.2 × 35.1 mm. With the 0.96″ SSD1306 version, [change the display offset](https://o3chords.com/o3chords/build.html#flash).
+
+[Bits & Parts · example](https://www.bitsandparts.nl/en/display-oled-128x160-1.3-inch-i2c-white-with-ec11-rotary-encoder-p1931809)
+
+1
+
+### USB-C data cable
+
+USB data and power, not a charge-only cable. Choose A-to-C or C-to-C to suit the MIDI host.
+
+[Adafruit · A-to-C example](https://www.adafruit.com/product/4474)
+
+As needed
+
+### Wires and screws
+
+21 female jumper wires. For plastic: twelve 3 × 6 mm screws and eight 3 × 10 mm screws. For the keypad: four M3 × 8 mm screws with nuts. Four 10 mm rubber feet.
+
+[Hookup wire](https://www.adafruit.com/product/2517) [Where each one goes](https://o3chords.com/o3chords/build.html#assembly)
+
+1 set
+
+### 3D-printed case
+
+Base, two panels and two button caps, drawn for the parts in this list. Print the fit test first.
+
+[STL + STEP](https://o3chords.com/o3Chords-case.zip) [Before you print](https://o3chords.com/o3chords/#build)
+
+**Important:** use 3.3 V for peripheral power and GPIO signals; ESP32-S3 pins are not 5 V tolerant. Confirm module dimensions and hole positions against the [enclosure guide](https://o3chords.com/o3chords/build.html), then follow the [wiring table](https://o3chords.com/o3chords/build.html#wiring). Links checked in December 2026; prices and stock may change. No affiliate links.
+
+### Goes well with
+
+[zero-synth, a synth for your chords](https://o3chords.com/zero-synth/) [rpi-audio, the box that connects your gear](https://o3chords.com/rpi-audio/) [All three projects](https://o3chords.com/)
+
+### Build your o3Chords
+
+[First session](https://o3chords.com/o3chords/learn.html) [Assembly & wiring](https://o3chords.com/o3chords/build.html) [Manual](https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md) [Joystick guide](https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/joystick-modes.md) [Case source (CadQuery)](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick/enclosure)
+
+---
+
+<!-- Copy of https://o3chords.com/rpi-audio/ for agents. Made by tools/pages.py. -->
+
+# All your USB audio gear through one cable
+
+> rpi-audio: Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card.
+
+- Repository: https://github.com/trak3r-os/rpi5-audioface (branch `main`)
+- Licence: GPL-3.0-or-later
+- Needs: Raspberry Pi 5 (the software also runs on a Pi 4); Raspberry Pi OS Lite, 64-bit; USB-C power and data splitter; DAC, display and knob for the boxed version; printed case for the Pi 5
+- Read first in the repository: https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md
+- User guide: https://o3chords.com/rpi-audio/manual/
+- Build guide: https://o3chords.com/rpi-audio/build/
+- README: https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md
+- Note: install.sh changes the USB role of the Pi: read the build guide first.
+- Note: For the box with DAC and display, install with sudo ./install.sh --hat (add --network for sound over the network).
+- Note: To remove it: sudo ./install.sh --uninstall.
+- Note: The printed case fits a Pi 5 only, and no part of it has been printed or test-fitted yet.
+- Note: Tested with a Linux laptop and an Akai Force.
+
+rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, instruments and keyboards into it, and your computer or sampler sees a single sound card.
+
+[Build one](https://o3chords.com/rpi-audio/#build) [Read the guide](https://o3chords.com/rpi-audio/manual/index.html) [Watch the film](https://o3chords.com/rpi-audio/#film)
+
+This is the box's own interface with a sample rig. Turn the knob, or use the arrows, and press it to open.
+
+Show me how to
+
+## What it does, in under two minutes
+
+The gear is drawn and the rig is an example. The display is the real one: its screens come from the box’s own code. It has music and no voice. Turn on the captions to read what happens.
+
+## Choose where the sound goes
+
+Every device keeps its own channels, even after you unplug it. You decide which outputs play it.
+
+- **Mixer** USB audio
+- **Synth** USB audio and MIDI
+- **Keys** USB MIDI
+
+**Raspberry Pi** routes, levels, scenes
+
+- **USB host** Computer or sampler, 26 in and 26 out
+- **pHAT DAC** Line output to your speakers
+- **RTP** Stereo stream on the network
+- **Link Audio** Stereo on the network, for Ableton Link apps
+
+## How it works
+
+Five ideas, each with the screen where the box shows it.
+
+- [Picture: Display: USB host. State on, sample rate 44.1 kHz, channels 26 in, 26 out, cable connected]
+
+### The computer sees one sound card
+
+- The Pi’s USB-C port behaves like a USB interface with 26 inputs, 26 outputs and 8 MIDI ports. The computer or sampler uses the driver it already has, so there is nothing to install on it.
+- [Picture: Display: Host channels. In 1-2 reserved, 3-4 Tracker 1-2, 5-10 free, 11-12 Mixer]
+
+### Every device keeps its channels
+
+- Here the mixer is on inputs 11 and 12. Unplug it, restart, plug it back in: it is on 11 and 12 again, so a project on your computer still finds it. If something is missing, its connections wait for it.
+- [Picture: Display: live screen. Meters for in and out, Host audio on, 48 kHz]
+
+### Everything follows one clock
+
+- Each USB device keeps its own time, and no two agree exactly. Left alone, one would slowly run ahead of another and the sound would skip. The Pi resamples every device while it plays, so they all stay together: on the DAC’s 48 kHz, or on the computer’s clock if you choose USB host only.
+- [Picture: Display: Scenes. Eight pads; pad 3, Stage + Tracker, is loaded and pad 1 is saved]
+
+### A scene holds the whole setup
+
+- Connections, channels, levels, mutes, MIDI and names go together on one of eight pads. Load another pad and the whole rig changes.
+- [Picture: Display: Host MIDI. MIDI 1 remote control, MIDI 2 Tracker, MIDI 3-8 free]
+
+### The computer can work the box
+
+- MIDI port 1 is a remote control: control changes set levels and mutes, program changes load scenes, and text messages do the rest. The other seven carry your keyboards and synths. [All the messages](https://github.com/trak3r-os/rpi5-audioface/blob/main/docs/MIDI.md).
+
+## One knob for everything
+
+You need no computer to use it. Pick a screen to open it on the panel above.
+
+## Measured on a Raspberry Pi 5
+
+With a fan, which a Pi 5 needs to stay below 80 °C while a host streams. The [README](https://github.com/trak3r-os/rpi5-audioface#performance) says how each figure was taken.
+
+**26 × 26**
+
+audio channels over USB, at 44.1 kHz and 16 bits by default
+
+**8**
+
+USB MIDI cables: one to control the Pi, seven for your gear
+
+**8.6 ms**
+
+added by the Pi to a round trip from a laptop, as a median, give or take 2 ms
+
+**62 min**
+
+with an Akai Force, a tracker and a mixer, and not one dropout counted
+
+Tested with a Linux laptop and an Akai Force. Any host that supports USB Audio Class 2 should work.
+
+[Picture: The box from the front: a black panel with the display, two keys and the knob, in a light case with vents and a grille over the fan]
+
+3D render of the enclosure.
+
+## Build one
+
+Ready-made modules in a printed case. The only soldering is on the DAC.
+
+- **Raspberry Pi 5** with its cooler, a microSD card and its power supply
+- **USB-C splitter**, because the Pi has one USB-C port for power and computer
+- **pHAT DAC**, to listen without a computer
+- **Display module** with a knob and two keys: the panel you see on this page
+- **Case** of 133 × 118 × 52 mm, 15 jumper wires and 18 screws
+
+[Open the build guide](https://o3chords.com/rpi-audio/build/index.html) [See the parts list](https://o3chords.com/rpi-audio/build/index.html#parts)
+
+Only want to join USB gear? A Pi with its cooler, a supply and the splitter are enough: no display, DAC or case. [See that shorter list](https://o3chords.com/rpi-audio/build/index.html?hub#parts).
+
+---
+
+<!-- Copy of https://o3chords.com/zero-synth/ for agents. Made by tools/pages.py. -->
+
+# A synthesizer in a Raspberry Pi Zero
+
+> zero-synth: 36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.
+
+- Repository: https://github.com/trak3r-os/zero-synth (branch `main`)
+- Licence: MIT
+- Needs: Raspberry Pi Zero v1.3; microSD card with Raspberry Pi OS Lite, 32-bit; 0.96 inch SSD1306 OLED, 128x64, I2C; EC11 encoder with push key; 8 jumper wires; micro-USB data cable
+- Read first in the repository: https://github.com/trak3r-os/zero-synth/blob/main/AGENTS.md
+- Build guide: https://o3chords.com/zero-synth/build.html
+- Learn to play it: https://o3chords.com/zero-synth/play.html
+- README: https://github.com/trak3r-os/zero-synth/blob/main/README.md
+- Note: No audio jack: the sound leaves over USB.
+- Note: Not a Zero 2 W: it is built for the ARMv6 chip and has only run on the Zero v1.3. An SH1106 screen has no driver.
+- Note: On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.
+- Note: Use one power source only; the build guide explains the USB roles.
+- Note: MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md).
+
+36 engines, 2132 factory presets, one knob and one small screen. Notes arrive over MIDI, sound leaves over USB.
+
+Below is the real firmware, compiled for your browser. The screen, the knob and the sound are its own.
+
+[Picture: The screen of the synth: Chorus Poly plays, with its waveform and the menu]
+
+Runs the firmware in this page, with sound.
+
+Volume
+
+C3 to C5
+
+**Macro 1**
+
+**Macro 2**
+
+**Macro 3**
+
+**Macro 4**
+
+Once it runs, the % on its screen is the load of your own device, not of a Pi Zero.
+
+First time? [Take the guided session](https://o3chords.com/zero-synth/play.html). No soldering iron yet? [See what it takes to build one](https://o3chords.com/zero-synth/build.html).
+
+## Thirty-six ways to make a sound
+
+An engine is a whole synthesizer with its own oscillators, pages and presets. Pick one and play a preset: it goes straight to the instrument above.
+
+Simulators
+
+### Tract
+
+A throat and a mouth that sing, talk and beatbox.
+
+**Voices**
+
+6
+
+**Presets**
+
+63
+
+**Macros**
+
+Morph, size, tension, growl
+
+The presets were designed and checked by measurement: level, spectrum, tuning, load.
+
+## From a note to a sound
+
+- [Picture: Home screen while a controller moves the cutoff to 62 percent]
+
+### MIDI comes in
+
+- Notes, velocity, pitch bend, sustain and controllers, over the USB cable. A controller that moves a macro shows up on the screen.
+- [Picture: The FM algorithm page: six operators drawn as boxes]
+
+### One engine plays
+
+- One engine runs at a time, with 1 to 16 voices. Each of its parameters has a page with a picture that follows the knob.
+- [Picture: The effects page with dials for delay and reverb]
+
+### Effects follow
+
+- Drive, bass, chorus, phaser, delay and reverb come after every engine. They are stored with the preset and stay off unless it needs them.
+- [Picture: Home screen with the spectrum of the sound in 31 bands]
+
+### Sound goes out
+
+- Stereo at 44.1 kHz and 16 bit. To the computer or hub at the other end, the Pi Zero is a sound card with a MIDI port.
+
+## The same four controllers, everywhere
+
+CC 21 to 24 move the four macros of whichever engine is loaded. Map them once in your sequencer and sweep anything.
+
+| Engine | CC 21 | CC 22 | CC 23 | CC 24 |
+| --- | --- | --- | --- | --- |
+| Acid | Cutoff | Reson | Env mod | Decay |
+| FM | Ratio | Index | Feedback | Decay |
+| Tract | Morph | Size | Tension | Growl |
+| Motor | Load | Muffler | Rasp | Blip |
+| Critter | Mood | Size | Mouth | Chatter |
+
+CC 7 is the volume, CC 64 the sustain pedal, and pitch bend reaches two semitones. [The whole MIDI map](https://o3chords.com/zero-synth/play.html#midi).
+
+[Picture: The die in the air, Rolling] [Picture: The die has landed on a new sound called Lunar Motel]
+
+## A die that listens first
+
+Push it and the synth breeds a new patch from the presets of the engine. It plays the patch in silence, checks level, brightness, clicks and processor time, and drops the broken ones before you hear anything.
+
+Roll everything, a close relative, or only the filter. Eight steps of undo.
+
+## What one core at 1 GHz can carry
+
+The original Pi Zero has a single ARMv6 core and no vector unit. This is the share of it that each engine takes with every voice sounding, measured on the board on 26 December 2026.
+
+Its start patch Its heaviest preset, effects includedHalf of the 2132 presets need less than 30 %. The heaviest needs 58 %.
+
+- **Drum** 6 / 21 %
+- **G-Funk Voice** 8 / 25 %
+- **Sine** 10 / 43 %
+- **Ladder Mono** 10 / 29 %
+- **Lofi** 11 / 38 %
+- **Wheel** 13 / 55 %
+- **Phase** 14 / 49 %
+- **Rotor** 14 / 50 %
+- **Acid** 15 / 26 %
+- **Analog** 15 / 54 %
+- **Trio** 16 / 52 %
+- **Noise** 16 / 53 %
+- **Digital** 17 / 56 %
+- **Motor** 18 / 50 %
+- **Gizmo** 19 / 30 %
+- **Physical** 20 / 36 %
+- **Complex Oscillator** 21 / 52 %
+- **Critter** 22 / 51 %
+- **FM6** 22 / 47 %
+- **FM** 23 / 56 %
+- **Mutant** 25 / 49 %
+- **Soline** 26 / 47 %
+- **Plaits** 26 / 56 %
+- **Chorus Poly** 27 / 41 %
+- **Layered PCM** 27 / 52 %
+- **Oracle 5** 28 / 55 %
+- **Tract** 28 / 54 %
+- **Spectral Pad** 29 / 56 %
+- **Elements** 29 / 58 %
+- **Brown Trombone** 31 / 45 %
+- **Beatbox** 33 / 49 %
+- **Jove 8** 37 / 56 %
+- **Dub Siren** 38 / 42 %
+- **Viper** 40 / 55 %
+- **Wavescan** 41 / 54 %
+- **Hypersaw** 45 / 55 %
+
+The same numbers as a table
+
+| Engine | Voices | Start patch | Median preset | Heaviest preset |
+| --- | --- | --- | --- | --- |
+| Drum | 6 | 6.3 % | 10.8 % | 20.6 % |
+| G-Funk Voice | 1 | 8.2 % | 17.9 % | 25.2 % |
+| Sine | 8 | 9.9 % | 20.4 % | 42.7 % |
+| Ladder Mono | 1 | 10.2 % | 19.7 % | 29.0 % |
+| Lofi | 8 | 11.4 % | 20.2 % | 38.2 % |
+| Wheel | 8 | 12.6 % | 30.7 % | 54.7 % |
+| Phase | 8 | 13.7 % | 20.2 % | 49.4 % |
+| Rotor | 4 | 14.3 % | 19.5 % | 50.0 % |
+| Acid | 1 | 15.2 % | 17.3 % | 26.1 % |
+| Analog | 8 | 15.4 % | 18.3 % | 54.3 % |
+| Trio | 8 | 15.6 % | 25.0 % | 51.6 % |
+| Noise | 8 | 16.1 % | 37.7 % | 53.3 % |
+| Digital | 4 | 16.9 % | 22.0 % | 56.0 % |
+| Motor | 3 | 18.1 % | 18.7 % | 50.0 % |
+| Gizmo | 6 | 19.3 % | 21.8 % | 30.5 % |
+| Physical | 6 | 20.1 % | 27.2 % | 36.5 % |
+| Complex Oscillator | 6 | 20.8 % | 28.7 % | 52.3 % |
+| Critter | 8 | 21.7 % | 28.5 % | 51.4 % |
+| FM6 | 10 | 22.3 % | 31.1 % | 46.9 % |
+| FM | 8 | 23.0 % | 30.8 % | 55.8 % |
+| Mutant | 8 | 25.3 % | 35.4 % | 49.0 % |
+| Soline | 16 | 26.4 % | 35.6 % | 46.9 % |
+| Plaits | 6 | 26.5 % | 42.4 % | 56.2 % |
+| Chorus Poly | 6 | 26.8 % | 33.7 % | 41.4 % |
+| Layered PCM | 6 | 27.0 % | 38.7 % | 51.5 % |
+| Oracle 5 | 5 | 27.7 % | 37.9 % | 54.9 % |
+| Tract | 6 | 28.3 % | 40.1 % | 54.3 % |
+| Spectral Pad | 6 | 28.8 % | 48.0 % | 56.4 % |
+| Elements | 8 | 29.0 % | 37.8 % | 58.1 % |
+| Brown Trombone | 6 | 30.6 % | 29.6 % | 44.6 % |
+| Beatbox | 12 | 33.0 % | 38.5 % | 48.9 % |
+| Jove 8 | 8 | 37.0 % | 44.5 % | 56.1 % |
+| Dub Siren | 4 | 38.1 % | 17.9 % | 41.6 % |
+| Viper | 6 | 39.5 % | 30.8 % | 54.6 % |
+| Wavescan | 8 | 41.4 % | 39.0 % | 53.7 % |
+| Hypersaw | 8 | 44.9 % | 44.9 % | 55.3 % |
+
+**0 dropouts**
+
+Each engine ran for 14 seconds in real time with chords, fast notes and four moving macros. The slowest block took 3.8 of the 5.8 ms it had. Start patches, 256 frames, an ALSA loopback as the sound card.
+
+**30, 17, 10 ms**
+
+From a USB MIDI note to USB audio with blocks of 256, 128 and 64 frames, on 9 December with the sine engine. Two, two and one runs.
+
+**Scope**
+
+These figures do not cover the new engines over USB audio or at 64 or 128 frames.
+
+## Three places to plug it in
+
+The Pi Zero has one USB data port. It can be the instrument on the cable or the computer that hosts one, never both at once.
+
+** zero-synth** USB** rpi-audio** USB**Your host**
+
+### Behind rpi-audio
+
+The default. [rpi-audio](https://o3chords.com/rpi-audio/) turns a second Raspberry Pi into a USB audio hub: it takes the synth and the rest of your USB gear and hands them to one host as a single interface.
+
+Seen working on a Raspberry Pi 5 on 11 December 2026: a test note in, audio back.
+
+** zero-synth** USB**Computer**
+
+### Into a computer
+
+With USB MODE on AUDIO it shows up as a stereo sound card and a MIDI port. It uses the standard USB audio and MIDI classes.
+
+Measured on Linux: the captured audio was bit for bit what the board played.
+
+**Tracker** USB** zero-synth**
+
+### With a Polyend Tracker
+
+In the standalone profile the Pi Zero is the USB host and a Tracker with TRACK3R-OS plugs into it: the Tracker sends notes, the synth returns audio into its mixer.
+
+Avoid dual power supplies: [read the warning first](https://o3chords.com/zero-synth/build.html#usb).
+
+## Build one
+
+An original Pi Zero, a 0.96 inch OLED, a rotary encoder, eight wires and a printed case.
+
+[Open the build guide](https://o3chords.com/zero-synth/build.html) [Parts list](https://o3chords.com/zero-synth/build.html#parts)
+
+[Picture: Render of the closed case with the screen on the left and the knob on the right]
+
+3D render of the printed case.
+
+---
+
+<!-- Copy of https://o3chords.com/track3r-os/ for agents. Made by tools/pages.py. -->
+
+# A new operating system for the Polyend Tracker
+
+> track3r-os: Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card.
+
+- Repository: https://github.com/trak3r-os/track3r-os (branch `main`)
+- Licence: GPL-3.0-or-later
+- Needs: Polyend Tracker, the first one; its SD card; to build: CMake 3.20 or newer and a C++17 compiler
+- Read first in the repository: https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md
+- Manual: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md
+- Install guide: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md
+- Write a module: https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md
+- Manual for agents: https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt
+- Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
+- Note: To go back: put the official PolyendTracker_….ptf alone in Firmware/ on the card and press the hidden reset button. Read the whole install guide first, with the part about going back.
+- Note: Do not use the Polyend Tool app to install it.
+- Note: Download firmware only from the releases of the repository.
+- Note: The module SDK is MIT.
+
+It replaces the software and keeps the hardware you know. Your projects still open, MOD, S3M and MED songs import, and new synths, effects and small apps load from the SD card. Free, and written from scratch.
+
+[Download the latest release](https://github.com/trak3r-os/track3r-os/releases/latest) [How to install it](https://o3chords.com/track3r-os/#install)
+
+[Picture: The Pattern screen of track3r-os in the Amiga theme: twelve tracks of notes, instruments, volumes and effects]
+
+Shift + Master changes the look
+
+## Music from its own engine
+
+Rendered by the same code that plays on the unit, in the simulator.
+
+- **The demo tune** Made on track3r-os: its TB-303, FM and chip synths, drum samples and a wave as a pad
+- **Neon Techno, by Drozerix** A MOD from the public domain, opened with Import
+- **The Hawk’s Claw, by Drozerix** Another public-domain MOD, played by the Amiga engine’s rules
+
+## The screens, as the unit draws them
+
+- **Pattern** Twelve tracks, up to 128 steps, two effects on every step
+- **Song** Chain up to 255 positions, as a list or on a timeline
+- **Instrument** The envelope and the filter are drawn while you edit them
+- **Synths from the card** TB-303, FM, SID, chip and sine load as modules
+- **Playback** Slices, wavetables and grains, with the live read position
+- **Sample editor** Cut, shape, convert, and 24 plugins with undo
+- **Mixer** Two inserts per track, sends, a limiter and a five-band master EQ
+- **DJ** Crossfade two groups of tracks, stutter, scratch, tape stop
+- **Recorder** Line in, microphone, radio or the mix itself, and a loop recorder
+- **Export** The song, a pattern, or one WAV per track
+
+[Picture: The Pattern screen: notes of a kick, snare, hat, acid and bass track, with the current step on a blue row]
+
+[Picture: The Song screen: the order of the patterns, with a bar for the tracks that play in each]
+
+[Picture: The Instrument screen: the filter response drawn as a curve, with a point on the cutoff]
+
+[Picture: The parameters of the FM synth: the algorithm as boxes and the envelopes of its four operators]
+
+[Picture: The Playback screen: a wavetable and the position it is reading]
+
+[Picture: The sample editor: a waveform with its selection and the edit keys]
+
+[Picture: The Mixer: a level for every track with its sends]
+
+[Picture: The DJ page: groups A and B, band kills, a filter and a crossfader]
+
+[Picture: The Recorder while it records: the input, its level and the waveform]
+
+[Picture: The File screen exporting stems, one file per track]
+
+## What you can do with it
+
+### Write
+
+- More than 60 step effects, chance conditions and Play Thru
+- Live recording with count-in, quantize and microtiming
+- 39 scales, piano and isomorphic pads
+- Undo and redo for every edit
+
+### Shape
+
+- 64 instruments: samples, MIDI or modules
+- Four play engines: Modern, Amiga, 12-bit and 8-bit
+- WAV, AIFF and IFF 8SVX at any rate, always in tune
+- Envelopes and LFOs for wavetables
+
+### Mix and perform
+
+- Eleven insert effects, tempo-synced where it helps
+- Scenes, live effects and custom play orders
+- A loop recorder of 1 to 16 bars that takes layers
+
+### Connect
+
+- USB audio with 2 to 10 output channels
+- MIDI over USB and DIN, clock and MIDI Time Code in and out
+- MIDI Learn, recorded into lanes you can edit
+- The card as a USB disk while the unit plays
+
+### Bring your songs
+
+- Projects of the original firmware open
+- MOD, S3M and MED import, with a report of what changed
+- Stems or a full mix as WAV for your DAW
+
+### Extend it
+
+- Instruments, effects, importers and apps as files on the card
+- Tuner, scope, Euclidean rhythms, chord progressions, MIDI export
+- A module SDK under the MIT licence
+
+[Read the manual, one chapter per screen](https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md) [The cheat sheet](https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/cheat_sheet.md)
+
+## Every screen and every key, in eight minutes
+
+[Picture: The cover of the tutorial: the Pattern screen beside the words Full tutorial, every screen, every key] [Play the tutorial](https://www.youtube.com/watch?v=1N59jWskRK0)
+
+No voice, only music and text. The keys light up on a drawing of the unit; the screens come from the simulator. Recorded before the current release, so a few screens have changed since. It loads from YouTube when you play it.
+
+## Put it on your Tracker
+
+It installs from the SD card. The bootloader is separate and an update does not touch it, so the same way brings the official firmware back.
+
+- **Back up the whole card** and keep the official `PolyendTracker_….ptf` on your computer. It is your way back.
+- **Download** the `.ptf` and the two zips from the [latest release](https://github.com/trak3r-os/track3r-os/releases/latest).
+- Unzip the modules and the examples at the root of the card: the synths and the song importer live there.
+- **Copy the.ptf into `Firmware/`** and rename the copy `PolyendTracker_0.0.1.ptf`.
+- It has to be the only `.ptf` in that folder. Do not use the Polyend Tool app: it accepts only official files.
+- **Start the update** from the Tracker’s own update menu, or with its hidden reset button.
+- When it is back, Config, INFO shows the version you installed. After this, updates are done on the unit: Config, INFO, F8.
+
+The [install guide](https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md) has every detail, and what to do if the file does not flash. track3r-os never saves by itself: press F4 on the File screen before you switch off.
+
+## Build it, or write a module
+
+The host build has a simulator that draws every screen, and more than 3,000 automated tests. No unit is needed to start.
+
+[Write an app or an effect](https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md) [Rules for people and agents](https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md)
+
+```sh
+git clone https://github.com/trak3r-os/track3r-os.git
+cd track3r-os
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host -j4
+```
+
+track3r-os is unofficial community firmware. It is not affiliated with or endorsed by Polyend; “Polyend” and “Tracker” only name the hardware it runs on. You install it at your own risk. GPL-3.0-or-later; the module SDK is MIT.
+
+---
+
+<!-- Copy of https://o3chords.com/o3-303/ for agents. Made by tools/pages.py. -->
+
+# Turn a Polyend Tracker into an acid bass machine
+
+> o3-303: Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads.
+
+- Repository: https://github.com/trak3r-os/o3-303 (branch `main`)
+- Licence: GPL-3.0-or-later
+- Needs: Polyend Tracker, the first one; its SD card; to build: CMake 3.24 or newer and a C++17 compiler
+- Read first in the repository: https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md
+- Manual: https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md
+- Changelog: https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md
+- Note: Releases are marked as pre-releases: it needs more testing.
+- Note: Needs o3-sdk cloned next to it.
+- Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
+- Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
+- Note: Read section 2 of its manual before you install, with the part about going back: it needs more testing.
+
+o3-303 is a whole firmware: a voice in the spirit of the TB-303, a sequencer you play on the 48 pads, and a screen made for performing.
+
+[Get it](https://github.com/trak3r-os/o3-303/releases) [How to install it](https://o3chords.com/o3-303/#install)
+
+[Picture: The first screen of o3-303 while a line plays: sixteen steps with accents and slides over eight knobs]
+
+This is the real firmware, compiled for the browser: the same code, the same screen, the same sound. There is no card here, so nothing is saved.
+
+## One line, five ways
+
+- **The plain voice** Cutoff up and down, nothing else
+- **Growl** A vowel filter and a comb, swept by hand
+- **Wobble** An LFO in time with the beat, its rate changed on the pads
+- **Rolls and tape stop** The beat freezes, speeds up, stops and runs backwards
+- **Tract** The line goes through a model of a mouth
+
+## The screens
+
+- **Steps** Notes, accents, slides and ties, and one knob that moves with each step
+- **Generator** Choose a root, a scale and how busy it is; it writes the line
+- **Perform** Mutes, rolls, tape stop, wobble rates and a keyboard under your fingers
+- **Modded** Thirteen changes to the circuit, in the way of the Devil Fish
+- **Growl** Vowel, formant and comb
+- **Wobble** Rate, shape, depth and what it moves
+- **Tract** A mouth at the end of the voice: vowel, tongue and lips
+- **Effects** Five kinds of distortion and a delay in time
+- **Library** 512 lines and sounds in eight banks to start from
+- **Song** Patterns in order, with repeats and transposes
+
+[Picture: The steps of a line with its accents and slides]
+
+[Picture: The generator: root, scale, density, accents, slides, lowest and highest note]
+
+[Picture: The Perform screen: four rows of actions for the pads]
+
+[Picture: The Modded screen: soft attack, decay, accent decay, slide and sweep]
+
+[Picture: The Growl screen: sixteen steps over knobs for the vowel, the formant and the comb]
+
+[Picture: The Wobble screen: sixteen steps over knobs for the rate, shape, depth and target]
+
+[Picture: The Tract screen: sixteen steps over knobs for the vowel, tongue and lips]
+
+[Picture: The effects: drive, tone, model and delay]
+
+[Picture: The library: eight banks of 64 lines, with a preview of the line]
+
+[Picture: The Song screen with five rows]
+
+## From the first line to a whole song
+
+[Picture: A frame of the tutorial: the steps of a line, the pads and the keys to press] [Play the tutorial, 4:06](https://www.youtube.com/watch?v=bUtB6O8NINg)
+
+It loads from YouTube when you play it.
+
+## What is in it
+
+### The voice
+
+- Saw or square, cutoff, resonance, envelope and accent
+- The filter comes from Open303, by Robin Schmidt
+- One switch turns every mod off, to hear the plain voice
+
+### The sequencer
+
+- 48 patterns of 1 to 64 steps
+- Ratchets, chance, and a knob value of its own for any step
+- Knob moves recorded as motion
+
+### On stage
+
+- Eight snapshots of the sound, and a morph between them
+- Rolls, builds, tape stop and reverse
+- Pads that latch, so your hands are free
+
+### With other gear
+
+- MIDI over USB and DIN: notes, clock and learn
+- Stereo audio over USB
+- Records what you play as a WAV on the card
+
+[The player’s manual, with every screen](https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md) [What is new](https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md)
+
+## Put it on your Tracker
+
+- **Back up the whole card,** and keep the firmware you use now on your computer. It is your way back.
+- **Download** `o3-303-….ptf` from the [releases](https://github.com/trak3r-os/o3-303/releases).
+- **Move every `.ptf` out of `Firmware/`** on the card. Copy the new one in and rename the copy `PolyendTracker_0.0.1.ptf`.
+- It has to be the only one in that folder.
+- **Put the card back and press the Tracker’s hidden reset button.**
+- To go back, do the same with the official file.
+
+The [manual](https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware) has every detail. Your Tracker projects stay as they are: o3-303 writes only in its own folder and in `Samples/`.
+
+## Build it
+
+Put it next to [o3-sdk](https://o3chords.com/o3-sdk/), the kit it is made with. The simulator and the tests need no Tracker.
+
+[The code on GitHub](https://github.com/trak3r-os/o3-303) [Rules for people and agents](https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md)
+
+```sh
+git clone https://github.com/trak3r-os/o3-sdk.git
+git clone https://github.com/trak3r-os/o3-303.git
+cd o3-303
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host
+```
+
+o3-303 is a pre-release and needs more testing. It is unofficial: not affiliated with or endorsed by Polyend or Roland, whose names only say what it runs on and what it is inspired by. You install it at your own risk. GPL-3.0-or-later. The player on this page is built from the same sources; [its licences](https://o3chords.com/works/tracker/LICENSES.txt).
+
+---
+
+<!-- Copy of https://o3chords.com/o3-voc03er/ for agents. Made by tools/pages.py. -->
+
+# Make a Polyend Tracker sing
+
+> o3-voc03er: Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords.
+
+- Repository: https://github.com/trak3r-os/o3-voc03er (branch `main`)
+- Licence: GPL-3.0-or-later
+- Needs: Polyend Tracker, the first one; its SD card; to build: CMake 3.24 or newer and a C++17 compiler
+- Read first in the repository: https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md
+- Manual: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md
+- Changelog: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md
+- Note: Releases are marked as pre-releases: it needs more testing.
+- Note: Needs o3-sdk cloned next to it.
+- Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
+- Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
+
+o3-voc03er turns the Tracker into a vocoder and talkbox. Speak, sing or sample into it, and play your voice as chords on the 48 pads.
+
+[Get it](https://github.com/trak3r-os/o3-voc03er/releases) [How to install it](https://o3chords.com/o3-voc03er/#install)
+
+[Picture: The vocoder screen: the voice on the left, its voiceprint in the middle and the chord C on the right]
+
+This is the real firmware, compiled for the browser. A recorded voice speaks into it until you use your own; your microphone never leaves this page. Wear headphones, or it will hear itself.
+
+## One voice, five machines
+
+- **The voice before** A computer voice, as it goes in
+- **Bands** The classic vocoder: sixteen bands of your voice open and close the synth
+- **Talk** A talkbox. The synth is played through the shape of your mouth
+- **Tune** Your own voice, pulled to the nearest note of the key
+- **Robot** Every syllable at the same level, flat and hard
+- **Tract** Nobody speaks. You play the mouth: vowel, tongue and lips
+
+## The screens
+
+- **Bands** The voice on the left, the chord on the right, the voiceprint between them
+- **Talk** A curve instead of bars: the resonances of the mouth
+- **Tune** The note you sing and the note it goes to
+- **Tract** The inside of a mouth, from the throat to the lips
+- **Pattern** Sixteen steps for notes, sound, level, slices and mouth
+- **Samples** Four slots of 16 seconds, cut in up to 24 slices
+- **Sample edit** Trim, speed, direction and slices
+- **Song** Patterns in order, with repeats
+
+[Picture: The Bands mode with the chord C held]
+
+[Picture: The Talk mode with the chord F major seventh]
+
+[Picture: The Tune mode: a ladder of notes]
+
+[Picture: The Tract mode: the profile of a mouth]
+
+[Picture: The Pattern screen with a bass line]
+
+[Picture: The Sample screen with its slots, waveforms and slices]
+
+[Picture: The Sample edit screen: a waveform with its marks]
+
+[Picture: The Song screen: patterns A, B and C in order, each with its repeats]
+
+## All five, in three and a half minutes
+
+[Picture: A frame of the film: the pattern screen with a line of chords] [Play the film](https://www.youtube.com/watch?v=w21x74SoRpc)
+
+The voice in the film and on this page is a computer voice. The film loads from YouTube when you play it.
+
+## What is in it
+
+### What speaks
+
+- Line input, microphone, USB audio or the radio
+- Your samples, sliced and played from the pads
+- A two-bar take that loops by itself
+
+### What sings
+
+- Eight synth voices with sub, noise and spread
+- Triads, sevenths, open and power chords
+- Four voicings: close, open, wide and smooth
+
+### What plays
+
+- Eight patterns of up to sixteen steps, and a song
+- A generator for bass, lead and chords, with undo
+- MIDI notes, bend, clock and learn
+
+[The player’s manual](https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md) [What is new](https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md)
+
+## Put it on your Tracker
+
+- **Back up the whole card,** and keep the firmware you use now on your computer. It is your way back.
+- **Download** `o3_voc03er-….ptf` from the [releases](https://github.com/trak3r-os/o3-voc03er/releases).
+- **Move every `.ptf` out of `Firmware/`** on the card. Copy the new one in and rename the copy `PolyendTracker_0.0.1.ptf`.
+- It has to be the only one in that folder.
+- **Put the card back and press the Tracker’s hidden reset button.**
+- To go back, do the same with the official file.
+
+The [manual](https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware) has every detail. Then plug in a phone, a synth or a microphone and press one pad.
+
+## Build it
+
+Put it next to [o3-sdk](https://o3chords.com/o3-sdk/), the kit it is made with. The simulator and the tests need no Tracker.
+
+[The code on GitHub](https://github.com/trak3r-os/o3-voc03er) [Rules for people and agents](https://github.com/trak3r-os/o3-voc03er/blob/main/CLAUDE.md)
+
+```sh
+git clone https://github.com/trak3r-os/o3-sdk.git
+git clone https://github.com/trak3r-os/o3-voc03er.git
+cd o3-voc03er
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host
+```
+
+o3-voc03er is a pre-release and needs more testing. It is unofficial: not affiliated with or endorsed by Polyend, whose name only says what it runs on. You install it at your own risk. GPL-3.0-or-later. The player on this page is built from the same sources; [its licences](https://o3chords.com/works/tracker/LICENSES.txt).
+
+---
+
+<!-- Copy of https://o3chords.com/o3-sdk/ for agents. Made by tools/pages.py. -->
+
+# Build your own instrument on the Polyend Tracker
+
+> o3-sdk: A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there.
+
+- Repository: https://github.com/trak3r-os/o3-sdk (branch `main`)
+- Licence: GPL-3.0-or-later
+- Needs: A computer with Linux, CMake 3.24 or newer, a C++17 compiler and Python 3; Polyend Tracker, only to run the result on hardware
+- Read first in the repository: https://github.com/trak3r-os/o3-sdk/blob/main/AGENTS.md
+- Tour: https://github.com/trak3r-os/o3-sdk/blob/main/docs/TOUR.md
+- Tutorial: https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md
+- Recipes: https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md
+- Reference: https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md
+- Note: An app made with the kit is a whole firmware: it replaces the one on the unit until you load another.
+- Note: The image for the unit also needs the Arm GNU toolchain 15.3.rel1. The tutorial says how to install it on a unit and how to go back.
+
+o3-sdk is a kit for making whole instruments out of the Tracker’s pads, keys, screen and sound chip. You write the engine: the sound, the screens and what the pads do. The rest is already there, and it runs on your computer before it runs on the unit.
+
+[Start one](https://o3chords.com/o3-sdk/#start) [See the code on GitHub](https://github.com/trak3r-os/o3-sdk)
+
+## You write the sound. The kit handles the machine.
+
+### What you write
+
+- **Units.** A table of values and a `process()` that fills 64 samples at a time
+- **Screens.** What 48 pads, 33 buttons, one encoder and an 800 × 480 display mean in your instrument
+- **A sequencer**, if it has one
+- **Tests** for the parts that can go wrong
+
+### What you get
+
+- **The audio engine:** slots, inserts, sends, master and transport at 44.1 kHz
+- **The frame of every screen:** header, knob strip, soft keys, HELP and three themes
+- **MIDI, USB audio, recording and files** on the SD card
+- **A simulator** that draws the screen as a picture and writes the sound as a WAV
+- **The build:** one CMake call makes the simulator and the firmware image, with its checks
+- **Install over USB**, and a way back
+
+## Screens you do not have to write
+
+Every instrument made with the kit gets these. The pictures come from its simulator.
+
+- **The first screen** What one command gives you: a voice, the pads as a keyboard, a pattern
+- **The frame** Tempo and load on top, eight knobs and eight soft keys below
+- **HELP** Shift + Config shows what each key does, drawn from your own table
+- **HELP for the pads** The same for the 48 pads
+- **Files** A picker for the card, with folders
+- **Recording** The input or the master, saved as a WAV; this view of it is the example’s own
+- **MIDI** Channels, clock and learn
+- **USB audio** From 2 to 11 channels, or a loop with the computer
+- **Three themes** Black, White and Amiga, for every screen
+
+[Picture: The starter instrument: a chord held on the pads, three knobs and a sixteen-step pattern]
+
+[Picture: The frame of a screen: header, content, knob strip and soft keys]
+
+[Picture: The help screen with the buttons of the Tracker and what each one does]
+
+[Picture: The help screen for the pads, with the note of each one]
+
+[Picture: The file picker with the files of the SD card]
+
+[Picture: The example app while it records a take of the input]
+
+[Picture: The MIDI page of the settings]
+
+[Picture: The USB audio page with the layout of the channels]
+
+[Picture: The same screen in the White theme]
+
+[The whole tour, with what each one needs from you](https://github.com/trak3r-os/o3-sdk/blob/main/docs/TOUR.md) [What has run on a real unit](https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md#10-capabilities-the-whole-hardware-for-every-app)
+
+## Start one
+
+You need Linux, CMake 3.24 or newer, a C++17 compiler and Python 3. You do not need a Tracker yet: the simulator runs it on your computer.
+
+[The tutorial, from nothing to an image](https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md) [Short recipes](https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md) [The reference](https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md)
+
+```sh
+git clone https://github.com/trak3r-os/o3-sdk.git
+python3 -I o3-sdk/tools/new_app.py myapp myapp --name MYAPP --git
+
+cd myapp
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host
+
+mkdir -p out
+build-host/app/myapp_sim --scenario app/scenarios/boot.txt --out out
+```
+
+## Made to be built with an agent
+
+You bring the idea and the ear. A coding agent can do the typing.
+
+Every new project comes with `AGENTS.md`, `CLAUDE.md` and the skills to work on it. An agent can check its own work without a unit: it runs a scenario in the simulator, looks at the picture and measures the WAV.
+
+The rules it has to follow are written there too: no code from the official firmware, no blocking in the audio path, and nothing goes to a real unit without your word.
+
+[Read AGENTS.md](https://github.com/trak3r-os/o3-sdk/blob/main/AGENTS.md)
+
+## Two instruments made with it
+
+[Picture: The PERFORM screen of o3-303]
+
+### o3-303
+
+An acid bass machine: a 303-style voice, a sequencer and a performance screen.
+
+[Picture: The vocoder screen of o3-voc03er]
+
+### o3-voc03er
+
+A vocoder and talkbox, played with chords from the 48 pads.
+
+o3-sdk is unofficial. It is not affiliated with or endorsed by Polyend; “Polyend” and “Tracker” only name the hardware. An image made with it replaces the unit’s own software while it is installed, so keep a copy of your card first. GPL-3.0-or-later.
+
+---
+
+<!-- Copy of https://o3chords.com/scratchtj/ for agents. Made by tools/pages.py. -->
+
+# A scratch turntable you can print
+
+> ScratchTJ: A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2.
+
+- Repository: https://github.com/trak3r-os/scratchTJ (branch `main`)
+- Licence: GPL-2.0-only
+- Needs: Raspberry Pi 2; Raspberry Pi OS Lite, 32-bit; platter from a 3.5 inch hard disk; rotation sensor and Arduino Nano; scratch fader; sound card; printed parts
+- Read first in the repository: https://github.com/trak3r-os/scratchTJ#readme
+- Hardware: https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md
+- Installation: https://github.com/trak3r-os/scratchTJ/blob/main/docs/INSTALLATION.md
+- How to play it: https://github.com/trak3r-os/scratchTJ/blob/main/docs/USAGE.md
+- Settings: https://github.com/trak3r-os/scratchTJ/blob/main/docs/SETTINGS.md
+- Printed parts: https://github.com/trak3r-os/scratchTJ/blob/main/enclosure/README.md
+- Note: A fork of SC1000 and xwax; their authors keep their credit.
+- Note: Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.
+- Note: make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.
+- Note: The deck in the browser is a model: it does not run the code of the instrument.
+
+ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and sounds, no laptop.
+
+[Build one](https://o3chords.com/scratchtj/#build) [See the real one](https://o3chords.com/scratchtj/#film)
+
+Drag the platter. Hold X to cut the sound. One finger on the platter, another on the fader.
+
+## The real one, under real hands
+
+[Picture: ScratchTJ on a table while somebody scratches] [Play the demo](https://www.youtube.com/watch?v=dSP_wy3YE4I)
+
+These are the prototypes, from before the printed case below. The videos load from YouTube when you play one.
+
+## How it works
+
+- **Your hand** The platter knows when you touch it, through its own bearing.
+- **A magnet** It turns over a sensor with 16,384 steps a turn. Nothing rubs, so nothing wears.
+- **The Pi** xwax, a DJ engine, moves the sound exactly as the platter moves. Let go and it slips back to speed.
+- **The fader** An Innofader Mini Pro with a hall sensor. It cuts sharp, or follows a curve you set.
+- **The sound card** Beat and scratch come out together, and it records what you plug in.
+
+## Nine printed parts, no supports
+
+168 × 168 mm, so it fits a small printer. The parts screw together with M2 and M3 screws, and the model is open: change a number and print it again.
+
+[Picture: ScratchTJ taken apart: the tray, the two decks, the parts of the platter axle and the boards, each one floating over its place]
+
+**The numbers are those of the files to print**
+
+- Tray
+- High deck
+- Low deck
+- Display carrier
+- Platter hub
+- Hub spacer
+- Bearing retainer
+- Platter cap
+- Bearing collar
+
+[Picture: The prototype from above: platter, fader, screen, knob and four coloured buttons] [Picture: The inside: the Raspberry Pi with its sound card, the wires and the axle of the platter] [Picture: The Arduino Nano that reads the fader, the touch and the buttons]
+
+[The nine STL files](https://github.com/trak3r-os/scratchTJ/tree/main/enclosure/stl) [Print settings, screws and order](https://github.com/trak3r-os/scratchTJ/blob/main/enclosure/README.md)
+
+## What you need
+
+| Part | What it does |
+| --- | --- |
+| Raspberry Pi 2 Model B | Runs the sound, the menus and the screen |
+| AudioInjector Stereo card | Sound out to RCA and headphones, line in for recording |
+| Arduino Nano | Reads the fader, the touch and the buttons |
+| MT6701 sensor and a 4 mm magnet | Measure the angle of the platter |
+| Innofader Mini Pro | The scratch fader |
+| Platter of a 3.5″ hard disk | What you scratch, 95 mm across |
+| 626ZZ bearing, M6 bolt and nut | The axle |
+| 1.54″ ST7789 screen with a knob | Waveform, files and settings |
+| Four push buttons | Cue points, pitch, volume, change of file |
+
+[The full list, with sizes and wiring](https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md)
+
+## Build it
+
+- **Print the case.** Nine files, ready in print orientation.
+- **Wire it** with the [pin tables](https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md#wiring).
+- Jumper wires, one resistor and a thin wire for the touch.
+- **Flash the Arduino** with `arduino_nano.ino`.
+- **Set up the Pi and compile.** The [installation guide](https://github.com/trak3r-os/scratchTJ/blob/main/docs/INSTALLATION.md) goes line by line.
+- **Add your music.** Beats go in `~/beats`, scratch sounds in `~/samples`.
+- By USB stick, or over the network.
+
+```sh
+git clone https://github.com/trak3r-os/scratchTJ.git ~/ScratchTJ
+cd ~/ScratchTJ/software
+make -j4
+sudo LC_ALL=en_GB.utf8 nice -n -19 ./xwax
+```
+
+[How to play it](https://github.com/trak3r-os/scratchTJ/blob/main/docs/USAGE.md) [Every setting, explained](https://github.com/trak3r-os/scratchTJ/blob/main/docs/SETTINGS.md)
+
+ScratchTJ is a fork of [SC1000](https://github.com/rasteri/SC1000) by the_rasteri and is built on [xwax](http://www.xwax.co.uk/) by Mark Hills. GPL-2.0. The deck on this page is a model for the browser: its platter follows the same idea, not the same code.
+
+---
+
+<!-- Copy of https://o3chords.com/kuboshow/ for agents. Made by tools/pages.py. -->
+
+# A light show from a Raspberry Pi and your phone
+
+> KuboShow: A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall.
+
+- Repository: https://github.com/trak3r-os/kuboshow (branch `main`)
+- Licence: GPL-3.0-only
+- Needs: Raspberry Pi 4; projector or screen; phone or computer as the desk; Python 3.11 or later on the Pi
+- Read first in the repository: https://github.com/trak3r-os/kuboshow/blob/main/CLAUDE.md
+- Tutorial: https://trak3r-os.github.io/kuboshow/
+- Manual: https://github.com/trak3r-os/kuboshow/blob/main/docs/MANUAL.md
+- README: https://github.com/trak3r-os/kuboshow/blob/main/README.md
+- Install on a Pi: https://github.com/trak3r-os/kuboshow#installation-on-the-raspberry-pi
+- Control from an agent: https://github.com/trak3r-os/kuboshow#control-from-an-ai-agent-mcp
+- Note: The shaders have their own licences: some allow no commercial use.
+- Note: The tests need the Python packages Pillow, numpy and av.
+- Note: Operator access is off by default: anyone on the network can edit and project.
+- Agents can control it: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. kshow.local stands for the name or address of your Pi. With --simulate on this computer, use http://localhost:8090/mcp. It is not a public service. If operator access is on, send the header Authorization: Bearer with its token.
+
+KuboShow Live is a desk for live visuals and projection mapping. It fits pictures to the windows and doors of a real building, moves them with the music, and lets the audience play on the wall.
+
+[Install it](https://o3chords.com/kuboshow/#install) [Watch the full tutorial](https://trak3r-os.github.io/kuboshow/)
+
+Recorded from the real desk with simulated inputs. The building is a drawing. The music comes from [track3r-os](https://o3chords.com/track3r-os/).
+
+## Fit the picture to the building
+
+[Picture: Twelve living walls on the same house front: light, fire, ice, ivy, bricks and glowing outlines, all of them around the windows and the door]
+
+- **Open the desk on your phone** at the foot of the building.
+- It is a page on your own network. There is nothing to install.
+- **Take one photo.**
+- The projector lights four marks; the desk finds the windows, the doors and the signs.
+- **Pick a look.**
+- Each one is fitted to those shapes: lights around them, rain that parts over them, fire that climbs out.
+- **Nudge it until it fits,** and save the place for the next night.
+
+It takes about two minutes. For bigger walls it also does corners, keystone, a mesh for curved surfaces, and edge blending for up to four projectors. The blending has not been tried with two real projectors yet.
+
+## The audience plays on the wall
+
+Guests scan a code on the wall and join from their phones.
+
+[Picture: Six pictures of the wall: strokes of light, windows to break, an aquarium with drawn creatures, a pool with ripples, coloured windows to tap and a jungle]
+
+### They paint
+
+Fingers leave light, water or sparks, each phone in its own colour.
+
+### They play
+
+Window Breaker, Building Pong and Whack the Window, on the outlines of the real building.
+
+### They draw
+
+A fish, a bird or a monster goes from the phone to an aquarium, a night sky or a jungle. You approve each drawing first.
+
+## The desk
+
+- **Play** Forty looks in five moods, effects you hold with a finger, and an autopilot
+- **Projection zones** A shader, a video, a colour or an outline on each surface
+- **Scenes** Save a look, give it a fade, run them as cues
+- **Timeline** Any control can move in time, or follow bass, beat, MIDI or OSC
+- **Demos** Ready-made demos, and 525 shaders that hold 25 frames a second or more on a Pi 4
+- **Effects** Thirty-two, from bloom to VHS tape
+- **Camera** People on the wall, cut out from the room, in 47 looks
+- **Amiga** A real Amiga plays its effects inside the show
+
+[Picture: The Play page: the picture on the wall, the autopilot, the looks of a mood and the effects]
+
+[Picture: Projection zones: shapes over the surfaces and the choice of content for each]
+
+[Picture: Scene cards with thumbnails and a cue list with the live and the next cue]
+
+[Picture: The timeline with three animated tracks]
+
+[Picture: Twenty-two demos, one tile each]
+
+[Picture: The same scene with sixteen effects]
+
+[Picture: A dancer through the camera looks: hologram, fire, letters and more]
+
+[Picture: The Amiga Live show: two Amiga screens at once, and the page on a guest’s phone for writing to the Amiga]
+
+## The whole desk in 22 minutes
+
+- [A tour of the desk](https://trak3r-os.github.io/kuboshow/#1)
+- [Play: a picture in one tap](https://trak3r-os.github.io/kuboshow/#2)
+- [Create event: your first show](https://trak3r-os.github.io/kuboshow/#3)
+- [The Desk: building a look](https://trak3r-os.github.io/kuboshow/#4)
+- [Scenes, cues and the show itself](https://trak3r-os.github.io/kuboshow/#5)
+- [Projection: fitting the wall](https://trak3r-os.github.io/kuboshow/#6)
+- [A building, from your phone](https://trak3r-os.github.io/kuboshow/#7)
+- [Movement: time, sound and rules](https://trak3r-os.github.io/kuboshow/#8)
+- [The Library: your content](https://trak3r-os.github.io/kuboshow/#9)
+- [Advanced: tools for bigger shows](https://trak3r-os.github.io/kuboshow/#10)
+- [The audience takes part](https://trak3r-os.github.io/kuboshow/#11)
+
+## Try it on your computer first
+
+This starts the desk with pretend sound and MIDI. It needs Python 3.11 or later and no projector. Then open `127.0.0.1:8090`.
+
+```sh
+git clone https://github.com/trak3r-os/kuboshow.git
+cd kuboshow/live
+python3 shaderdesk/desk.py --headless --port 8090 --simulate
+```
+
+## Put it on a Raspberry Pi 4
+
+The 1 GB model is enough. It starts with the Pi and draws straight to HDMI, with no desktop.
+
+Copy `live/` to the Pi, install its packages and run `deploy/install.sh`. The desk shows its own address on the projector, with a code to scan.
+
+[The commands, step by step](https://github.com/trak3r-os/kuboshow#installation-on-the-raspberry-pi) [The manual](https://github.com/trak3r-os/kuboshow/blob/main/docs/MANUAL.md)
+
+## An agent can run the show
+
+The desk is an MCP server. An agent can search the shaders, change a scene, edit a zone or run the cues while you watch the wall.
+
+[What it can do](https://github.com/trak3r-os/kuboshow#control-from-an-ai-agent-mcp)
+
+```sh
+claude mcp add --transport http kuboshow http://kshow.local:8090/mcp
+
+# or plain HTTP: the tools, with their JSON Schemas
+curl http://kshow.local:8090/api/agent
+```
+
+KuboShow’s own code is GPL-3.0. The shaders and other assets come from many authors and keep their own licences; the Library can show only the ones you may use commercially. It is in development: the phone pages and the photo set-up have not been used on a real building yet.

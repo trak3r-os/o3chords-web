@@ -2,12 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://o3chords.com/</loc></url>
   <url><loc>https://o3chords.com/agents/</loc></url>
+  <url><loc>https://o3chords.com/kuboshow/</loc></url>
+  <url><loc>https://o3chords.com/o3-303/</loc></url>
+  <url><loc>https://o3chords.com/o3-sdk/</loc></url>
+  <url><loc>https://o3chords.com/o3-voc03er/</loc></url>
   <url><loc>https://o3chords.com/o3chords/</loc></url>
   <url><loc>https://o3chords.com/o3chords/build.html</loc></url>
   <url><loc>https://o3chords.com/o3chords/learn.html</loc></url>
   <url><loc>https://o3chords.com/rpi-audio/</loc></url>
   <url><loc>https://o3chords.com/rpi-audio/build/</loc></url>
   <url><loc>https://o3chords.com/rpi-audio/manual/</loc></url>
+  <url><loc>https://o3chords.com/scratchtj/</loc></url>
+  <url><loc>https://o3chords.com/track3r-os/</loc></url>
   <url><loc>https://o3chords.com/zero-synth/</loc></url>
   <url><loc>https://o3chords.com/zero-synth/build.html</loc></url>
   <url><loc>https://o3chords.com/zero-synth/play.html</loc></url>

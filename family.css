@@ -1,15 +1,20 @@
-/* The strip above every page of o3chords.com: it joins the three projects. Nothing here touches the page below it. */
+/* The strip above every page of o3chords.com: nine projects, each with its note. tools/pages.py writes it. Nothing here touches the page below it. */
 .family{all:initial;display:block;background:#15181d;color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative;z-index:9}
 .family *{all:unset;box-sizing:border-box}
-.family ul{display:flex;align-items:stretch;width:min(88%,1330px);margin:auto}
-.family li{display:block}
-.family a{display:flex;align-items:center;height:44px;padding:0 16px;cursor:pointer;color:#fff;box-shadow:inset 0 0 0 #fff}
+.family ul{display:flex;align-items:stretch;width:min(94%,1400px);margin:auto;overflow-x:auto;scrollbar-width:none}
+.family ul::-webkit-scrollbar{display:none}
+.family li{display:block;flex:none}
+.family a{display:flex;align-items:center;gap:7px;height:44px;padding:0 11px;cursor:pointer;color:#fff;white-space:nowrap}
 .family li:first-child{margin-right:auto}
 .family li:first-child a{padding-left:0;gap:10px}
+.family li:nth-child(3n+2):not(:nth-child(2)){margin-left:12px}
 .family i{display:block;width:26px;height:12px;transform:skew(-24deg);background:linear-gradient(90deg,#ff5025 0 28%,transparent 0 36%,#d61a4e 0 64%,transparent 0 72%,#3f5bff 0)}
-.family a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.family em{color:var(--mark);font-weight:700}
+.family a:hover{text-decoration:underline;text-underline-offset:4px}
 .family a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.family a[aria-current]{box-shadow:inset 0 -4px var(--mark,#fff)}
-.family li:nth-child(2) a{--mark:#ff5025}.family li:nth-child(3) a{--mark:#d61a4e}.family li:nth-child(4) a{--mark:#3f5bff}
-@media(max-width:560px){.family ul{width:100%}.family{font-size:14px}.family a{padding:0 11px}.family li:first-child a{padding-left:16px}.family b{display:none}}
+.family a[aria-current]{box-shadow:inset 0 -4px var(--mark)}
+.family li:nth-child(2){--mark:#ff5025}.family li:nth-child(3){--mark:#f0446f}.family li:nth-child(4){--mark:#7d92ff}
+.family li:nth-child(5){--mark:#b4bccf}.family li:nth-child(6){--mark:#ff4b38}.family li:nth-child(7){--mark:#ffc233}
+.family li:nth-child(8){--mark:#f0eee7}.family li:nth-child(9){--mark:#35b896}.family li:nth-child(10){--mark:#b18cff}
+@media(max-width:1240px){.family ul{width:100%}.family li:first-child a{padding-left:16px}.family li:last-child a{padding-right:16px}.family b{display:none}.family li:first-child{margin-right:0}}
 @media print{.family{display:none}}

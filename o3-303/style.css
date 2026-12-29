@@ -1,0 +1,18 @@
+/* o3-303: obsidian, red digits and the amber of its name. */
+@font-face{font-family:"Archivo Italic";src:url(../works/fonts/archivo-italic.woff2) format("woff2");font-weight:400 900;font-stretch:100% 125%;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--bg:#0d0708;--ink:#fbeeea;--soft:#c9aba5;--rule:#4a2a2b;--panel:#1d1012;--own:#e5281e;--on:#fff;--mark:#ffc21f;--lit:#180c0e;--head:"Archivo Italic";--h-weight:800;--h-track:-.03em;--h-lead:1;--r:3px}
+h1,h2,.name{font-style:italic;font-stretch:125%}
+h1{font-size:clamp(34px,4.7vw,72px);max-width:13em}h2{font-size:clamp(28px,3.1vw,48px)}
+.name{color:var(--mark);font-size:26px}
+.lit{background:var(--lit)}
+main>.hero{padding-block:clamp(26px,3.2vw,48px) clamp(44px,5vw,80px)}
+.hero{background:radial-gradient(90% 60% at 60% 0,#4a0f10,transparent)}
+.say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end}
+.say .go{margin-top:18px}.hero .fine{margin-top:18px}
+.unit{--case:#191315;--key:#33262a;--cap:#ecd9d5}
+.tracks b{font-size:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:start}.two .code{margin-top:0}
+.rest{margin-top:clamp(22px,2.6vw,36px)}.after{margin-top:22px}#build .note{margin-top:44px}
+@media(max-width:900px){.say,.two{grid-template-columns:minmax(0,1fr)}}
+/* hard pixels only on dense screens: at 1x the pictures are shown smaller than they are and letters lose strokes */
+@media(max-resolution:1.4dppx){.pixel{image-rendering:auto}}

@@ -1,0 +1,23 @@
+// The toolchain's libc++ declares the file streams but has none for WASI. The simulator reads two kinds of small files with
+// std::ifstream (a WAV for the fake codec, a firmware list), neither of which a page does; this one reads the file with stdio.
+#pragma once
+#include_next <fstream>
+#include <cstdio>
+#include <sstream>
+#include <string>
+#if !_LIBCPP_HAS_FILESYSTEM
+namespace std {
+template <> class basic_ifstream<char, char_traits<char>> : public istringstream {
+public:
+    explicit basic_ifstream(const string& path, ios_base::openmode = ios_base::in) {
+        FILE* f = fopen(path.c_str(), "rb");
+        if (!f) { setstate(ios_base::failbit); return; }
+        string text;
+        char block[2048];
+        for (size_t n; (n = fread(block, 1, sizeof(block), f)) > 0;) text.append(block, n);
+        fclose(f);
+        str(text);
+    }
+};
+} // namespace std
+#endif

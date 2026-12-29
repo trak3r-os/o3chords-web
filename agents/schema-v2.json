@@ -1,0 +1,247 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://o3chords.com/agents/schema-v2.json",
+ "title": "The projects of o3chords.com",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "version",
+  "site",
+  "idea",
+  "chords",
+  "projects"
+ ],
+ "properties": {
+  "version": {
+   "const": 2
+  },
+  "site": {
+   "type": "string",
+   "format": "uri",
+   "pattern": "^https?://"
+  },
+  "idea": {
+   "type": "string",
+   "minLength": 1
+  },
+  "chords": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "projects"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "projects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+     }
+    }
+   }
+  },
+  "projects": {
+   "type": "array",
+   "minItems": 9,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "note",
+     "chord",
+     "role",
+     "summary",
+     "page",
+     "markdown",
+     "needs",
+     "repository",
+     "branch",
+     "license",
+     "agent_entry",
+     "docs",
+     "build",
+     "test",
+     "caveats"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "note": {
+      "type": "string",
+      "pattern": "^[A-G][0-9]$"
+     },
+     "chord": {
+      "enum": [
+       "C major",
+       "F major",
+       "G major"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "page": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+     },
+     "markdown": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1
+     },
+     "repository": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+     },
+     "branch": {
+      "type": "string",
+      "minLength": 1
+     },
+     "license": {
+      "type": "string",
+      "description": "SPDX identifier"
+     },
+     "agent_entry": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The file an agent reads first in the repository"
+     },
+     "docs": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string",
+       "format": "uri",
+       "pattern": "^https?://"
+      }
+     },
+     "build": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "description": "Commands that fetch and compile. They change no device. Run in order, in one shell"
+     },
+     "test": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "description": "Commands that check the build. Run after build, in the folder where build ends"
+     },
+     "run": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "description": "Commands that start the program, after build. Some keep running"
+     },
+     "install": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "description": "Commands that change a device or a system: flashing, sudo, packages, reboot. Run them only when the owner of the device asks"
+     },
+     "play_in_browser": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+     },
+     "film": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+     },
+     "caveats": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "agent_control": {
+      "type": "object",
+      "properties": {
+       "mcp": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+       },
+       "add": {
+        "type": "string",
+        "minLength": 1
+       },
+       "tools": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https?://"
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "mcp",
+       "add",
+       "tools",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ }
+}

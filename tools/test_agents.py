@@ -29,7 +29,8 @@ with sync_playwright() as pw:
         links = p.eval_on_selector_all('a', 'links=>links.map(a=>a.href)')
         for path in ('/llms.txt', '/agents/guide.md'):
             links.extend(re.findall(r'https://o3chords.com/[^)]+', p.request.get(base+path).text()))
-        for link in set(links):
+        ours = {urlsplit(base).netloc, 'o3chords.com', 'www.o3chords.com'}
+        for link in {link for link in links if urlsplit(link).netloc in ours}:
             assert p.request.get(base + urlsplit(link).path).ok, link
         p.get_by_text('Together demo').click()
         p.wait_for_selector('#pads button')

@@ -1,34 +1,73 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Hub · o3Chords</title>
-<link rel="stylesheet" href="/hub.css?v=3">
+<title>Agent Hub · o3chords.com</title>
+<meta name="description" content="The nine projects of o3chords.com as files an AI agent can read: a catalogue with commands and licences, Markdown copies of every page, and what not to assume.">
+<link rel="canonical" href="https://o3chords.com/agents/">
+<link rel="alternate" type="text/markdown" href="guide.md" title="The guide for agents">
+<link rel="alternate" type="application/json" href="catalog-v2.json" title="Catalogue of the nine projects">
+<link rel="icon" href="/art/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hub.css?v=5">
 <style>
-main.wrap{max-width:48rem;padding-block:3rem}
-main h1{font-size:clamp(2.4rem,8vw,5rem);margin:2rem 0 1rem}
-main h2{font-size:1.45rem;margin:0 0 .4rem}
-main p{margin:.5rem 0 1rem}
-article{border-left:5px solid var(--own);padding-left:1rem;margin:2rem 0}
+main.wrap{max-width:62rem;padding-block:2.5rem 5rem}
+main h1{margin:1.6rem 0 1rem}
+main h2{font-size:1.8rem;margin:3.2rem 0 .7rem}
+main p{max-width:44em;margin:.5rem 0 1rem}
+main table{margin-top:1rem;font-size:16px}
+main th,main td{padding:12px 20px 12px 0;width:auto}
+main tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+main tbody th::before{content:"";display:inline-block;width:12px;height:13px;margin-right:10px;background:var(--own);clip-path:polygon(44% 0,100% 0,56% 100%,0 100%)}
+code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre{overflow-x:auto;background:var(--mist);padding:18px 20px;border-radius:4px;margin:1rem 0}
+.files{border-top:1px solid var(--rule)}.files li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.files a{font-weight:600}
+@media(max-width:760px){.files li{grid-template-columns:minmax(0,1fr)}main tbody td{display:block;padding:3px 0}main tbody th{padding-bottom:4px}}
 </style>
 <script defer src="/counts.js" data-page="/agents/"></script>
+</head>
+<body>
 <main class="wrap">
-<a href="/">← o3chords.com</a>
+<a class="brand" href="/"><svg viewBox="0 0 45 18" aria-hidden="true"><path class="o3" d="M8 0h10l-8 18H0z"/><path class="rpi" d="M21.5 0h10l-8 18h-10z"/><path class="zero" d="M35 0h10l-8 18H27z"/></svg>o3chords.com</a>
 <h1>Agent Hub</h1>
-<p>The project owner confirms testing the hardware and enclosures for all three builds. Firmware release status is separate.</p>
-<p>Find a build plan, check a connection or explore the sounds shipped with the browser synth.</p>
-<nav><a href="/llms.txt">llms.txt</a> · <a href="guide.md">Markdown guide</a> · <a href="catalog-v1.json">Catalog v1</a> · <a href="schema-v1.json">JSON Schema</a></nav>
-<article class="o3"><h2>o3Chords</h2>
-<p>Turn a key press into a MIDI chord. The joystick guide targets a preview branch. Non-commercial licence.</p>
-<a href="/o3chords/build.html">Build the controller</a></article>
-<article class="rpi"><h2>rpi-audio</h2>
-<p>Host USB devices and mix their audio. Check the Pi model before printing the case.</p>
-<a href="/rpi-audio/build/">Build the hub</a></article>
-<article class="zero"><h2>zero-synth · ZERO-OS</h2>
-<p>Play MIDI through a Pi Zero. Check host and device roles first. Read the power warning before connecting a Tracker.</p>
-<a href="/zero-synth/build.html">Build the synth</a></article>
+<p>Give this address to your agent and ask it to help you choose, build, play or change one of the nine projects. Everything it needs is in plain files: no account, no key, nothing to scrape. It should ask you before it installs anything on a device.</p>
+<ul class="files">
+<li><a href="/llms.txt">llms.txt</a><span>Where to start: the projects in one line each, and the other files</span></li>
+<li><a href="catalog-v2.json">catalog-v2.json</a><span>Repository, branch, licence, parts, the file to read first, build and test commands, and limits of each project; commands that change a device are listed apart (<a href="schema-v2.json">schema</a>)</span></li>
+<li><a href="guide.md">guide.md</a><span>How to help somebody with them, and what not to assume</span></li>
+<li><a href="/llms-full.txt">llms-full.txt</a><span>The guide and the nine project pages in one file</span></li>
+<li><a href="/index.md">index.md</a><span>Every page has a Markdown copy beside it: <code>/o3-303/</code> is also <code>/o3-303/index.md</code></span></li>
+</ul>
+
+<h2>Something to ask</h2>
+<pre>Read https://o3chords.com/llms.txt. I have a Raspberry Pi Zero, an OLED
+display and an encoder. Which project can I build, and what do I need to buy?</pre>
+<pre>Read https://o3chords.com/o3-sdk/index.md and the AGENTS.md of that repository.
+Make me a drum machine for the Polyend Tracker and run it in the simulator.</pre>
+
+<h2>The file to read first in each repository</h2>
+<table><tbody>
+<!-- entries -->
+<tr class="o3"><th scope="row">o3Chords</th><td><a href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md">CLAUDE.md</a></td><td>CC-BY-NC-SA-4.0</td><td><a href="/o3chords/index.md">The page as Markdown</a></td></tr>
+<tr class="rpi"><th scope="row">rpi-audio</th><td><a href="https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md">README.md</a></td><td>GPL-3.0-or-later</td><td><a href="/rpi-audio/index.md">The page as Markdown</a></td></tr>
+<tr class="zero"><th scope="row">zero-synth</th><td><a href="https://github.com/trak3r-os/zero-synth/blob/main/AGENTS.md">AGENTS.md</a></td><td>MIT</td><td><a href="/zero-synth/index.md">The page as Markdown</a></td></tr>
+<tr class="os"><th scope="row">track3r-os</th><td><a href="https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md">CLAUDE.md</a></td><td>GPL-3.0-or-later</td><td><a href="/track3r-os/index.md">The page as Markdown</a></td></tr>
+<tr class="acid"><th scope="row">o3-303</th><td><a href="https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md">CLAUDE.md</a></td><td>GPL-3.0-or-later</td><td><a href="/o3-303/index.md">The page as Markdown</a></td></tr>
+<tr class="voice"><th scope="row">o3-voc03er</th><td><a href="https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md">AGENTS.md</a></td><td>GPL-3.0-or-later</td><td><a href="/o3-voc03er/index.md">The page as Markdown</a></td></tr>
+<tr class="kit"><th scope="row">o3-sdk</th><td><a href="https://github.com/trak3r-os/o3-sdk/blob/main/AGENTS.md">AGENTS.md</a></td><td>GPL-3.0-or-later</td><td><a href="/o3-sdk/index.md">The page as Markdown</a></td></tr>
+<tr class="tj"><th scope="row">ScratchTJ</th><td><a href="https://github.com/trak3r-os/scratchTJ#readme">README.md</a></td><td>GPL-2.0-only</td><td><a href="/scratchtj/index.md">The page as Markdown</a></td></tr>
+<tr class="kubo"><th scope="row">KuboShow</th><td><a href="https://github.com/trak3r-os/kuboshow/blob/main/CLAUDE.md">CLAUDE.md</a></td><td>GPL-3.0-only</td><td><a href="/kuboshow/index.md">The page as Markdown</a></td></tr>
+<!-- /entries -->
+</tbody></table>
+
+<h2>A show an agent can run</h2>
+<p>KuboShow has an MCP server of its own. It runs on your Raspberry Pi, or on your computer with <code>--simulate</code>, and it changes scenes, effects and zones. Put your Pi's name in place of <code>kshow.local</code>, or <code>localhost</code> on your computer.</p>
+<pre>claude mcp add --transport http kuboshow http://kshow.local:8090/mcp</pre>
+
 <h2>Try WebMCP</h2>
 <p>Open the <a href="/#together">Together demo</a>. In supported browsers, tick “Allow demo tools” in the footer to share this page’s demo controls. Start audio yourself. An agent can read build plans, inspect the bank, choose a featured sound and silence the synth. Untick to revoke access. Reloading clears consent.</p>
-<p>The catalog works without WebMCP. Pictures on the front page are renders.</p>
+<p>These tools use <a href="catalog-v1.json">Catalog v1</a>, which has the first three projects and the sounds of the browser synth (<a href="schema-v1.json">schema</a>). Everything else works without WebMCP.</p>
 </main>
+</body>
 </html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuboShow Live: a light show from a Raspberry Pi and your phone</title>
+<meta name="description" content="Free projection mapping and live visuals on a Raspberry Pi 4: fit pictures to a building from your phone, move them with the music, and let the audience play on the wall.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://o3chords.com/kuboshow/">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
+<meta property="og:title" content="KuboShow Live: a light show from a Raspberry Pi and your phone">
+<meta property="og:description" content="Free projection mapping and live visuals on a Raspberry Pi 4: fit pictures to a building from your phone, move them with the music, and let the audience play on the wall.">
+<meta property="og:image" content="https://o3chords.com/kuboshow/social.jpg">
+<meta property="og:image:alt" content="KuboShow Live: a building with its windows lit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../family.css?v=2">
+<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../works/works.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KuboShow","description":"A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall.","url":"https://o3chords.com/kuboshow/","image":"https://o3chords.com/kuboshow/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-only.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/kuboshow","applicationCategory":"MultimediaApplication","operatingSystem":"Raspberry Pi 4","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script><!-- /data -->
+<script defer src="/counts.js" data-page="/kuboshow/"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="../o3chords/"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="./" aria-current="true"><em>G</em>KuboShow</a></li></ul></nav>
+<header class="top"><div class="wrap"><a class="name" href="./">KuboShow</a>
+<nav aria-label="KuboShow"><a href="#wall">The wall</a><a href="#audience">Audience</a><a href="#desk">The desk</a><a href="#tutorial">Tutorial</a><a href="#install">Install</a><a href="https://github.com/trak3r-os/kuboshow">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<h1>A light show from a Raspberry Pi and your phone</h1>
+<div class="under"><p class="lead">KuboShow Live is a desk for live visuals and projection mapping. It fits pictures to the windows and doors of a real building, moves them with the
+music, and lets the audience play on the wall.</p>
+<p class="go"><a class="btn" href="#install">Install it</a><a class="more" href="https://trak3r-os.github.io/kuboshow/">Watch the full tutorial</a></p></div>
+<div class="player" id="film"><video playsinline preload="none" poster="img/film.webp" aria-label="KuboShow in fifty seconds: a building is photographed, its windows are found, looks are chosen, and guests paint, play and draw on the wall from their phones"><source src="film.mp4" type="video/mp4"></video>
+<button class="start"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the film, 0:53</span></button></div>
+<p class="fine">Recorded from the real desk with simulated inputs. The building is a drawing. The music comes from <a href="../track3r-os/">track3r-os</a>.</p>
+</div></section>
+<section id="wall"><div class="wrap"><h2>Fit the picture to the building</h2>
+<div class="pair"><div><img src="img/living-facade.webp" width="1280" height="540" alt="Twelve living walls on the same house front: light, fire, ice, ivy, bricks and glowing outlines, all of them around the windows and the door" loading="lazy"></div>
+<ol class="steps">
+<li><div><p><b>Open the desk on your phone</b> at the foot of the building.</p><p>It is a page on your own network. There is nothing to install.</p></div></li>
+<li><div><p><b>Take one photo.</b></p><p>The projector lights four marks; the desk finds the windows, the doors and the signs.</p></div></li>
+<li><div><p><b>Pick a look.</b></p><p>Each one is fitted to those shapes: lights around them, rain that parts over them, fire that climbs out.</p></div></li>
+<li><div><p><b>Nudge it until it fits,</b> and save the place for the next night.</p></div></li>
+</ol></div>
+<p class="fine rest">It takes about two minutes. For bigger walls it also does corners, keystone, a mesh for curved surfaces, and edge blending for up to four projectors. The blending has not been tried with two real projectors yet.</p></div></section>
+
+<section id="audience" class="lit"><div class="wrap"><h2>The audience plays on the wall</h2>
+<p class="lead">Guests scan a code on the wall and join from their phones.</p>
+<img class="wide" src="img/audience.webp" width="1456" height="728" alt="Six pictures of the wall: strokes of light, windows to break, an aquarium with drawn creatures, a pool with ripples, coloured windows to tap and a jungle" loading="lazy">
+<div class="facts">
+<div><h3>They paint</h3><p>Fingers leave light, water or sparks, each phone in its own colour.</p></div>
+<div><h3>They play</h3><p>Window Breaker, Building Pong and Whack the Window, on the outlines of the real building.</p></div>
+<div><h3>They draw</h3><p>A fish, a bird or a monster goes from the phone to an aquarium, a night sky or a jungle. You approve each drawing first.</p></div>
+</div></div></section>
+
+<section id="desk"><div class="wrap"><h2>The desk</h2>
+<div class="browser"><div role="tablist" aria-orientation="vertical" aria-label="The desk">
+<button role="tab" id="scr-t0" aria-controls="scr-0"><b>Play</b><span>Forty looks in five moods, effects you hold with a finger, and an autopilot</span></button>
+<button role="tab" id="scr-t1" aria-controls="scr-1"><b>Projection zones</b><span>A shader, a video, a colour or an outline on each surface</span></button>
+<button role="tab" id="scr-t2" aria-controls="scr-2"><b>Scenes</b><span>Save a look, give it a fade, run them as cues</span></button>
+<button role="tab" id="scr-t3" aria-controls="scr-3"><b>Timeline</b><span>Any control can move in time, or follow bass, beat, MIDI or OSC</span></button>
+<button role="tab" id="scr-t4" aria-controls="scr-4"><b>Demos</b><span>Ready-made demos, and 525 shaders that hold 25 frames a second or more on a Pi 4</span></button>
+<button role="tab" id="scr-t5" aria-controls="scr-5"><b>Effects</b><span>Thirty-two, from bloom to VHS tape</span></button>
+<button role="tab" id="scr-t6" aria-controls="scr-6"><b>Camera</b><span>People on the wall, cut out from the room, in 47 looks</span></button>
+<button role="tab" id="scr-t7" aria-controls="scr-7"><b>Amiga</b><span>A real Amiga plays its effects inside the show</span></button>
+</div><div class="shown">
+<figure role="tabpanel" id="scr-0" aria-labelledby="scr-t0"><img src="img/play.webp" width="1440" height="900" alt="The Play page: the picture on the wall, the autopilot, the looks of a mood and the effects" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-1" aria-labelledby="scr-t1"><img src="img/projection-zones.webp" width="1440" height="900" alt="Projection zones: shapes over the surfaces and the choice of content for each" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-2" aria-labelledby="scr-t2"><img src="img/scenes.webp" width="1440" height="1120" alt="Scene cards with thumbnails and a cue list with the live and the next cue" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-3" aria-labelledby="scr-t3"><img src="img/timeline.webp" width="1440" height="900" alt="The timeline with three animated tracks" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-4" aria-labelledby="scr-t4"><img src="img/demos.webp" width="1310" height="1254" alt="Twenty-two demos, one tile each" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-5" aria-labelledby="scr-t5"><img src="img/effects.webp" width="1310" height="1046" alt="The same scene with sixteen effects" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-6" aria-labelledby="scr-t6"><img src="img/camera-looks.webp" width="1600" height="600" alt="A dancer through the camera looks: hologram, fire, letters and more" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-7" aria-labelledby="scr-t7"><img src="img/amiga-live.webp" width="663" height="352" alt="The Amiga Live show: two Amiga screens at once, and the page on a guest’s phone for writing to the Amiga" loading="lazy"></figure>
+</div></div>
+</div></section>
+
+<section id="tutorial" class="lit"><div class="wrap"><h2>The whole desk in 22 minutes</h2>
+<ol class="reel">
+<li><a href="https://trak3r-os.github.io/kuboshow/#1"><img src="img/t01.webp" width="480" height="247" alt="" loading="lazy"><span>A tour of the desk</span><time>2:35</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#2"><img src="img/t02.webp" width="480" height="247" alt="" loading="lazy"><span>Play: a picture in one tap</span><time>1:45</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#3"><img src="img/t03.webp" width="480" height="247" alt="" loading="lazy"><span>Create event: your first show</span><time>1:39</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#4"><img src="img/t04.webp" width="480" height="247" alt="" loading="lazy"><span>The Desk: building a look</span><time>2:07</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#5"><img src="img/t05.webp" width="480" height="247" alt="" loading="lazy"><span>Scenes, cues and the show itself</span><time>1:34</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#6"><img src="img/t06.webp" width="480" height="247" alt="" loading="lazy"><span>Projection: fitting the wall</span><time>2:20</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#7"><img src="img/t07.webp" width="480" height="247" alt="" loading="lazy"><span>A building, from your phone</span><time>1:49</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#8"><img src="img/t08.webp" width="480" height="247" alt="" loading="lazy"><span>Movement: time, sound and rules</span><time>2:31</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#9"><img src="img/t09.webp" width="480" height="247" alt="" loading="lazy"><span>The Library: your content</span><time>1:36</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#10"><img src="img/t10.webp" width="480" height="247" alt="" loading="lazy"><span>Advanced: tools for bigger shows</span><time>2:07</time></a></li>
+<li><a href="https://trak3r-os.github.io/kuboshow/#11"><img src="img/t11.webp" width="480" height="247" alt="" loading="lazy"><span>The audience takes part</span><time>1:50</time></a></li>
+</ol></div></section>
+
+<section id="install" tabindex="-1"><div class="wrap two"><div><h2>Try it on your computer first</h2>
+<p class="lead">This starts the desk with pretend sound and MIDI. It needs Python 3.11 or later and no projector. Then open <code>127.0.0.1:8090</code>.</p></div>
+<div class="code"><pre><code>git clone https://github.com/trak3r-os/kuboshow.git
+cd kuboshow/live
+python3 shaderdesk/desk.py --headless --port 8090 --simulate</code></pre></div>
+<div><h2>Put it on a Raspberry Pi 4</h2>
+<p class="lead">The 1 GB model is enough. It starts with the Pi and draws straight to HDMI, with no desktop.</p></div>
+<div class="tight"><p>Copy <code>live/</code> to the Pi, install its packages and run <code>deploy/install.sh</code>. The desk shows its own address on the projector, with a code to scan.</p>
+<p class="go"><a class="more" href="https://github.com/trak3r-os/kuboshow#installation-on-the-raspberry-pi">The commands, step by step</a><a class="more" href="https://github.com/trak3r-os/kuboshow/blob/main/docs/MANUAL.md">The manual</a></p></div></div></section>
+
+<section id="agents" class="lit"><div class="wrap two"><div><h2>An agent can run the show</h2>
+<p class="lead">The desk is an MCP server. An agent can search the shaders, change a scene, edit a zone or run the cues while you watch the wall.</p>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/kuboshow#control-from-an-ai-agent-mcp">What it can do</a></p></div>
+<div class="code"><pre><code>claude mcp add --transport http kuboshow http://kshow.local:8090/mcp
+
+# or plain HTTP: the tools, with their JSON Schemas
+curl http://kshow.local:8090/api/agent</code></pre></div></div>
+<div class="wrap"><p class="note">KuboShow’s own code is GPL-3.0. The shaders and other assets come from many authors and keep their own licences; the Library can show only the ones you may use commercially. It is in development: the phone pages and the photo set-up have not been used on a real building yet.</p></div></section>
+</main>
+<!-- foot --><footer class="foot"><div class="wrap">
+<div class="own"><b>KuboShow</b><p>The G of o3chords.com. With o3-sdk and ScratchTJ it makes G major.</p>
+<p><a href="https://github.com/trak3r-os/kuboshow">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<nav aria-label="C major"><h2>C major</h2><ul><li><a href="../o3chords/">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="F major"><h2>F major</h2><ul><li><a href="../track3r-os/">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="G major"><h2>G major</h2><ul><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="./">KuboShow</a></li></ul></nav>
+<nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
+<p class="fine">Licence of KuboShow: GPL-3.0-only. <a href="../works/fonts/LICENSES.txt">Typefaces</a>. This is a community project.</p>
+</div></footer><!-- /foot -->
+</body>
+</html>

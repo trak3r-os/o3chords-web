@@ -11,7 +11,7 @@ Only https://o3chords.com can start measurement. The dedicated o3Chords property
 
 ## Reports
 
-Use Traffic acquisition → Session source / medium for referrals such as synthtopia.com and sessions, Pages and screens for paths, Demographic details for country and Events for demo_o3chords, demo_zero_os, demo_rpi_audio and demo_together. Respectively these measure active pads or phrases, running synth audio, panel controls or tours, and the joint demo startup. Each is emitted at most once per document. Counts cover consenting traffic from activation onward. Unlisted domains and missing referrers can appear as direct. Browser restrictions, blockers and reporting thresholds can reduce coverage.
+Use Traffic acquisition → Session source / medium for referrals such as synthtopia.com and sessions, Pages and screens for paths, Demographic details for country and Events for demo_o3chords, demo_zero_os, demo_rpi_audio, demo_together, demo_o3_303, demo_o3_voc03er and demo_scratchtj. Respectively these measure active pads or phrases, running synth audio, panel controls or tours, the joint demo startup, the two Tracker instruments switched on, and the deck switched on. Each is emitted at most once per document. Counts cover consenting traffic from activation onward. Unlisted domains and missing referrers can appear as direct. Browser restrictions, blockers and reporting thresholds can reduce coverage.
 
 The hidden same-origin frame loads only after opt-in and receives fixed page metadata. Withdrawal disables the tag and destroys the frame. The site has no custom identity, audio or MIDI fields. GA uses pseudonymous cookie IDs after consent.
 

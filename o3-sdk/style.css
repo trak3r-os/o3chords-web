@@ -1,0 +1,37 @@
+/* o3-sdk: the halftone of its logo, on paper. Black where the machine is, paper where you write. */
+@font-face{font-family:Martian;src:url(../works/fonts/martian.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-display:swap}
+:root{--bg:#f0eee7;--ink:#141414;--soft:#56544e;--rule:#c9c5ba;--panel:#fff;--own:#141414;--on:#f0eee7;--mark:#d63020;--head:Martian;--h-weight:700;--h-track:-.045em;--h-lead:1.14;--r:0px;--dot:#141414}
+h1,h2{font-stretch:88%}
+h1{font-size:clamp(32px,3.7vw,56px)}h2{font-size:clamp(25px,2.5vw,37px);max-width:24em}
+.name{font-stretch:88%;font-size:20px}
+.top{border-bottom:1px solid var(--ink)}
+.hero{position:relative;background:#0a0a0a;color:#f0eee7;--focus:#fff;isolation:isolate}
+/* the dots grow toward one corner, as in the logo */
+.hero::before,.made::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#fff 0 4.6px,transparent 5.2px) 0 0/15px 15px;mask:radial-gradient(130% 120% at 100% 0,#000 6%,transparent 58%);opacity:.34}
+main>.hero{padding-block:clamp(40px,4.6vw,72px) clamp(48px,5.4vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{margin-top:24px}.hero .go{margin-top:28px}.hero .player{margin-top:0}
+.hero .btn{background:#f0eee7;color:#141414}.start{background:var(--mark);color:#fff}
+.ink{background:#0a0a0a;color:#f0eee7;--bg:#0a0a0a;--ink:#f0eee7;--soft:#b5b1a6;--rule:#3b3933;--panel:#1c1b19;--own:#f0eee7;--on:#141414;--mark:#ff5a45}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,3.4vw,52px);border:1px solid var(--ink)}
+.halves>div{padding:clamp(22px,2.6vw,40px)}
+.halves>div+div{background:var(--ink);color:var(--bg)}
+.halves li{padding:11px 0;border-top:1px solid var(--rule)}.halves>div+div li{border-color:#3b3933}
+.halves h3{font-size:22px;margin-bottom:12px}.halves b{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,4vw,64px);align-items:start}
+.two .code{margin-top:0}.rest{margin-top:clamp(20px,2.4vw,32px)}
+.tight p+p{margin-top:14px}
+.made{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(26px,3vw,44px)}
+.made::before{content:none}
+.made a{text-decoration:none}.made img{width:100%;aspect-ratio:5/3;object-fit:cover;object-position:top;border:1px solid var(--ink)}.made h3{margin-top:14px;font-size:22px}.made a:hover h3{text-decoration:underline}
+.made p{color:var(--soft)}
+#made .note{margin-top:44px}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.halves,.made{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){#start .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero::before{mask:radial-gradient(100% 34% at 100% 0,#000 6%,transparent 70%)}}
+/* the screens are 800 px wide: never stretched, and smoothed where they are made smaller */
+.browser figure img.pixel{max-width:800px;margin-inline:auto}
+@media(max-width:1399px) and (max-resolution:1.5dppx){.pixel{image-rendering:auto}}
+/* the ring takes the colour of what is around the button, not of its label */
+.hero .btn:focus-visible{outline-color:#fff}.hero .start:focus-visible{outline-color:#141414}

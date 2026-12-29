@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>o3-303: turn a Polyend Tracker into an acid bass machine</title>
+<meta name="description" content="Free firmware for the Polyend Tracker: a 303-style voice, a sequencer on the 48 pads, growl, wobble and a performance screen. Play the real firmware in the browser.">
+<meta name="theme-color" content="#0d0708">
+<link rel="canonical" href="https://o3chords.com/o3-303/">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
+<meta property="og:title" content="o3-303: turn a Polyend Tracker into an acid bass machine">
+<meta property="og:description" content="Free firmware for the Polyend Tracker: a 303-style voice, a sequencer on the 48 pads, growl, wobble and a performance screen. Play the real firmware in the browser.">
+<meta property="og:image" content="https://o3chords.com/o3-303/social.jpg">
+<meta property="og:image:alt" content="o3-303: a line of sixteen steps over eight knobs">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../family.css?v=2">
+<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../works/works.js"></script>
+<link rel="stylesheet" href="../works/tracker/unit.css">
+<script defer src="../works/tracker/tracker.js"></script>
+<script defer src="../works/tracker/unit.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"o3-303","description":"Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads.","url":"https://o3chords.com/o3-303/","image":"https://o3chords.com/o3-303/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-or-later.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/o3-303","applicationCategory":"MultimediaApplication","operatingSystem":"Polyend Tracker, the first one","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script><!-- /data -->
+<script defer src="/counts.js" data-page="/o3-303/"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="../o3chords/"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="./" aria-current="true"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<header class="top"><div class="wrap"><a class="name" href="./">o3-303</a>
+<nav aria-label="o3-303"><a href="#listen">Listen</a><a href="#screens">Screens</a><a href="#film">Tutorial</a><a href="#install">Install</a><a href="https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md">Manual</a><a href="https://github.com/trak3r-os/o3-303">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<div class="say"><h1>Turn a Polyend Tracker into an acid bass machine</h1>
+<div><p class="lead">o3-303 is a whole firmware: a voice in the spirit of the TB-303, a sequencer you play on the 48 pads, and a screen made for performing.</p>
+<p class="go"><a class="btn" href="https://github.com/trak3r-os/o3-303/releases">Get it</a><a class="more" href="#install">How to install it</a></p></div></div>
+<div class="stage"><div><div class="unit" data-app="o3-303" data-first><div class="lcd"><img src="img/home.webp" width="800" height="480" alt="The first screen of o3-303 while a line plays: sixteen steps with accents and slides over eight knobs"><button class="btn start"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play it here</span></button></div></div>
+<div class="under-unit"><button class="btn quiet unit-off" disabled>Switch off</button></div></div>
+<ul class="tries" aria-label="Things to try">
+<li><button data-do="tap:play"><b>Play and stop</b><span>Play</span></button></li>
+<li><button data-do="tap:song tap:pattern tap:f1 turn:34 wait:900 turn:-34"><b>Open the filter</b><span>F1 and the wheel</span></button></li>
+<li><button data-do="tap:song tap:pattern tap:pattern hold:shift tap:f2 let:shift"><b>Roll a new line</b><span>Pattern, then Shift + F2</span></button></li>
+<li><button data-do="tap:instr"><b>Growl</b><span>Instr, and again to stop it</span></button></li>
+<li><button data-do="tap:fx"><b>Wobble</b><span>Fx, and again to stop it</span></button></li>
+<li><button data-do="tap:song tap:performance wait:300 down:14 wait:900 up:14 wait:200 down:15 wait:700 up:15 wait:300 down:17 wait:1900 up:17 wait:300 down:19 wait:1000 up:19"><b>Break the beat</b><span>Perform and the second row</span></button></li>
+<li><button data-do="tap:song tap:performance pad:36 pad:39 pad:41 wait:120 pad:43 wait:120 pad:46 pad:43 pad:41 pad:39 pad:36"><b>Play over it</b><span>The bottom row is a keyboard</span></button></li>
+</ul></div>
+<p class="fine">This is the real firmware, compiled for the browser: the same code, the same screen, the same sound. There is no card here, so nothing is saved.</p>
+</div></section>
+<section id="listen" class="lit"><div class="wrap"><h2>One line, five ways</h2>
+<ul class="tracks">
+<li><button aria-label="Play The plain voice"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>The plain voice</b><span class="soft">Cutoff up and down, nothing else</span></p><time data-length="11">0:11</time><audio preload="none" src="audio/line.mp3"></audio></li>
+<li><button aria-label="Play Growl"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>Growl</b><span class="soft">A vowel filter and a comb, swept by hand</span></p><time data-length="10">0:10</time><audio preload="none" src="audio/growl.mp3"></audio></li>
+<li><button aria-label="Play Wobble"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>Wobble</b><span class="soft">An LFO in time with the beat, its rate changed on the pads</span></p><time data-length="10">0:10</time><audio preload="none" src="audio/wobble.mp3"></audio></li>
+<li><button aria-label="Play Rolls and tape stop"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>Rolls and tape stop</b><span class="soft">The beat freezes, speeds up, stops and runs backwards</span></p><time data-length="11">0:11</time><audio preload="none" src="audio/rolls.mp3"></audio></li>
+<li><button aria-label="Play Tract"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>Tract</b><span class="soft">The line goes through a model of a mouth</span></p><time data-length="10">0:10</time><audio preload="none" src="audio/tract.mp3"></audio></li>
+</ul>
+</div></section>
+
+<section id="screens"><div class="wrap"><h2>The screens</h2>
+<div class="browser"><div role="tablist" aria-orientation="vertical" aria-label="Screens">
+<button role="tab" id="scr-t0" aria-controls="scr-0"><b>Steps</b><span>Notes, accents, slides and ties, and one knob that moves with each step</span></button>
+<button role="tab" id="scr-t1" aria-controls="scr-1"><b>Generator</b><span>Choose a root, a scale and how busy it is; it writes the line</span></button>
+<button role="tab" id="scr-t2" aria-controls="scr-2"><b>Perform</b><span>Mutes, rolls, tape stop, wobble rates and a keyboard under your fingers</span></button>
+<button role="tab" id="scr-t3" aria-controls="scr-3"><b>Modded</b><span>Thirteen changes to the circuit, in the way of the Devil Fish</span></button>
+<button role="tab" id="scr-t4" aria-controls="scr-4"><b>Growl</b><span>Vowel, formant and comb</span></button>
+<button role="tab" id="scr-t5" aria-controls="scr-5"><b>Wobble</b><span>Rate, shape, depth and what it moves</span></button>
+<button role="tab" id="scr-t6" aria-controls="scr-6"><b>Tract</b><span>A mouth at the end of the voice: vowel, tongue and lips</span></button>
+<button role="tab" id="scr-t7" aria-controls="scr-7"><b>Effects</b><span>Five kinds of distortion and a delay in time</span></button>
+<button role="tab" id="scr-t8" aria-controls="scr-8"><b>Library</b><span>512 lines and sounds in eight banks to start from</span></button>
+<button role="tab" id="scr-t9" aria-controls="scr-9"><b>Song</b><span>Patterns in order, with repeats and transposes</span></button>
+</div><div class="shown">
+<figure role="tabpanel" id="scr-0" aria-labelledby="scr-t0"><img class="pixel" src="img/home.webp" width="800" height="480" alt="The steps of a line with its accents and slides" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-1" aria-labelledby="scr-t1"><img class="pixel" src="img/generator.webp" width="800" height="480" alt="The generator: root, scale, density, accents, slides, lowest and highest note" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-2" aria-labelledby="scr-t2"><img class="pixel" src="img/perform.webp" width="800" height="480" alt="The Perform screen: four rows of actions for the pads" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-3" aria-labelledby="scr-t3"><img class="pixel" src="img/modded.webp" width="800" height="480" alt="The Modded screen: soft attack, decay, accent decay, slide and sweep" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-4" aria-labelledby="scr-t4"><img class="pixel" src="img/growl.webp" width="800" height="480" alt="The Growl screen: sixteen steps over knobs for the vowel, the formant and the comb" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-5" aria-labelledby="scr-t5"><img class="pixel" src="img/wobble.webp" width="800" height="480" alt="The Wobble screen: sixteen steps over knobs for the rate, shape, depth and target" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-6" aria-labelledby="scr-t6"><img class="pixel" src="img/tract.webp" width="800" height="480" alt="The Tract screen: sixteen steps over knobs for the vowel, tongue and lips" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-7" aria-labelledby="scr-t7"><img class="pixel" src="img/fx.webp" width="800" height="480" alt="The effects: drive, tone, model and delay" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-8" aria-labelledby="scr-t8"><img class="pixel" src="img/library.webp" width="800" height="480" alt="The library: eight banks of 64 lines, with a preview of the line" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-9" aria-labelledby="scr-t9"><img class="pixel" src="img/song.webp" width="800" height="480" alt="The Song screen with five rows" loading="lazy"></figure>
+</div></div></div></section>
+
+<section class="film lit" id="film" tabindex="-1"><div class="wrap"><h2>From the first line to a whole song</h2>
+<div class="player" id="tutorial" data-video="bUtB6O8NINg" data-title="o3-303: the tutorial">
+<img src="img/film.webp" width="1280" height="720" alt="A frame of the tutorial: the steps of a line, the pads and the keys to press" loading="lazy">
+<a class="start" href="https://www.youtube.com/watch?v=bUtB6O8NINg"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the tutorial, 4:06</span></a></div>
+<ol class="chapters">
+<li><button data-at="0"><span>0:00</span>In 30 seconds</button></li>
+<li><button data-at="23"><span>0:23</span>The panel</button></li>
+<li><button data-at="35"><span>0:35</span>The voice</button></li>
+<li><button data-at="79"><span>1:19</span>Write a line</button></li>
+<li><button data-at="109"><span>1:49</span>The library</button></li>
+<li><button data-at="136"><span>2:16</span>The four sounds</button></li>
+<li><button data-at="179"><span>2:59</span>Drive and delay</button></li>
+<li><button data-at="192"><span>3:12</span>Perform</button></li>
+<li><button data-at="227"><span>3:47</span>Song and takes</button></li>
+</ol>
+<p class="fine">It loads from YouTube when you play it.</p></div></section>
+
+<section id="inside"><div class="wrap"><h2>What is in it</h2>
+<div class="facts">
+<div><h3>The voice</h3><ul><li>Saw or square, cutoff, resonance, envelope and accent</li><li>The filter comes from Open303, by Robin Schmidt</li><li>One switch turns every mod off, to hear the plain voice</li></ul></div>
+<div><h3>The sequencer</h3><ul><li>48 patterns of 1 to 64 steps</li><li>Ratchets, chance, and a knob value of its own for any step</li><li>Knob moves recorded as motion</li></ul></div>
+<div><h3>On stage</h3><ul><li>Eight snapshots of the sound, and a morph between them</li><li>Rolls, builds, tape stop and reverse</li><li>Pads that latch, so your hands are free</li></ul></div>
+<div><h3>With other gear</h3><ul><li>MIDI over USB and DIN: notes, clock and learn</li><li>Stereo audio over USB</li><li>Records what you play as a WAV on the card</li></ul></div>
+</div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md">The player’s manual, with every screen</a><a class="more" href="https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md">What is new</a></p></div></section>
+
+<section id="install" class="lit" tabindex="-1"><div class="wrap"><h2>Put it on your Tracker</h2>
+<ol class="steps">
+<li><div><p><b>Back up the whole card,</b> and keep the firmware you use now on your computer. It is your way back.</p></div></li>
+<li><div><p><b>Download</b> <code>o3-303-….ptf</code> from the <a href="https://github.com/trak3r-os/o3-303/releases">releases</a>.</p></div></li>
+<li><div><p><b>Move every <code>.ptf</code> out of <code>Firmware/</code></b> on the card. Copy the new one in and rename the copy <code>PolyendTracker_0.0.1.ptf</code>.</p><p>It has to be the only one in that folder.</p></div></li>
+<li><div><p><b>Put the card back and press the Tracker’s hidden reset button.</b></p><p>To go back, do the same with the official file.</p></div></li>
+</ol>
+<p class="fine after">The <a href="https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md#2-install-it-and-go-back-to-the-stock-firmware">manual</a> has every detail. Your Tracker projects stay as they are: o3-303 writes only in its own folder and in <code>Samples/</code>.</p></div></section>
+
+<section id="build"><div class="wrap two"><div><h2>Build it</h2>
+<p class="lead">Put it next to <a href="../o3-sdk/">o3-sdk</a>, the kit it is made with. The simulator and the tests need no Tracker.</p>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-303">The code on GitHub</a><a class="more" href="https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md">Rules for people and agents</a></p></div>
+<div class="code"><pre><code>git clone https://github.com/trak3r-os/o3-sdk.git
+git clone https://github.com/trak3r-os/o3-303.git
+cd o3-303
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host</code></pre></div></div>
+<div class="wrap"><p class="note">o3-303 is a pre-release and needs more testing. It is unofficial: not affiliated with or endorsed by Polyend or Roland, whose names only say what it runs on and what it is inspired by. You install it at your own risk. GPL-3.0-or-later. The player on this page is built from the same sources; <a href="../works/tracker/LICENSES.txt">its licences</a>.</p></div></section>
+</main>
+<!-- foot --><footer class="foot"><div class="wrap">
+<div class="own"><b>o3-303</b><p>The A of o3chords.com. With track3r-os and o3-voc03er it makes F major.</p>
+<p><a href="https://github.com/trak3r-os/o3-303">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<nav aria-label="C major"><h2>C major</h2><ul><li><a href="../o3chords/">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="F major"><h2>F major</h2><ul><li><a href="../track3r-os/">track3r-os</a></li><li><a href="./">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="G major"><h2>G major</h2><ul><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
+<nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
+<p class="fine">Licence of o3-303: GPL-3.0-or-later. <a href="../works/fonts/LICENSES.txt">Typefaces</a> · <a href="../works/tracker/LICENSES.txt">The instrument on this page</a>. This is a community project, with no link to Polyend.</p>
+</div></footer><!-- /foot -->
+</body>
+</html>

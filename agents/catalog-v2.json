@@ -1,0 +1,446 @@
+{
+ "version": 2,
+ "site": "https://o3chords.com/",
+ "idea": "Every project is a note; every group of three is a chord.",
+ "chords": [
+  {
+   "name": "C major",
+   "projects": [
+    "o3chords",
+    "rpi-audio",
+    "zero-synth"
+   ]
+  },
+  {
+   "name": "F major",
+   "projects": [
+    "track3r-os",
+    "o3-303",
+    "o3-voc03er"
+   ]
+  },
+  {
+   "name": "G major",
+   "projects": [
+    "o3-sdk",
+    "scratchtj",
+    "kuboshow"
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "o3chords",
+   "name": "o3Chords",
+   "note": "C4",
+   "chord": "C major",
+   "role": "Chord controller",
+   "summary": "One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.",
+   "page": "https://o3chords.com/o3chords/",
+   "markdown": "https://o3chords.com/o3chords/index.md",
+   "needs": [
+    "ESP32-S3 DevKitC-1",
+    "4x4 keypad",
+    "joystick",
+    "module with 1.3 inch OLED (SH1106), encoder and two buttons",
+    "USB-C data cable",
+    "printed case",
+    "PlatformIO to build"
+   ],
+   "repository": "https://github.com/trak3r-os/esp-o3Chords",
+   "branch": "feature/live-joystick",
+   "license": "CC-BY-NC-SA-4.0",
+   "agent_entry": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md",
+   "docs": {
+    "Build guide": "https://o3chords.com/o3chords/build.html",
+    "Learn to play it": "https://o3chords.com/o3chords/learn.html",
+    "README": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/README.md",
+    "Manual": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md",
+    "Before the first flash": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/hardware-checklist.md"
+   },
+   "build": [
+    "git clone -b feature/live-joystick https://github.com/trak3r-os/esp-o3Chords.git",
+    "cd esp-o3Chords",
+    "pio run -e esp32s3"
+   ],
+   "test": [
+    "./test/run_tests.sh"
+   ],
+   "install": [
+    "pio run -e esp32s3 -t upload"
+   ],
+   "play_in_browser": "https://o3chords.com/o3chords/#play",
+   "film": "https://www.youtube.com/watch?v=absddkiOmu8",
+   "caveats": [
+    "It makes no sound by itself: it sends MIDI.",
+    "The joystick screens live in the branch feature/live-joystick; main and its manual are older.",
+    "CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.",
+    "Before you flash a board that already works, back up its flash: see Before the first flash."
+   ]
+  },
+  {
+   "id": "rpi-audio",
+   "name": "rpi-audio",
+   "note": "E4",
+   "chord": "C major",
+   "role": "USB hub and mixer",
+   "summary": "Hosts USB instruments, mixers and controllers, and gives them to a computer or sampler as one sound card.",
+   "page": "https://o3chords.com/rpi-audio/",
+   "markdown": "https://o3chords.com/rpi-audio/index.md",
+   "needs": [
+    "Raspberry Pi 5 (the software also runs on a Pi 4)",
+    "Raspberry Pi OS Lite, 64-bit",
+    "USB-C power and data splitter",
+    "DAC, display and knob for the boxed version",
+    "printed case for the Pi 5"
+   ],
+   "repository": "https://github.com/trak3r-os/rpi5-audioface",
+   "branch": "main",
+   "license": "GPL-3.0-or-later",
+   "agent_entry": "https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md",
+   "docs": {
+    "User guide": "https://o3chords.com/rpi-audio/manual/",
+    "Build guide": "https://o3chords.com/rpi-audio/build/",
+    "README": "https://github.com/trak3r-os/rpi5-audioface/blob/main/README.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/rpi5-audioface.git",
+    "cd rpi5-audioface"
+   ],
+   "test": [
+    "python3 -m pytest -q tests"
+   ],
+   "install": [
+    "sudo ./install.sh",
+    "sudo reboot"
+   ],
+   "play_in_browser": "https://o3chords.com/rpi-audio/",
+   "film": "https://www.youtube.com/watch?v=absddkiOmu8",
+   "caveats": [
+    "install.sh changes the USB role of the Pi: read the build guide first.",
+    "For the box with DAC and display, install with sudo ./install.sh --hat (add --network for sound over the network).",
+    "To remove it: sudo ./install.sh --uninstall.",
+    "The printed case fits a Pi 5 only, and no part of it has been printed or test-fitted yet.",
+    "Tested with a Linux laptop and an Akai Force."
+   ]
+  },
+  {
+   "id": "zero-synth",
+   "name": "zero-synth",
+   "note": "G4",
+   "chord": "C major",
+   "role": "Synthesizer",
+   "summary": "36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.",
+   "page": "https://o3chords.com/zero-synth/",
+   "markdown": "https://o3chords.com/zero-synth/index.md",
+   "needs": [
+    "Raspberry Pi Zero v1.3",
+    "microSD card with Raspberry Pi OS Lite, 32-bit",
+    "0.96 inch SSD1306 OLED, 128x64, I2C",
+    "EC11 encoder with push key",
+    "8 jumper wires",
+    "micro-USB data cable"
+   ],
+   "repository": "https://github.com/trak3r-os/zero-synth",
+   "branch": "main",
+   "license": "MIT",
+   "agent_entry": "https://github.com/trak3r-os/zero-synth/blob/main/AGENTS.md",
+   "docs": {
+    "Build guide": "https://o3chords.com/zero-synth/build.html",
+    "Learn to play it": "https://o3chords.com/zero-synth/play.html",
+    "README": "https://github.com/trak3r-os/zero-synth/blob/main/README.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/zero-synth.git",
+    "cd zero-synth",
+    "scripts/build.sh"
+   ],
+   "test": [
+    "scripts/test.sh"
+   ],
+   "install": [
+    "sudo scripts/install-dependencies.sh",
+    "sudo scripts/install.sh",
+    "sudo scripts/enable-panel.sh",
+    "sudo scripts/free-uart.sh",
+    "sudo reboot"
+   ],
+   "play_in_browser": "https://o3chords.com/zero-synth/",
+   "film": "https://www.youtube.com/watch?v=absddkiOmu8",
+   "caveats": [
+    "No audio jack: the sound leaves over USB.",
+    "Not a Zero 2 W: it is built for the ARMv6 chip and has only run on the Zero v1.3. An SH1106 screen has no driver.",
+    "On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.",
+    "Use one power source only; the build guide explains the USB roles.",
+    "MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md)."
+   ]
+  },
+  {
+   "id": "track3r-os",
+   "name": "track3r-os",
+   "note": "F4",
+   "chord": "F major",
+   "role": "Operating system",
+   "summary": "Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card.",
+   "page": "https://o3chords.com/track3r-os/",
+   "markdown": "https://o3chords.com/track3r-os/index.md",
+   "needs": [
+    "Polyend Tracker, the first one",
+    "its SD card",
+    "to build: CMake 3.20 or newer and a C++17 compiler"
+   ],
+   "repository": "https://github.com/trak3r-os/track3r-os",
+   "branch": "main",
+   "license": "GPL-3.0-or-later",
+   "agent_entry": "https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md",
+   "docs": {
+    "Manual": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md",
+    "Install guide": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md",
+    "Write a module": "https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md",
+    "Manual for agents": "https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/llms.txt"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/track3r-os.git",
+    "cd track3r-os",
+    "cmake -S . -B build-host",
+    "cmake --build build-host -j4"
+   ],
+   "test": [
+    "ctest --test-dir build-host -j4"
+   ],
+   "film": "https://www.youtube.com/watch?v=1N59jWskRK0",
+   "caveats": [
+    "Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.",
+    "To go back: put the official PolyendTracker_….ptf alone in Firmware/ on the card and press the hidden reset button. Read the whole install guide first, with the part about going back.",
+    "Do not use the Polyend Tool app to install it.",
+    "Download firmware only from the releases of the repository.",
+    "The module SDK is MIT."
+   ]
+  },
+  {
+   "id": "o3-303",
+   "name": "o3-303",
+   "note": "A4",
+   "chord": "F major",
+   "role": "Bass machine",
+   "summary": "Turns the Polyend Tracker into an acid bass machine: a voice in the spirit of the TB-303 and a sequencer played on the 48 pads.",
+   "page": "https://o3chords.com/o3-303/",
+   "markdown": "https://o3chords.com/o3-303/index.md",
+   "needs": [
+    "Polyend Tracker, the first one",
+    "its SD card",
+    "to build: CMake 3.24 or newer and a C++17 compiler"
+   ],
+   "repository": "https://github.com/trak3r-os/o3-303",
+   "branch": "main",
+   "license": "GPL-3.0-or-later",
+   "agent_entry": "https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md",
+   "docs": {
+    "Manual": "https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md",
+    "Changelog": "https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/o3-sdk.git",
+    "git clone https://github.com/trak3r-os/o3-303.git",
+    "cd o3-303",
+    "cmake -S . -B build-host",
+    "cmake --build build-host -j4"
+   ],
+   "test": [
+    "ctest --test-dir build-host --output-on-failure"
+   ],
+   "play_in_browser": "https://o3chords.com/o3-303/",
+   "film": "https://www.youtube.com/watch?v=bUtB6O8NINg",
+   "caveats": [
+    "Releases are marked as pre-releases: it needs more testing.",
+    "Needs o3-sdk cloned next to it.",
+    "Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.",
+    "To go back: put that file alone in Firmware/ on the card and press the hidden reset button.",
+    "Read section 2 of its manual before you install, with the part about going back: it needs more testing."
+   ]
+  },
+  {
+   "id": "o3-voc03er",
+   "name": "o3-voc03er",
+   "note": "C5",
+   "chord": "F major",
+   "role": "Vocoder",
+   "summary": "Turns the Polyend Tracker into a vocoder and talkbox: speak, sing or sample into it and play the voice as chords.",
+   "page": "https://o3chords.com/o3-voc03er/",
+   "markdown": "https://o3chords.com/o3-voc03er/index.md",
+   "needs": [
+    "Polyend Tracker, the first one",
+    "its SD card",
+    "to build: CMake 3.24 or newer and a C++17 compiler"
+   ],
+   "repository": "https://github.com/trak3r-os/o3-voc03er",
+   "branch": "main",
+   "license": "GPL-3.0-or-later",
+   "agent_entry": "https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md",
+   "docs": {
+    "Manual": "https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md",
+    "Changelog": "https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/o3-sdk.git",
+    "git clone https://github.com/trak3r-os/o3-voc03er.git",
+    "cd o3-voc03er",
+    "cmake -S . -B build-host",
+    "cmake --build build-host -j4"
+   ],
+   "test": [
+    "ctest --test-dir build-host --output-on-failure"
+   ],
+   "play_in_browser": "https://o3chords.com/o3-voc03er/",
+   "film": "https://www.youtube.com/watch?v=w21x74SoRpc",
+   "caveats": [
+    "Releases are marked as pre-releases: it needs more testing.",
+    "Needs o3-sdk cloned next to it.",
+    "Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.",
+    "To go back: put that file alone in Firmware/ on the card and press the hidden reset button."
+   ]
+  },
+  {
+   "id": "o3-sdk",
+   "name": "o3-sdk",
+   "note": "B4",
+   "chord": "G major",
+   "role": "Instrument kit",
+   "summary": "A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there.",
+   "page": "https://o3chords.com/o3-sdk/",
+   "markdown": "https://o3chords.com/o3-sdk/index.md",
+   "needs": [
+    "A computer with Linux, CMake 3.24 or newer, a C++17 compiler and Python 3",
+    "Polyend Tracker, only to run the result on hardware"
+   ],
+   "repository": "https://github.com/trak3r-os/o3-sdk",
+   "branch": "main",
+   "license": "GPL-3.0-or-later",
+   "agent_entry": "https://github.com/trak3r-os/o3-sdk/blob/main/AGENTS.md",
+   "docs": {
+    "Tour": "https://github.com/trak3r-os/o3-sdk/blob/main/docs/TOUR.md",
+    "Tutorial": "https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md",
+    "Recipes": "https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md",
+    "Reference": "https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/o3-sdk.git",
+    "python3 -I o3-sdk/tools/new_app.py myapp myapp --name MYAPP --git",
+    "cd myapp",
+    "cmake -S . -B build-host",
+    "cmake --build build-host -j4"
+   ],
+   "test": [
+    "ctest --test-dir build-host --output-on-failure",
+    "mkdir -p out",
+    "build-host/app/myapp_sim --scenario app/scenarios/boot.txt --out out"
+   ],
+   "film": "https://o3chords.com/o3-sdk/film.mp4",
+   "caveats": [
+    "An app made with the kit is a whole firmware: it replaces the one on the unit until you load another.",
+    "The image for the unit also needs the Arm GNU toolchain 15.3.rel1. The tutorial says how to install it on a unit and how to go back."
+   ]
+  },
+  {
+   "id": "scratchtj",
+   "name": "ScratchTJ",
+   "note": "D5",
+   "chord": "G major",
+   "role": "Turntable",
+   "summary": "A small scratch turntable to print: a hard-disk platter, a fader and a Raspberry Pi 2.",
+   "page": "https://o3chords.com/scratchtj/",
+   "markdown": "https://o3chords.com/scratchtj/index.md",
+   "needs": [
+    "Raspberry Pi 2",
+    "Raspberry Pi OS Lite, 32-bit",
+    "platter from a 3.5 inch hard disk",
+    "rotation sensor and Arduino Nano",
+    "scratch fader",
+    "sound card",
+    "printed parts"
+   ],
+   "repository": "https://github.com/trak3r-os/scratchTJ",
+   "branch": "main",
+   "license": "GPL-2.0-only",
+   "agent_entry": null,
+   "docs": {
+    "Hardware": "https://github.com/trak3r-os/scratchTJ/blob/main/docs/HARDWARE.md",
+    "Installation": "https://github.com/trak3r-os/scratchTJ/blob/main/docs/INSTALLATION.md",
+    "How to play it": "https://github.com/trak3r-os/scratchTJ/blob/main/docs/USAGE.md",
+    "Settings": "https://github.com/trak3r-os/scratchTJ/blob/main/docs/SETTINGS.md",
+    "Printed parts": "https://github.com/trak3r-os/scratchTJ/blob/main/enclosure/README.md"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/scratchTJ.git ~/ScratchTJ",
+    "cd ~/ScratchTJ/software",
+    "make -j4"
+   ],
+   "test": [
+    "cd ../hw_test",
+    "make all"
+   ],
+   "run": [
+    "cd ~/ScratchTJ/software",
+    "sudo LC_ALL=en_GB.utf8 nice -n -19 ./xwax"
+   ],
+   "play_in_browser": "https://o3chords.com/scratchtj/",
+   "film": "https://www.youtube.com/watch?v=dSP_wy3YE4I",
+   "caveats": [
+    "A fork of SC1000 and xwax; their authors keep their credit.",
+    "Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.",
+    "make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.",
+    "The deck in the browser is a model: it does not run the code of the instrument."
+   ]
+  },
+  {
+   "id": "kuboshow",
+   "name": "KuboShow",
+   "note": "G5",
+   "chord": "G major",
+   "role": "Light show",
+   "summary": "A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall.",
+   "page": "https://o3chords.com/kuboshow/",
+   "markdown": "https://o3chords.com/kuboshow/index.md",
+   "needs": [
+    "Raspberry Pi 4",
+    "projector or screen",
+    "phone or computer as the desk",
+    "Python 3.11 or later on the Pi"
+   ],
+   "repository": "https://github.com/trak3r-os/kuboshow",
+   "branch": "main",
+   "license": "GPL-3.0-only",
+   "agent_entry": "https://github.com/trak3r-os/kuboshow/blob/main/CLAUDE.md",
+   "docs": {
+    "Tutorial": "https://trak3r-os.github.io/kuboshow/",
+    "Manual": "https://github.com/trak3r-os/kuboshow/blob/main/docs/MANUAL.md",
+    "README": "https://github.com/trak3r-os/kuboshow/blob/main/README.md",
+    "Install on a Pi": "https://github.com/trak3r-os/kuboshow#installation-on-the-raspberry-pi",
+    "Control from an agent": "https://github.com/trak3r-os/kuboshow#control-from-an-ai-agent-mcp"
+   },
+   "build": [
+    "git clone https://github.com/trak3r-os/kuboshow.git",
+    "cd kuboshow/live"
+   ],
+   "test": [
+    "cd shaderdesk",
+    "python3 -m unittest discover -q"
+   ],
+   "run": [
+    "python3 shaderdesk/desk.py --headless --port 8090 --simulate"
+   ],
+   "film": "https://o3chords.com/kuboshow/film.mp4",
+   "caveats": [
+    "The shaders have their own licences: some allow no commercial use.",
+    "The tests need the Python packages Pillow, numpy and av.",
+    "Operator access is off by default: anyone on the network can edit and project."
+   ],
+   "agent_control": {
+    "mcp": "http://kshow.local:8090/mcp",
+    "add": "claude mcp add --transport http kuboshow http://kshow.local:8090/mcp",
+    "tools": "http://kshow.local:8090/api/agent",
+    "note": "kshow.local stands for the name or address of your Pi. With --simulate on this computer, use http://localhost:8090/mcp. It is not a public service. If operator access is on, send the header Authorization: Bearer with its token."
+   }
+  }
+ ]
+}

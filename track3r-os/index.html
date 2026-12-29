@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>track3r-os: a new operating system for the Polyend Tracker</title>
+<meta name="description" content="Free community firmware for the Polyend Tracker: your projects still open, MOD, S3M and MED songs import, and synths, effects and apps load from the SD card.">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="canonical" href="https://o3chords.com/track3r-os/">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
+<meta property="og:title" content="track3r-os: a new operating system for the Polyend Tracker">
+<meta property="og:description" content="Free community firmware for the Polyend Tracker: your projects still open, MOD, S3M and MED songs import, and synths, effects and apps load from the SD card.">
+<meta property="og:image" content="https://o3chords.com/track3r-os/social.jpg">
+<meta property="og:image:alt" content="track3r-os: the Pattern screen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../family.css?v=2">
+<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../works/works.js"></script>
+<script defer src="look.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"track3r-os","description":"Free community firmware for the Polyend Tracker: opens your projects, imports MOD, S3M and MED, and loads synths, effects and apps from the SD card.","url":"https://o3chords.com/track3r-os/","image":"https://o3chords.com/track3r-os/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-or-later.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/track3r-os","applicationCategory":"MultimediaApplication","operatingSystem":"Polyend Tracker, the first one","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script><!-- /data -->
+<script defer src="/counts.js" data-page="/track3r-os/"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="../o3chords/"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="./" aria-current="true"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="../o3-sdk/"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<header class="top"><div class="wrap"><a class="name" href="./">track3r-os</a>
+<nav aria-label="track3r-os"><a href="#listen">Listen</a><a href="#screens">Screens</a><a href="#film">Tutorial</a><a href="#install">Install</a><a href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md">Manual</a><a href="https://github.com/trak3r-os/track3r-os">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<div class="say"><h1>A new operating system for the Polyend Tracker</h1>
+<p class="lead">It replaces the software and keeps the hardware you know. Your projects still open, MOD, S3M and MED songs import, and new
+synths, effects and small apps load from the SD card. Free, and written from scratch.</p>
+<p class="go"><a class="btn" href="https://github.com/trak3r-os/track3r-os/releases/latest">Download the latest release</a><a class="more" href="#install">How to install it</a></p></div>
+<div class="unit"><div class="screen"><img class="pixel" src="img/amiga.webp" width="800" height="480" alt="The Pattern screen of track3r-os in the Amiga theme: twelve tracks of notes, instruments, volumes and effects" id="theme"></div>
+<p class="themes"><span><kbd>Shift</kbd> + <kbd>Master</kbd> changes the look</span><span role="group" aria-label="Theme"><button aria-pressed="true" data-theme="amiga">Amiga</button><button aria-pressed="false" data-theme="black">Black</button><button aria-pressed="false" data-theme="white">White</button></span></p></div>
+</div></section>
+<section id="listen"><div class="wrap"><h2>Music from its own engine</h2>
+<p class="lead">Rendered by the same code that plays on the unit, in the simulator.</p>
+<ul class="tracks">
+<li><button aria-label="Play The demo tune"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>The demo tune</b><span class="soft">Made on track3r-os: its TB-303, FM and chip synths, drum samples and a wave as a pad</span></p><time data-length="46">0:46</time><audio preload="none" src="audio/demo.mp3"></audio></li>
+<li><button aria-label="Play Neon Techno, by Drozerix"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>Neon Techno, by Drozerix</b><span class="soft">A MOD from the public domain, opened with Import</span></p><time data-length="45">0:45</time><audio preload="none" src="audio/neon.mp3"></audio></li>
+<li><button aria-label="Play The Hawk’s Claw, by Drozerix"><svg class="p1" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><svg class="p2" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button><p><b>The Hawk’s Claw, by Drozerix</b><span class="soft">Another public-domain MOD, played by the Amiga engine’s rules</span></p><time data-length="45">0:45</time><audio preload="none" src="audio/hawk.mp3"></audio></li>
+</ul>
+</div></section>
+
+<section id="screens" class="lit"><div class="wrap"><h2>The screens, as the unit draws them</h2>
+<div class="browser"><div role="tablist" aria-orientation="vertical" aria-label="Screens">
+<button role="tab" id="scr-t0" aria-controls="scr-0"><b>Pattern</b><span>Twelve tracks, up to 128 steps, two effects on every step</span></button>
+<button role="tab" id="scr-t1" aria-controls="scr-1"><b>Song</b><span>Chain up to 255 positions, as a list or on a timeline</span></button>
+<button role="tab" id="scr-t2" aria-controls="scr-2"><b>Instrument</b><span>The envelope and the filter are drawn while you edit them</span></button>
+<button role="tab" id="scr-t3" aria-controls="scr-3"><b>Synths from the card</b><span>TB-303, FM, SID, chip and sine load as modules</span></button>
+<button role="tab" id="scr-t4" aria-controls="scr-4"><b>Playback</b><span>Slices, wavetables and grains, with the live read position</span></button>
+<button role="tab" id="scr-t5" aria-controls="scr-5"><b>Sample editor</b><span>Cut, shape, convert, and 24 plugins with undo</span></button>
+<button role="tab" id="scr-t6" aria-controls="scr-6"><b>Mixer</b><span>Two inserts per track, sends, a limiter and a five-band master EQ</span></button>
+<button role="tab" id="scr-t7" aria-controls="scr-7"><b>DJ</b><span>Crossfade two groups of tracks, stutter, scratch, tape stop</span></button>
+<button role="tab" id="scr-t8" aria-controls="scr-8"><b>Recorder</b><span>Line in, microphone, radio or the mix itself, and a loop recorder</span></button>
+<button role="tab" id="scr-t9" aria-controls="scr-9"><b>Export</b><span>The song, a pattern, or one WAV per track</span></button>
+</div><div class="shown">
+<figure role="tabpanel" id="scr-0" aria-labelledby="scr-t0"><img class="pixel" src="img/pattern.webp" width="800" height="480" alt="The Pattern screen: notes of a kick, snare, hat, acid and bass track, with the current step on a blue row" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-1" aria-labelledby="scr-t1"><img class="pixel" src="img/song.webp" width="800" height="480" alt="The Song screen: the order of the patterns, with a bar for the tracks that play in each" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-2" aria-labelledby="scr-t2"><img class="pixel" src="img/filter.webp" width="800" height="480" alt="The Instrument screen: the filter response drawn as a curve, with a point on the cutoff" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-3" aria-labelledby="scr-t3"><img class="pixel" src="img/fm.webp" width="800" height="480" alt="The parameters of the FM synth: the algorithm as boxes and the envelopes of its four operators" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-4" aria-labelledby="scr-t4"><img class="pixel" src="img/wavetable.webp" width="800" height="480" alt="The Playback screen: a wavetable and the position it is reading" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-5" aria-labelledby="scr-t5"><img class="pixel" src="img/sample.webp" width="800" height="480" alt="The sample editor: a waveform with its selection and the edit keys" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-6" aria-labelledby="scr-t6"><img class="pixel" src="img/mixer.webp" width="800" height="480" alt="The Mixer: a level for every track with its sends" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-7" aria-labelledby="scr-t7"><img class="pixel" src="img/dj.webp" width="800" height="480" alt="The DJ page: groups A and B, band kills, a filter and a crossfader" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-8" aria-labelledby="scr-t8"><img class="pixel" src="img/record.webp" width="800" height="480" alt="The Recorder while it records: the input, its level and the waveform" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-9" aria-labelledby="scr-t9"><img class="pixel" src="img/stems.webp" width="800" height="480" alt="The File screen exporting stems, one file per track" loading="lazy"></figure>
+</div></div></div></section>
+
+<section id="inside"><div class="wrap"><h2>What you can do with it</h2>
+<div class="facts">
+<div><h3>Write</h3><ul><li>More than 60 step effects, chance conditions and Play Thru</li><li>Live recording with count-in, quantize and microtiming</li><li>39 scales, piano and isomorphic pads</li><li>Undo and redo for every edit</li></ul></div>
+<div><h3>Shape</h3><ul><li>64 instruments: samples, MIDI or modules</li><li>Four play engines: Modern, Amiga, 12-bit and 8-bit</li><li>WAV, AIFF and IFF 8SVX at any rate, always in tune</li><li>Envelopes and LFOs for wavetables</li></ul></div>
+<div><h3>Mix and perform</h3><ul><li>Eleven insert effects, tempo-synced where it helps</li><li>Scenes, live effects and custom play orders</li><li>A loop recorder of 1 to 16 bars that takes layers</li></ul></div>
+<div><h3>Connect</h3><ul><li>USB audio with 2 to 10 output channels</li><li>MIDI over USB and DIN, clock and MIDI Time Code in and out</li><li>MIDI Learn, recorded into lanes you can edit</li><li>The card as a USB disk while the unit plays</li></ul></div>
+<div><h3>Bring your songs</h3><ul><li>Projects of the original firmware open</li><li>MOD, S3M and MED import, with a report of what changed</li><li>Stems or a full mix as WAV for your DAW</li></ul></div>
+<div><h3>Extend it</h3><ul><li>Instruments, effects, importers and apps as files on the card</li><li>Tuner, scope, Euclidean rhythms, chord progressions, MIDI export</li><li>A module SDK under the MIT licence</li></ul></div>
+</div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/index.md">Read the manual, one chapter per screen</a><a class="more" href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/cheat_sheet.md">The cheat sheet</a></p></div></section>
+
+<section class="film lit" id="film" tabindex="-1"><div class="wrap"><h2>Every screen and every key, in eight minutes</h2>
+<div class="player" id="tutorial" data-video="1N59jWskRK0" data-title="track3r-os: the full tutorial">
+<img src="img/film.webp" width="1280" height="720" alt="The cover of the tutorial: the Pattern screen beside the words Full tutorial, every screen, every key" loading="lazy">
+<a class="start" href="https://www.youtube.com/watch?v=1N59jWskRK0"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Play the tutorial</span></a></div>
+<ol class="chapters">
+<li><button data-at="15"><span>0:15</span>Getting around</button></li>
+<li><button data-at="52"><span>0:52</span>Pattern</button></li>
+<li><button data-at="112"><span>1:52</span>The 48 pads</button></li>
+<li><button data-at="133"><span>2:13</span>Fill and transform</button></li>
+<li><button data-at="161"><span>2:41</span>Song</button></li>
+<li><button data-at="190"><span>3:10</span>Instruments</button></li>
+<li><button data-at="223"><span>3:43</span>Sound modules</button></li>
+<li><button data-at="242"><span>4:02</span>Samples</button></li>
+<li><button data-at="264"><span>4:24</span>Record</button></li>
+<li><button data-at="289"><span>4:49</span>Mixer</button></li>
+<li><button data-at="323"><span>5:23</span>Perform and DJ</button></li>
+<li><button data-at="356"><span>5:56</span>MIDI and Learn</button></li>
+<li><button data-at="378"><span>6:18</span>Files</button></li>
+<li><button data-at="400"><span>6:40</span>USB</button></li>
+<li><button data-at="417"><span>6:57</span>Apps</button></li>
+<li><button data-at="432"><span>7:12</span>Config</button></li>
+</ol>
+<p class="fine">No voice, only music and text. The keys light up on a drawing of the unit; the screens come from the simulator. Recorded before the current release, so a few screens have changed since. It loads from YouTube when you play it.</p></div></section>
+
+<section id="install"><div class="wrap"><h2>Put it on your Tracker</h2>
+<p class="lead">It installs from the SD card. The bootloader is separate and an update does not touch it, so the same way brings the official firmware back.</p>
+<ol class="steps">
+<li><div><p><b>Back up the whole card</b> and keep the official <code>PolyendTracker_….ptf</code> on your computer. It is your way back.</p></div></li>
+<li><div><p><b>Download</b> the <code>.ptf</code> and the two zips from the <a href="https://github.com/trak3r-os/track3r-os/releases/latest">latest release</a>.</p><p>Unzip the modules and the examples at the root of the card: the synths and the song importer live there.</p></div></li>
+<li><div><p><b>Copy the .ptf into <code>Firmware/</code></b> and rename the copy <code>PolyendTracker_0.0.1.ptf</code>.</p><p>It has to be the only <code>.ptf</code> in that folder. Do not use the Polyend Tool app: it accepts only official files.</p></div></li>
+<li><div><p><b>Start the update</b> from the Tracker’s own update menu, or with its hidden reset button.</p><p>When it is back, Config, INFO shows the version you installed. After this, updates are done on the unit: Config, INFO, <kbd>F8</kbd>.</p></div></li>
+</ol>
+<p class="fine after">The <a href="https://github.com/trak3r-os/track3r-os/blob/main/docs/manual/install.md">install guide</a> has every detail, and what to do if the file does not flash. track3r-os never saves by itself: press <kbd>F4</kbd> on the File screen before you switch off.</p></div></section>
+
+<section id="build" class="lit"><div class="wrap two"><h2>Build it, or write a module</h2>
+<div><p class="lead">The host build has a simulator that draws every screen, and more than 3,000 automated tests. No unit is needed to start.</p>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/track3r-os/blob/main/docs/guides/app-modules.md">Write an app or an effect</a><a class="more" href="https://github.com/trak3r-os/track3r-os/blob/main/CLAUDE.md">Rules for people and agents</a></p></div>
+<div class="code"><pre><code>git clone https://github.com/trak3r-os/track3r-os.git
+cd track3r-os
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host -j4</code></pre></div></div>
+<div class="wrap"><p class="note">track3r-os is unofficial community firmware. It is not affiliated with or endorsed by Polyend; “Polyend” and “Tracker” only name the hardware it runs on. You install it at your own risk. GPL-3.0-or-later; the module SDK is MIT.</p></div></section>
+</main>
+<!-- foot --><footer class="foot"><div class="wrap">
+<div class="own"><b>track3r-os</b><p>The F of o3chords.com. With o3-303 and o3-voc03er it makes F major.</p>
+<p><a href="https://github.com/trak3r-os/track3r-os">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<nav aria-label="C major"><h2>C major</h2><ul><li><a href="../o3chords/">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="F major"><h2>F major</h2><ul><li><a href="./">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="G major"><h2>G major</h2><ul><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
+<nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
+<p class="fine">Licence of track3r-os: GPL-3.0-or-later. <a href="../works/fonts/LICENSES.txt">Typefaces</a>. This is a community project, with no link to Polyend.</p>
+</div></footer><!-- /foot -->
+</body>
+</html>

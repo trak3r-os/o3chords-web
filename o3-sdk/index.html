@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>o3-sdk: build your own instrument on the Polyend Tracker</title>
+<meta name="description" content="A free C++ kit for the Polyend Tracker hardware: write the sound, the screens and the pads; the engine, the display, MIDI, USB audio, the simulator and the build are done.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://o3chords.com/o3-sdk/">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown, for agents">
+<meta property="og:title" content="o3-sdk: build your own instrument on the Polyend Tracker">
+<meta property="og:description" content="A free C++ kit for the Polyend Tracker hardware: write the sound, the screens and the pads; the engine, the display, MIDI, USB audio, the simulator and the build are done.">
+<meta property="og:image" content="https://o3chords.com/o3-sdk/social.jpg">
+<meta property="og:image:alt" content="o3-sdk: build your own instrument on the Polyend Tracker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="../family.css?v=2">
+<link rel="stylesheet" href="../works/works.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../works/works.js"></script>
+<!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"o3-sdk","description":"A kit to write whole instruments for the Polyend Tracker: you write the engine, and the screens, pads, files, simulator and tests are there.","url":"https://o3chords.com/o3-sdk/","image":"https://o3chords.com/o3-sdk/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-or-later.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/o3-sdk","codeRepository":"https://github.com/trak3r-os/o3-sdk","programmingLanguage":"C++"}</script><!-- /data -->
+<script defer src="/counts.js" data-page="/o3-sdk/"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="family" aria-label="Projects"><ul><li><a href="../"><i></i><b>o3chords.com</b></a></li><li><a href="../o3chords/"><em>C</em>o3Chords</a></li><li><a href="../rpi-audio/"><em>E</em>rpi-audio</a></li><li><a href="../zero-synth/"><em>G</em>zero-synth</a></li><li><a href="../track3r-os/"><em>F</em>track3r-os</a></li><li><a href="../o3-303/"><em>A</em>o3-303</a></li><li><a href="../o3-voc03er/"><em>C</em>o3-voc03er</a></li><li><a href="./" aria-current="true"><em>B</em>o3-sdk</a></li><li><a href="../scratchtj/"><em>D</em>ScratchTJ</a></li><li><a href="../kuboshow/"><em>G</em>KuboShow</a></li></ul></nav>
+<header class="top"><div class="wrap"><a class="name" href="./">o3-sdk</a>
+<nav aria-label="o3-sdk"><a href="#split">What you write</a><a href="#screens">Screens</a><a href="#start">Start</a><a href="#agents">With an agent</a><a href="https://github.com/trak3r-os/o3-sdk">GitHub</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap">
+<div class="say"><h1>Build your own instrument on the Polyend Tracker</h1>
+<p class="lead">o3-sdk is a kit for making whole instruments out of the Tracker’s pads, keys, screen and sound chip. You write the engine: the sound, the
+screens and what the pads do. The rest is already there, and it runs on your computer before it runs on the unit.</p>
+<p class="go"><a class="btn" href="#start">Start one</a><a class="more" href="https://github.com/trak3r-os/o3-sdk">See the code on GitHub</a></p></div>
+<div class="player" id="film"><video playsinline preload="none" poster="img/film.webp" aria-label="o3-sdk in forty seconds: a new instrument is made with one command, built, played in the simulator, given a new voice and played again"><source src="film.mp4" type="video/mp4"></video>
+<button class="start"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg><span>Watch one being made, 0:39</span></button></div>
+</div></section>
+<section id="split"><div class="wrap"><h2>You write the sound. The kit handles the machine.</h2>
+<div class="halves"><div><h3>What you write</h3><ul>
+<li><b>Units.</b> A table of values and a <code>process()</code> that fills 64 samples at a time</li>
+<li><b>Screens.</b> What 48 pads, 33 buttons, one encoder and an 800 × 480 display mean in your instrument</li>
+<li><b>A sequencer</b>, if it has one</li>
+<li><b>Tests</b> for the parts that can go wrong</li></ul></div>
+<div><h3>What you get</h3><ul>
+<li><b>The audio engine:</b> slots, inserts, sends, master and transport at 44.1 kHz</li>
+<li><b>The frame of every screen:</b> header, knob strip, soft keys, HELP and three themes</li>
+<li><b>MIDI, USB audio, recording and files</b> on the SD card</li>
+<li><b>A simulator</b> that draws the screen as a picture and writes the sound as a WAV</li>
+<li><b>The build:</b> one CMake call makes the simulator and the firmware image, with its checks</li>
+<li><b>Install over USB</b>, and a way back</li></ul></div></div></div></section>
+
+<section id="screens" class="ink"><div class="wrap"><h2>Screens you do not have to write</h2>
+<p class="lead">Every instrument made with the kit gets these. The pictures come from its simulator.</p>
+<div class="browser"><div role="tablist" aria-orientation="vertical" aria-label="Screens">
+<button role="tab" id="scr-t0" aria-controls="scr-0"><b>The first screen</b><span>What one command gives you: a voice, the pads as a keyboard, a pattern</span></button>
+<button role="tab" id="scr-t1" aria-controls="scr-1"><b>The frame</b><span>Tempo and load on top, eight knobs and eight soft keys below</span></button>
+<button role="tab" id="scr-t2" aria-controls="scr-2"><b>HELP</b><span>Shift + Config shows what each key does, drawn from your own table</span></button>
+<button role="tab" id="scr-t3" aria-controls="scr-3"><b>HELP for the pads</b><span>The same for the 48 pads</span></button>
+<button role="tab" id="scr-t4" aria-controls="scr-4"><b>Files</b><span>A picker for the card, with folders</span></button>
+<button role="tab" id="scr-t5" aria-controls="scr-5"><b>Recording</b><span>The input or the master, saved as a WAV; this view of it is the example’s own</span></button>
+<button role="tab" id="scr-t6" aria-controls="scr-6"><b>MIDI</b><span>Channels, clock and learn</span></button>
+<button role="tab" id="scr-t7" aria-controls="scr-7"><b>USB audio</b><span>From 2 to 11 channels, or a loop with the computer</span></button>
+<button role="tab" id="scr-t8" aria-controls="scr-8"><b>Three themes</b><span>Black, White and Amiga, for every screen</span></button>
+</div><div class="shown">
+<figure role="tabpanel" id="scr-0" aria-labelledby="scr-t0"><img class="pixel" src="img/template-play.webp" width="800" height="697" alt="The starter instrument: a chord held on the pads, three knobs and a sixteen-step pattern" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-1" aria-labelledby="scr-t1"><img class="pixel" src="img/frame.webp" width="800" height="480" alt="The frame of a screen: header, content, knob strip and soft keys" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-2" aria-labelledby="scr-t2"><img class="pixel" src="img/help-buttons.webp" width="800" height="480" alt="The help screen with the buttons of the Tracker and what each one does" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-3" aria-labelledby="scr-t3"><img class="pixel" src="img/help-pads.webp" width="800" height="480" alt="The help screen for the pads, with the note of each one" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-4" aria-labelledby="scr-t4"><img class="pixel" src="img/file-picker.webp" width="800" height="480" alt="The file picker with the files of the SD card" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-5" aria-labelledby="scr-t5"><img class="pixel" src="img/record.webp" width="800" height="480" alt="The example app while it records a take of the input" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-6" aria-labelledby="scr-t6"><img class="pixel" src="img/config-midi.webp" width="800" height="480" alt="The MIDI page of the settings" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-7" aria-labelledby="scr-t7"><img class="pixel" src="img/usb-profile.webp" width="800" height="480" alt="The USB audio page with the layout of the channels" loading="lazy"></figure>
+<figure role="tabpanel" id="scr-8" aria-labelledby="scr-t8"><img class="pixel" src="img/theme-white.webp" width="800" height="480" alt="The same screen in the White theme" loading="lazy"></figure>
+</div></div>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/TOUR.md">The whole tour, with what each one needs from you</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md#10-capabilities-the-whole-hardware-for-every-app">What has run on a real unit</a></p></div></section>
+
+<section id="start" tabindex="-1"><div class="wrap two"><div><h2>Start one</h2>
+<p class="lead">You need Linux, CMake 3.24 or newer, a C++17 compiler and Python 3. You do not need a Tracker yet: the simulator runs it on your computer.</p>
+<p class="go rest"><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/NEW-APP.md">The tutorial, from nothing to an image</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/COOKBOOK.md">Short recipes</a><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md">The reference</a></p></div>
+<div class="code"><pre><code>git clone https://github.com/trak3r-os/o3-sdk.git
+python3 -I o3-sdk/tools/new_app.py myapp myapp --name MYAPP --git
+
+cd myapp
+cmake -S . -B build-host
+cmake --build build-host -j4
+ctest --test-dir build-host
+
+mkdir -p out
+build-host/app/myapp_sim --scenario app/scenarios/boot.txt --out out</code></pre></div></div></section>
+
+<section id="agents" class="ink"><div class="wrap two top-line"><div><h2>Made to be built with an agent</h2>
+<p class="lead">You bring the idea and the ear. A coding agent can do the typing.</p></div>
+<div class="tight"><p>Every new project comes with <code>AGENTS.md</code>, <code>CLAUDE.md</code> and the skills to work on it. An agent can check its own work without a unit: it runs a scenario in the simulator, looks at the picture and measures the WAV.</p>
+<p>The rules it has to follow are written there too: no code from the official firmware, no blocking in the audio path, and nothing goes to a real unit without your word.</p>
+<p class="go"><a class="more" href="https://github.com/trak3r-os/o3-sdk/blob/main/AGENTS.md">Read AGENTS.md</a></p></div></div></section>
+
+<section id="made"><div class="wrap"><h2>Two instruments made with it</h2>
+<div class="made"><a href="../o3-303/"><img src="../o3-303/img/perform-morph.webp" width="800" height="480" alt="The PERFORM screen of o3-303" loading="lazy"><h3>o3-303</h3><p>An acid bass machine: a 303-style voice, a sequencer and a performance screen.</p></a>
+<a href="../o3-voc03er/"><img src="../o3-voc03er/img/hero.webp" width="800" height="697" alt="The vocoder screen of o3-voc03er" loading="lazy"><h3>o3-voc03er</h3><p>A vocoder and talkbox, played with chords from the 48 pads.</p></a></div>
+<p class="note">o3-sdk is unofficial. It is not affiliated with or endorsed by Polyend; “Polyend” and “Tracker” only name the hardware. An image made with it replaces the unit’s own software while it is installed, so keep a copy of your card first. GPL-3.0-or-later.</p></div></section>
+</main>
+<!-- foot --><footer class="foot"><div class="wrap">
+<div class="own"><b>o3-sdk</b><p>The B of o3chords.com. With ScratchTJ and KuboShow it makes G major.</p>
+<p><a href="https://github.com/trak3r-os/o3-sdk">GitHub</a> · <a href="index.md">This page as Markdown</a></p></div>
+<nav aria-label="C major"><h2>C major</h2><ul><li><a href="../o3chords/">o3Chords</a></li><li><a href="../rpi-audio/">rpi-audio</a></li><li><a href="../zero-synth/">zero-synth</a></li></ul></nav>
+<nav aria-label="F major"><h2>F major</h2><ul><li><a href="../track3r-os/">track3r-os</a></li><li><a href="../o3-303/">o3-303</a></li><li><a href="../o3-voc03er/">o3-voc03er</a></li></ul></nav>
+<nav aria-label="G major"><h2>G major</h2><ul><li><a href="./">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="../kuboshow/">KuboShow</a></li></ul></nav>
+<nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
+<p class="fine">Licence of o3-sdk: GPL-3.0-or-later. <a href="../works/fonts/LICENSES.txt">Typefaces</a>. This is a community project, with no link to Polyend.</p>
+</div></footer><!-- /foot -->
+</body>
+</html>

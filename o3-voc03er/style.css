@@ -1,0 +1,22 @@
+/* o3-voc03er: the dot matrix and the amber of its display. The page is the keycap, the machine is the dark. */
+@font-face{font-family:Doto;src:url(../works/fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#ffc233;--ink:#171003;--soft:#4d3a0c;--rule:#c08d14;--panel:#171003;--own:#171003;--on:#ffc233;--mark:#171003;--lit:#ffd061;--head:Doto;--h-weight:900;--h-track:-.045em;--h-lead:.95;--r:0px}
+h1{font-size:clamp(46px,6.9vw,112px);max-width:9em}h2{font-size:clamp(34px,4.1vw,62px)}
+.name{font-size:28px}
+.lit{background:var(--lit)}
+/* focus rings and the film's button in a colour that shows: amber on the dark parts, dark on the amber page */
+:root{--focus:#171003}.unit,.code,.player{--focus:#ffc233}
+.player .start{background:#ffc233;color:#171003}
+main>.hero{padding-block:clamp(22px,2.6vw,40px) clamp(44px,5vw,80px)}
+.say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end}
+.say .go{margin-top:18px}.hero .fine{margin-top:18px}
+.unit{--case:#14110b;--key:#2e2a20;--cap:#f2e6c9;--mark:#ffc233;--rule:#4d3a0c}
+.unit .start{background:#ffc233;color:#171003}
+.tracks b{font-size:20px}
+.code pre{color:#ffe3a1}.code button{background:#ffc233;border-color:#ffc233;color:#171003}
+kbd{background:#171003;color:#ffc233}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:start}.two .code{margin-top:0}
+.rest{margin-top:clamp(22px,2.6vw,36px)}.after{margin-top:22px}#build .note{margin-top:44px}
+@media(max-width:900px){.say,.two{grid-template-columns:minmax(0,1fr)}}
+/* hard pixels only on dense screens: at 1x the pictures are shown smaller than they are and letters lose strokes */
+@media(max-resolution:1.4dppx){.pixel{image-rendering:auto}}
