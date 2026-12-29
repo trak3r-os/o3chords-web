@@ -1,67 +1,78 @@
-"""Run from repo root with the same local server as tools/test_agents.py."""
+"""Intercept the entire Google tag in Chromium. No live destination."""
 import os
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 base = 'http://127.0.0.1:8210'
-endpoint = 'https://counts.invalid/count'
 source = Path('counts.js').read_text()
-disabled = re.sub(r"const endpoint = '[^']*'", "const endpoint = ''", source)
-script = disabled.replace('https://o3chords.com', base).replace("const endpoint = ''", f"const endpoint = '{endpoint}'")
+disabled = re.sub(r"const measurementId = '[^']*'", "const measurementId = ''", source)
+script = disabled.replace('https://o3chords.com', base).replace("measurementId = ''", "measurementId = 'G-TESTONLY'")
+mock = """document.cookie='_ga=mock;path=/';
+window.parent.events = [];
+function record(args) { window.parent.events.push(Array.from(args)); }
+dataLayer.forEach(record);
+dataLayer.push = record;
+"""
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
     for width in (1280, 390):
         p = browser.new_page(viewport={'width': width, 'height': 830}, has_touch=width == 390)
-        p.set_default_timeout(7000)
-        errors, hits = [], []
+        p.set_default_timeout(6000)
+        errors, loads = [], []
         p.on('pageerror', lambda e: errors.append(str(e)))
 
         def receive(route):
-            r = route.request
-            hits.append((r.post_data_json, r.headers))
-            route.fulfill(status=204, headers={'Access-Control-Allow-Origin': base})
+            loads.append(route.request)
+            route.fulfill(status=200, content_type='text/javascript', body=mock)
 
-        p.route(endpoint, receive)
+        p.route(re.compile(r'https://[^/]*(googletagmanager|google-analytics)\.com/'), receive)
         p.route('**/counts.js', lambda route: route.fulfill(content_type='text/javascript', body=disabled))
         p.goto(base)
         allow = p.get_by_role('button', name='Allow', exact=True)
         decline = p.get_by_role('button', name='Decline', exact=True)
-        assert not allow.is_visible() and not hits
+        assert not allow.is_visible() and not loads
         p.route('**/counts.js', lambda route: route.fulfill(content_type='text/javascript', body=script))
         p.goto(base + '/rpi-audio/?private=secret#panel')
         p.click('#cw')
         decline.click()
         p.reload()
         p.click('#cw')
-        assert not hits
+        assert not loads
         p.goto(base + '/?private=secret', referer='https://www.synthtopia.com/post?secret')
-        with p.expect_request(endpoint):
-            allow.click()
         allow.click()
-        p.wait_for_timeout(100)
-        assert len(hits) == 1 and hits[0][0] == dict(page='/', event='view', entry=True, source='synthtopia.com')
-        for path, selector in [('/o3chords/', '.keys button:first-child'),
-                               ('/zero-synth/', '#power'), ('/rpi-audio/', '#cw')]:
-            p.goto(base + path + '?secret')
-            p.wait_for_timeout(150)
-            assert hits[-1][0]['event'] == 'view' and not hits[-1][0]['entry']
-            with p.expect_request(lambda r: r.url == endpoint and r.post_data_json['event'] == 'demo'):
-                if width == 390:
-                    p.tap(selector)
-                else:
-                    p.click(selector)
+        allow.click()
+        p.wait_for_function('window.events?.length === 4')
+        events = p.evaluate('window.events')
+        assert events[0][2]['ad_storage'] == 'denied'
+        config = events[2][2]
+        assert not config['send_page_view'] and not config['allow_google_signals']
+        assert not config['allow_ad_personalization_signals']
+        assert config['page_referrer'] == 'https://synthtopia.com/' and 'secret' not in str(events)
+        for path, selector, demo in [('/', '#power', 'together'),
+                                     ('/o3chords/', '.keys button:first-child', 'o3chords'),
+                                     ('/zero-synth/', '#power', 'zero_os'),
+                                     ('/rpi-audio/', '#cw', 'rpi_audio')]:
+            if path != '/':
+                p.goto(base + path + '?secret')
+            if width == 390:
+                p.tap(selector)
+            else:
+                p.click(selector)
             if selector != '#power':
                 p.click(selector)
-            p.wait_for_timeout(150)
-            assert [d for d, _ in hits if d['page'] == path] == [
-                dict(page=path, event='view', source='direct', entry=False), dict(page=path, event='demo')]
-        for data, headers in hits:
-            assert 'secret' not in str(data) and 'referer' not in headers and 'cookie' not in headers
+            p.wait_for_function('window.events?.length >= 5')
+            events = p.evaluate('window.events')
+            assert 'secret' not in str(events)
+            assert [a[1] for a in events if a[0] == 'event'] == ['page_view', 'demo_' + demo]
+        assert len(loads) == 4 and all('referer' not in r.headers for r in loads)
+        assert '_ga=mock' in p.evaluate('document.cookie')
         decline.click()
-        p.goto(base + '/rpi-audio/')
+        assert '_ga=' not in p.evaluate('document.cookie')
+        assert len(p.frames) == 1
         p.click('#cw')
-        p.wait_for_timeout(150)
-        assert len(hits) == 7 and not errors, errors
-        print(width, 'consent, referrer, payload and real demo controls OK')
+        p.reload()
+        p.click('#cw')
+        assert len(loads) == 4 and not errors, errors
+        print(width, 'GA consent, sanitized inputs, demo events and withdrawal OK')
         p.close()

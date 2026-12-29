@@ -1,47 +1,23 @@
-# Optional daily counts
+# Optional GA4 on GitHub Pages
 
-GitHub Pages stays static. No GA property or third-party browser tag is used. The empty endpoint in counts.js disables collection and leaves the privacy link visible. No past traffic can be recovered.
+The empty measurementId in counts.js disables the integration. Search Console verification alone supplies no GA4 measurement ID. No backend, paid plan, DNS change or API secret is needed.
 
-## Activation after review
+## Configure only the dedicated o3Chords property
 
-Use an authorized, dedicated Cloudflare **Workers Free** account with workers.dev enabled. Do not upgrade or add a paid subscription. Review [Worker limits](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 limits](https://developers.cloudflare.com/d1/platform/pricing/). An entry writes four counters, subsequent views and demo events one each. Counts may be lost to quotas, blockers and network failures. No retries or fallback providers.
+1. Sign in to [Analytics](https://analytics.google.com/) with the Google identity used for Search Console. In the property selector check for a dedicated o3Chords property. Verify its web stream URL is https://o3chords.com and that no other site or linked tag destination uses it. Never reuse another project's stream or property.
+2. If missing, an Analytics account editor can use Admin → Create → Property in the authorized account. Choose standard GA4, name it o3Chords, select reporting time zone and currency, complete the business details and choose web traffic. If only the first-time Start measuring screen appears, ask the administrator for access to an existing Analytics account or a dedicated stream. Do not proceed with account creation without authorization.
+3. Admin → Data collection and modification → Data streams → Add stream → Web. Choose HTTPS, enter o3chords.com and name it o3Chords. Turn off enhanced measurement, including history page views. Create the stream. For an existing stream check the same settings. Leave Google signals, user-provided data collection and ads links off. Disable granular location/device collection and ads personalization for all regions. Use the shortest available event retention. Do not install another tag.
+4. Open that web stream and copy its public **Measurement ID** beginning with G-. Only that string is needed. Set measurementId in counts.js by reviewed change after checking the privacy notice. No numeric property ID, password or secret. Local and preview origins stay disabled.
+5. After deployment, verify Network with a fresh profile. Before Allow and after Decline there should be no analytics traffic. After Allow check one page_view, sanitized location and referrer, then the relevant demo event in Realtime. Verify withdrawal removes the frame and GA cookies. An in-flight request cannot be recalled.
 
-1. From tools/counts with Node 24, run `npx wrangler@4 login`, `npx wrangler@4 whoami` and confirm the intended Free account. Run `npx wrangler@4 d1 create o3chords-counts`. Keep account credentials out of Git.
-2. In a private working copy create wrangler.toml here, replacing the database_id with the returned UUID. Do not commit this file.
+## Reports
 
-```toml
-name = "o3chords-counts"
-main = "worker.mjs"
-compatibility_date = "2025-10-01"
-workers_dev = true
-preview_urls = false
+Use Traffic acquisition → Session source / medium for referrals such as synthtopia.com and sessions, Pages and screens for paths, Demographic details for country and Events for demo_o3chords, demo_zero_os, demo_rpi_audio and demo_together. Respectively these measure active pads or phrases, running synth audio, panel controls or tours, and the joint demo startup. Each is emitted at most once per document. Counts cover consenting traffic from activation onward. Unlisted domains and missing referrers can appear as direct. Browser restrictions, blockers and reporting thresholds can reduce coverage.
 
-[observability]
-enabled = false
+The hidden same-origin frame loads only after opt-in and receives fixed page metadata. Withdrawal disables the tag and destroys the frame. The site has no custom identity, audio or MIDI fields. GA uses pseudonymous cookie IDs after consent.
 
-[[d1_databases]]
-binding = "DB"
-database_name = "o3chords-counts"
-database_id = "<returned UUID>"
-```
+## Checks
 
-3. Run `npx wrangler@4 d1 execute o3chords-counts --remote --file schema.sql`, then `npx wrangler@4 deploy`. Check that Worker logs and traces are disabled. Do not enable request logging or export raw requests. Use the printed HTTPS workers.dev origin with /count appended as the endpoint in counts.js through a reviewed Pages change. No DNS edits. Check the privacy notice before enabling.
-4. On https://o3chords.com/ use a clean profile. Check Network for zero collector requests before consent. Allow in the footer and expect one 204 for the page. Try each instrument and check one demo per page load. Decline, reload and verify silence. Check aggregate totals in the private D1 console with the query below. These tests add counts. To stop collection disable the Worker and restore the empty endpoint.
+With the local server from the root README run `python tools/counts/test.py` and `python tools/test_agents.py`. The first replaces the origin check and ID in memory and intercepts Google requests with a mock. It verifies browser requests and queued commands, not real GA delivery.
 
-## Read totals
-
-In Cloudflare D1 → o3chords-counts → Console run
-
-```sql
-SELECT metric, bucket, sum(total) AS hits
-FROM counts WHERE day >= date('now','-29 days')
-GROUP BY metric, bucket ORDER BY metric, hits DESC;
-```
-
-Days use UTC. Sum entry rows for estimated visits and view rows for page loads. An entry starts on first consented view in a tab, after 30 minutes between views or on a recognized external arrival (including other). Reloading an external landing page can repeat a referral. Direct includes withheld referrers. Internal can appear when consent starts mid-visit. Only listed domains are named. Other domains collapse to other. Country comes from Cloudflare edge metadata, XX when missing. These independent totals cannot identify unique people, join visits to demo use or attribute a demo to a country or referral. Keep results private. Remove older buckets as needed with `DELETE FROM counts WHERE day < date('now','-90 days')`.
-
-Demo counts cover the first active o3Chords pad or phrase, running ZERO-OS audio on either synth page, rpi-audio panel interaction or guided tour, and Together audio separately. No audio, note, preset or control values are sent. A public write endpoint can receive spoofed events even with origin checks. Counts are indicative only.
-
-## Local checks
-
-Serve the repo on loopback port 8210 as in the root README. From the root run `node tools/counts/test.mjs` (Node 24), `python tools/counts/test.py` and `python tools/test_agents.py`. The counts browser test substitutes a reserved invalid hostname and intercepts every collector call locally. The Worker test uses SQLite in memory. Neither needs a Cloudflare account.
+[Google setup](https://support.google.com/analytics/answer/9304153) · [Tag configuration](https://developers.google.com/analytics/devguides/collection/ga4/reference/config) · [Basic consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode)
