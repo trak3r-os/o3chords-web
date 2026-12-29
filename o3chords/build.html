@@ -129,7 +129,7 @@
     </tbody>
    </table>
    <p>The screen, encoder and buttons share one board, so it needs nine wires: power, ground and seven signals. The firmware switches on the pull-up resistors for the encoder and the buttons. The screen should answer at I²C address 0x3C. Leave the joystick switch disconnected.</p>
-   <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/src/config/pins.h">Check firmware pin definitions ↗</a>
+   <a class="link" href="https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h">Check firmware pin definitions ↗</a>
   </div>
   <figure>
    <table class="matrix" aria-label="Keypad viewed from above, rows and columns labeled by GPIO number">
@@ -156,11 +156,11 @@
    <li><b>Identify the port.</b> Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add <code>--upload-port PORT</code> to the upload command with your actual port.</li>
    <li><b>Upload.</b> Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.</li>
   </ol>
-  <p class="notice"><b>New firmware.</b> This site describes the new version, on the <a class="textlink" href="https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick">feature/live-joystick</a> branch. To try it, run <code>git checkout feature/live-joystick</code> before the build. Without that you get the previous one, with eight joystick presets and older screens.</p>
+  <p class="notice"><b>New firmware.</b> This site describes the new version, with twelve joystick presets, and the commands below build it. If you have an older copy of the code, run <code>git pull</code> on the <code>main</code> branch first.</p>
  </div>
  <div class="terminal">
   <h3>Get the firmware</h3>
-  <pre><code>git clone --branch feature/live-joystick https://github.com/trak3r-os/esp-o3Chords.git
+  <pre><code>git clone https://github.com/trak3r-os/esp-o3Chords.git
 cd esp-o3Chords
 pio run -e esp32s3
 pio device list</code></pre>

@@ -48,18 +48,18 @@
     "PlatformIO to build"
    ],
    "repository": "https://github.com/trak3r-os/esp-o3Chords",
-   "branch": "feature/live-joystick",
+   "branch": "main",
    "license": "CC-BY-NC-SA-4.0",
-   "agent_entry": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md",
+   "agent_entry": "https://github.com/trak3r-os/esp-o3Chords/blob/main/CLAUDE.md",
    "docs": {
     "Build guide": "https://o3chords.com/o3chords/build.html",
     "Learn to play it": "https://o3chords.com/o3chords/learn.html",
-    "README": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/README.md",
-    "Manual": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md",
-    "Before the first flash": "https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/hardware-checklist.md"
+    "README": "https://github.com/trak3r-os/esp-o3Chords/blob/main/README.md",
+    "Manual": "https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md",
+    "Before the first flash": "https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/hardware-checklist.md"
    },
    "build": [
-    "git clone -b feature/live-joystick https://github.com/trak3r-os/esp-o3Chords.git",
+    "git clone https://github.com/trak3r-os/esp-o3Chords.git",
     "cd esp-o3Chords",
     "pio run -e esp32s3"
    ],
@@ -73,7 +73,6 @@
    "film": "https://www.youtube.com/watch?v=absddkiOmu8",
    "caveats": [
     "It makes no sound by itself: it sends MIDI.",
-    "The joystick screens live in the branch feature/live-joystick; main and its manual are older.",
     "CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.",
     "Before you flash a board that already works, back up its flash: see Before the first flash."
    ]

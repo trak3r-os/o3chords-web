@@ -54,9 +54,9 @@ The licence of each project is `license` in the catalogue. o3Chords is CC BY-NC-
 
 ### o3Chords
 
-[Fit and wiring guide](https://o3chords.com/o3chords/build.html) · [esp-o3Chords](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick)
+[Fit and wiring guide](https://o3chords.com/o3chords/build.html) · [esp-o3Chords](https://github.com/trak3r-os/esp-o3Chords)
 
-Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Use feature/live-joystick for the screens of the site and build the esp32s3 environment. Confirm MIDI output through a host and calibrate the stick before closing.
+Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Build the esp32s3 environment of the main branch: it has the screens of the site. Confirm MIDI output through a host and calibrate the stick before closing.
 
 ### rpi-audio
 

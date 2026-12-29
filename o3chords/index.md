@@ -6,17 +6,16 @@ MIDI instrument / ESP32-S3
 
 > o3Chords: One key plays a whole chord over USB or Bluetooth MIDI; a joystick bends, repeats and improvises over it.
 
-- Repository: https://github.com/trak3r-os/esp-o3Chords (branch `feature/live-joystick`)
+- Repository: https://github.com/trak3r-os/esp-o3Chords (branch `main`)
 - Licence: CC-BY-NC-SA-4.0
 - Needs: ESP32-S3 DevKitC-1; 4x4 keypad; joystick; module with 1.3 inch OLED (SH1106), encoder and two buttons; USB-C data cable; printed case; PlatformIO to build
-- Read first in the repository: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/CLAUDE.md
+- Read first in the repository: https://github.com/trak3r-os/esp-o3Chords/blob/main/CLAUDE.md
 - Build guide: https://o3chords.com/o3chords/build.html
 - Learn to play it: https://o3chords.com/o3chords/learn.html
-- README: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/README.md
-- Manual: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md
-- Before the first flash: https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/hardware-checklist.md
+- README: https://github.com/trak3r-os/esp-o3Chords/blob/main/README.md
+- Manual: https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md
+- Before the first flash: https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/hardware-checklist.md
 - Note: It makes no sound by itself: it sends MIDI.
-- Note: The joystick screens live in the branch feature/live-joystick; main and its manual are older.
 - Note: CC BY-NC-SA 4.0: no commercial use, which includes selling devices, kits or firmware made from it. For commercial use, ask the author through GitHub.
 - Note: Before you flash a board that already works, back up its flash: see Before the first flash.
 
@@ -92,7 +91,7 @@ Your browser synthesizes the examples. The solo comes from the firmware’s own 
 
 Tap # for the menu of the side you are on. Turn the knob to choose a row, press it or CON to open the row, then turn to change the value. BAK takes you back. You hear every change at once.
 
-**New firmware.** This site describes the new version, with twelve joystick presets. It is on the [feature/live-joystick](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick) branch. The main branch has the previous one, with eight presets and older screens.
+**New firmware.** This site describes the new version, with twelve joystick presets. If you built yours before 29 December 2026, get the code again and build it: the previous version has eight presets and older screens.
 
 [Picture: Play screen with the chord C, its degree I, the notes C E G and a keyboard]
 
@@ -330,4 +329,4 @@ Base, two panels and two button caps, drawn for the parts in this list. Print th
 
 ### Build your o3Chords
 
-[First session](https://o3chords.com/o3chords/learn.html) [Assembly & wiring](https://o3chords.com/o3chords/build.html) [Manual](https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/manual.md) [Joystick guide](https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/docs/joystick-modes.md) [Case source (CadQuery)](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick/enclosure)
+[First session](https://o3chords.com/o3chords/learn.html) [Assembly & wiring](https://o3chords.com/o3chords/build.html) [Manual](https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/manual.md) [Joystick guide](https://github.com/trak3r-os/esp-o3Chords/blob/main/docs/joystick-modes.md) [Case source (CadQuery)](https://github.com/trak3r-os/esp-o3Chords/tree/main/enclosure)

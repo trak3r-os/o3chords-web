@@ -85,7 +85,7 @@ Adafruit 3844. Check the 69.4 × 65.9 mm recess and 60.5 × 57 mm M3 hole spacin
 
 The screen, encoder and buttons share one board, so it needs nine wires: power, ground and seven signals. The firmware switches on the pull-up resistors for the encoder and the buttons. The screen should answer at I²C address 0x3C. Leave the joystick switch disconnected.
 
-[Check firmware pin definitions ↗](https://github.com/trak3r-os/esp-o3Chords/blob/feature/live-joystick/src/config/pins.h)
+[Check firmware pin definitions ↗](https://github.com/trak3r-os/esp-o3Chords/blob/main/src/config/pins.h)
 
 | GPIO | 15 | 16 | 17 | 18 |
 | --- | --- | --- | --- | --- |
@@ -107,12 +107,12 @@ Map the disconnected keypad with a continuity meter. Press 1 to find its pair. P
 - **Identify the port.** Use a USB data cable. Compare the device list before and after connecting the board. Disconnect other development boards or add `--upload-port PORT` to the upload command with your actual port.
 - **Upload.** Flash the esp32s3 target. After restart, check the OLED for the boot logo, then the map of the keys. Use the board’s native USB port for MIDI.
 
-**New firmware.** This site describes the new version, on the [feature/live-joystick](https://github.com/trak3r-os/esp-o3Chords/tree/feature/live-joystick) branch. To try it, run `git checkout feature/live-joystick` before the build. Without that you get the previous one, with eight joystick presets and older screens.
+**New firmware.** This site describes the new version, with twelve joystick presets, and the commands below build it. If you have an older copy of the code, run `git pull` on the `main` branch first.
 
 ### Get the firmware
 
 ```sh
-git clone --branch feature/live-joystick https://github.com/trak3r-os/esp-o3Chords.git
+git clone https://github.com/trak3r-os/esp-o3Chords.git
 cd esp-o3Chords
 pio run -e esp32s3
 pio device list
