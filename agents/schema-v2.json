@@ -9,7 +9,8 @@
   "site",
   "idea",
   "chords",
-  "projects"
+  "projects",
+  "webmcp"
  ],
  "properties": {
   "version": {
@@ -81,7 +82,10 @@
      "docs",
      "build",
      "test",
-     "caveats"
+     "caveats",
+     "revision",
+     "verification",
+     "browser"
     ],
     "properties": {
      "id": {
@@ -250,9 +254,91 @@
        "note"
       ],
       "additionalProperties": false
+     },
+     "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "description": "Reviewed upstream branch head. Not a firmware version or a WASM build identifier."
+     },
+     "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "scope"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "owner-confirmed",
+         "project-reported",
+         "unknown"
+        ]
+       },
+       "scope": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "browser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "scope"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "simulation",
+         "wasm",
+         "gallery"
+        ]
+       },
+       "scope": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "release_status": {
+      "enum": [
+       "pre-release",
+       "stable",
+       "unknown"
+      ]
+     },
+     "short": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "title",
+       "author",
+       "url"
+      ],
+      "properties": {
+       "title": {
+        "type": "string",
+        "minLength": 1
+       },
+       "author": {
+        "type": "string",
+        "minLength": 1
+       },
+       "url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://youtube\\.com/shorts/[A-Za-z0-9_-]{11}\\?feature=share$"
+       }
+      }
      }
     }
-   }
+   },
+   "maxItems": 9
+  },
+  "webmcp": {
+   "const": "https://o3chords.com/agents/webmcp-v1.json"
   }
  }
 }

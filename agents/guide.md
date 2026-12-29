@@ -20,10 +20,10 @@ Start from the [catalogue](https://o3chords.com/agents/catalog-v2.json) ([schema
 
 ## Installing on a Polyend Tracker, and going back
 
-It is the same for track3r-os, o3-303, o3-voc03er and an app made with o3-sdk. The person does it, or asks you to.
+It is the same for track3r-os, o3-303, o3-voc03er and an app made with o3-sdk. The device owner handles installation. Browser tools cannot install anything.
 
 1. Back up the whole SD card, and keep on a computer the `.ptf` that the unit runs now (official files come from Polyend).
-2. Download the `.ptf` from the releases of the project.
+2. Use the project release for a published firmware, or follow the SDK tutorial for your own build.
 3. Move every `.ptf` out of `Firmware/` on the card. Copy the new one in and rename the copy `PolyendTracker_0.0.1.ptf`.
 4. Put the card back and press the Tracker's hidden reset button.
 
@@ -50,7 +50,7 @@ If somebody asks why it is called o3chords: each project has a note (`note`) and
 - Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
 - Get firmware only from the releases of each repository.
 - The licences are different (above). The shaders of KuboShow have licences of their own.
-- The pictures of the devices on the front page are 3D renders, and the Trackers in them are drawings. Polyend does not take part in these projects.
+- The pictures of the devices on the front page are 3D renders. The Tracker displays use project captures. Polyend does not take part in these projects.
 - Do not promise that something works on a model that the page does not name.
 - If a page and a repository say different things, trust the repository and say so.
 
@@ -76,7 +76,7 @@ Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build
 
 ## KuboShow over MCP
 
-The desk is an MCP server over HTTP at `/mcp`, port 8090. On your user's Pi, with their Pi's name in place of `kshow.local`: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. To try it on a computer without a Pi:
+This static site has no remote MCP server and never connects to a desk. KuboShow has a separate, operator-hosted MCP server over HTTP at `/mcp`, port 8090. On your user's Pi, with their Pi's name in place of `kshow.local`: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. To try it on a computer without a Pi:
 
 ```sh
 git clone https://github.com/trak3r-os/kuboshow.git
@@ -88,8 +88,45 @@ The last command keeps running. In another terminal: `claude mcp add --transport
 
 ## Catalog v1
 
-[Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on the front page.
+[Catalog v1](https://o3chords.com/agents/catalog-v1.json) stays for the browser tools. It has the first three projects with partial parts lists and pinned sources, and the full sound bank of the browser synth by engine ID and preset name ([schema](https://o3chords.com/agents/schema-v1.json)). Project `status` is `owner-confirmed` when the owner reports testing the hardware and enclosure. This makes no claim about independent verification or release stability. Only the six featured pairs can be loaded on [Together](https://o3chords.com/together/#together).
+
+## Reading the evidence
+
+Use `id` to join the v2 catalogue to the [page directory](https://o3chords.com/agents/webmcp-v1.json). The [directory schema](https://o3chords.com/agents/schema-webmcp-v1.json) describes the file. Each tool also has its own JSON input schema. No API, key or browser extension is needed to read the files.
+
+`revision` pins the upstream source reviewed for a project. Open `repository/blob/revision/README.md` with the corresponding field values, or use the reviewed source link in each Markdown page. A revision can differ from the build shipped in the browser. Check the release notes for a particular image. Only explicit `release_status` values describe release maturity. An absent status is unknown.
+
+`verification.status` separates owner confirmation for the first three builds from project-reported checks in upstream documentation. Read `scope` for the limits of each report. Neither implies independent certification. Tests in a browser do not verify a physical instrument. Build, test, install and run arrays are reference text. Review commands, dependencies and privileges before using them. No tool on this site can execute them.
 
 ## Optional browser tools
 
-Visit [Together](https://o3chords.com/together/#together) and enable tools in the footer if offered. Use explore_catalog, engine_presets and build_plan for lookup. After manual audio start, inspect demo_state and use select_sound with a matching engine and preset from choices. Release keys first. stop_demo sends panic. No hardware control. Untick to revoke.
+Open a page below. Tick the agent tools box at the bottom in a supported browser. Untick to revoke. Navigation and reload clear permission. This choice is independent of analytics. Without WebMCP, use the JSON and Markdown links. On every listed page:
+
+- `explore_catalog({})` returns project IDs, browser modes, links and the current tool names.
+- `build_plan({project})` reads one of the nine records. For the first three, the existing v1 parts and step fields remain available alongside the full v2 record in `project`.
+- `page_tools({page})` looks up a project ID, `home`, `together` or `agents`. It returns a path and the tool specifications. Follow the link manually and opt in there. A lookup grants no control over another page.
+
+<!-- tools -->
+| Page | Tools in addition to the three lookups |
+| --- | --- |
+| [home](https://o3chords.com/) | `demo_state`, `turn_wheel`, `stop_demo` |
+| [together](https://o3chords.com/together/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
+| [agents](https://o3chords.com/agents/) | `engine_presets` |
+| [o3Chords](https://o3chords.com/o3chords/) | `demo_state`, `set_scale`, `stop_demo` |
+| [rpi-audio](https://o3chords.com/rpi-audio/) | `demo_state`, `panel_action` |
+| [zero-synth](https://o3chords.com/zero-synth/) | `engine_presets`, `demo_state`, `select_sound`, `stop_demo` |
+| [track3r-os](https://o3chords.com/track3r-os/) | `demo_state`, `show_track3r_os_screen`, `set_theme` |
+| [o3-303](https://o3chords.com/o3-303/) | `demo_state`, `show_o3_303_screen`, `turn_wheel`, `stop_demo` |
+| [o3-voc03er](https://o3chords.com/o3-voc03er/) | `demo_state`, `show_o3_voc03er_screen`, `turn_wheel`, `stop_demo` |
+| [o3-sdk](https://o3chords.com/o3-sdk/) | `demo_state`, `show_o3_sdk_screen` |
+| [ScratchTJ](https://o3chords.com/scratchtj/) | `demo_state`, `mute_beat`, `stop_demo` |
+| [KuboShow](https://o3chords.com/kuboshow/) | `demo_state`, `show_kuboshow_screen` |
+<!-- /tools -->
+
+### Session controls and limits
+
+- `demo_state({})` reads local UI state. On a gallery it reports the selected screenshot. The `show_*_screen({screen})` tools and `set_theme({theme})` only switch the displayed example. They cannot run code, change firmware, project a scene or operate a KuboShow desk.
+- On o3Chords, `set_scale({scale})` updates the virtual keypad and ends a phrase. Turn the beat off first. On rpi-audio, wait for the panel to load and call `panel_action({action})` with `cw`, `ccw`, `confirm` or `back`. The result includes the screen text and a message at the edge of the simulation.
+- Use `engine_presets({engine})` to read the shipped bank. Start the synth yourself, release the keys and use `select_sound({engine,preset})`. Together accepts only pairs in `explore_catalog().choices`. The zero-synth page accepts the full bank. No notes are sent by selection. The synth reports the new state asynchronously.
+- Start the Tracker demos or ScratchTJ by hand. On the homepage, the tools follow the visible Tracker. The visitor selects and starts it. On a running Tracker demo, release Shift and use `turn_wheel({direction})` with `left` or `right` for one detent. The current screen determines the effect. The returned wheel position is relative to page load. `mute_beat({})` only turns off the deck backing beat. `stop_demo({})` uses the page stop control, sending panic on a synth or powering off a deck or Tracker. No tool starts playback, grants microphone access, loads a video or sends MIDI.
+- Supply exactly the required fields. Unknown IDs, extra fields, invalid types or mismatched presets fail before mutation. A missing control or unloaded demo reports an error. Wait for readiness or start manually, then inspect state. After revocation, stale calls abort. If registration fails, the checkbox resets and the ordinary controls remain usable.

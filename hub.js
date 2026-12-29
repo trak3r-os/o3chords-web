@@ -103,41 +103,16 @@
   addEventListener('keyup', event => { if (event.key >= '1' && event.key <= '7') release(event.key - 1); });
   addEventListener('blur', () => chords.forEach((_, i) => release(i)));
 
-  // No extra requests until the visitor opts in. Never call start() from a tool.
+  // Pass only local, non-playing controls to the optional adapter.
   const toggle = $('agent-toggle');
-  const context = document.modelContext ?? navigator.modelContext;
-  if (toggle && typeof context?.registerTool === 'function') {
-    $('agent-option').hidden = false;
-    let session;
-    function disable() {
-      session?.abort();
-      toggle.checked = false;
-      $('agent-status').textContent = '';
-    }
-    addEventListener('pagehide', disable);
-    toggle.onchange = async () => {
-      if (!toggle.checked) return disable();
-      session = new AbortController();
-      const {signal} = session;
-      try {
-        const {register} = await import('./agents/tools.js');
-        if (signal.aborted) return;
-        await register(context, signal, {
-          sounds, choose,
-          stop: () => zero.panic(),
-          state: () => ({
-            ready, active: [...pads.children].some(p => p.classList.contains('on')),
-            engine: $('sounds').querySelector('[aria-pressed=true]').dataset.engine
-          })
-        });
-        if (!signal.aborted) $('agent-status').textContent = 'Tools enabled';
-      } catch {
-        if (signal.aborted) return;
-        disable();
-        $('agent-status').textContent = 'Tools unavailable';
-      }
-    };
-  }
+  if (toggle) toggle.together = {
+    sounds, choose,
+    stop: () => zero.panic(),
+    state: () => ({
+      ready, active: [...pads.children].some(p => p.classList.contains('on')),
+      engine: $('sounds').querySelector('[aria-pressed=true]').dataset.engine
+    })
+  };
 
   // A picture on the screen before anything is loaded.
   if (window.Zero?.preview) Zero.draw(oled, Zero.preview, {on: '#fff', off: '#000'});

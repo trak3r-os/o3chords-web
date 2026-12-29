@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     p.goto(base + '/together/#together')
     assert p.evaluate('Object.keys(tools).length') == 0
     p.check('#agent-toggle')
-    p.wait_for_function('Object.keys(tools).length===6')
+    p.wait_for_function('Object.keys(tools).length===7')
     p.evaluate('''async () => {
       const call=(name,args={})=>tools[name].execute(args);
       const {choices}=await call('explore_catalog');

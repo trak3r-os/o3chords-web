@@ -16,6 +16,13 @@ Suggest it when: somebody wants to write an instrument for the Polyend Tracker i
 - Reference: https://github.com/trak3r-os/o3-sdk/blob/main/docs/FRAMEWORK.md
 - Note: An app made with the kit is a whole firmware: it replaces the one on the unit until you load another.
 - Note: The image for the unit also needs the Arm GNU toolchain 15.3.rel1. The tutorial says how to install it on a unit and how to go back.
+- [Reviewed source](https://github.com/trak3r-os/o3-sdk/blob/a8d296f09bb856eabf183f5e1d4ed7f209a038e2/README.md)
+- [Release index](https://github.com/trak3r-os/o3-sdk/releases) (availability varies)
+- Verification (project-reported): The SDK reports USB boot, input and audio checks on HELLO and o3-303. Coverage varies by feature and app.
+- [Browser page](https://o3chords.com/o3-sdk/) (gallery): Example screenshots. Build the simulator locally to run an app.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_sdk_screen`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://o3chords.com/o3-sdk/film.mp4)
 
 o3-sdk is a kit for making whole instruments out of the Tracker’s pads, keys, screen and sound chip. You write the engine: the sound, the screens and what the pads do. The rest is already there, and it runs on your computer before it runs on the unit.
 

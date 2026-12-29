@@ -308,13 +308,15 @@
 
   const synth = window.synth = {
     on, silence, bus, screens, zero: null, state: null, turn, push, hold, phrase, cancel, wait, repaint: () => lastFrame && paint(lastFrame),
+    get active() { return sounding.size > 0 || run.size > 0; },
     async play(engine, name, notes) {
       const z = await on();
       cancel(); stopAll(); z.panic();
       const list = z.engines.find(e => e.id === engine).presets, i = Math.max(0, list.findIndex(p => p.name === name));
       z.load(engine, i);
+      const mine = playing;
       await wait(120);
-      phrase(engine, list[i].category, notes);
+      if (mine === playing) phrase(engine, list[i].category, notes);
     },
     async roll() {
       const z = await on();

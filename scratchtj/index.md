@@ -19,6 +19,13 @@ Suggest it when: somebody wants to scratch on a small deck they print and build 
 - Note: Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.
 - Note: make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.
 - Note: The deck in the browser is a model: it does not run the code of the instrument.
+- [Reviewed source](https://github.com/trak3r-os/scratchTJ/blob/615b79b2e589873ac2d8b6aba314ecbca8329114/README.md)
+- [Release index](https://github.com/trak3r-os/scratchTJ/releases) (availability varies)
+- Verification (project-reported): The project reports building and testing on Raspberry Pi 2 Model B. Compiling hw_test alone does not exercise hardware.
+- [Browser page](https://o3chords.com/scratchtj/) (simulation): Browser turntable model with its own audio engine. It does not run xwax.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `mute_beat`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=dSP_wy3YE4I)
 
 ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and sounds, no laptop.
 
@@ -30,7 +37,9 @@ Drag the platter. Hold X to cut the sound. One finger on the platter, another on
 
 [Picture: ScratchTJ on a table while somebody scratches] [Play the demo](https://www.youtube.com/watch?v=dSP_wy3YE4I)
 
-These are the prototypes, from before the printed case below. The videos load from YouTube when you play one.
+[ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz · Open the Short on YouTube
+
+Choose a clip to load YouTube. The earlier videos show prototypes from before the printed case below.
 
 ## How it works
 

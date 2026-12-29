@@ -20,6 +20,9 @@
 <script defer src="../works/works.js"></script>
 <!-- data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KuboShow","description":"A desk for live visuals and projection mapping on a Raspberry Pi 4, controlled from a phone or by an agent; the audience can play on the wall.","url":"https://o3chords.com/kuboshow/","image":"https://o3chords.com/kuboshow/social.jpg","license":"https://spdx.org/licenses/GPL-3.0-only.html","isAccessibleForFree":true,"sameAs":"https://github.com/trak3r-os/kuboshow","applicationCategory":"MultimediaApplication","operatingSystem":"Raspberry Pi 4","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}}</script><!-- /data -->
 <script defer src="/counts.js" data-page="/kuboshow/"></script>
+<!-- discovery --><link rel="alternate" type="application/json" href="/agents/catalog-v2.json" title="Project catalogue">
+<link rel="describedby" type="application/json" href="/agents/webmcp-v1.json" title="WebMCP page tools">
+<script defer src="/agents/enable.js" data-project="kuboshow"></script><!-- /discovery -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -120,6 +123,6 @@ curl http://kshow.local:8090/api/agent</code></pre></div></div>
 <nav aria-label="Make your own"><h2>Make your own</h2><ul><li><a href="../o3-sdk/">o3-sdk</a></li><li><a href="../scratchtj/">ScratchTJ</a></li><li><a href="./">KuboShow</a></li></ul></nav>
 <nav aria-label="More"><h2>More</h2><ul><li><a href="../agents/">For agents</a></li><li><a href="../llms.txt">llms.txt</a></li><li><a href="https://github.com/trak3r-os">GitHub</a></li></ul></nav>
 <p class="fine">Licence of KuboShow: GPL-3.0-only. <a href="../works/fonts/LICENSES.txt">Typefaces</a>. This is a community project.</p>
-</div></footer><!-- /foot -->
+</div></footer><!-- access --><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.25em 1em;text-align:center;padding:1em;font:inherit;font-size:16px"><a href="/agents/">Agent Hub</a> <a href="/agents/webmcp-v1.json">Tool list</a> <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow agent tools on this page</label> <span role="status" id="agent-status"></span></div><!-- /access --><!-- /foot -->
 </body>
 </html>

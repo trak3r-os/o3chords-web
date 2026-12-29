@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "site": "https://o3chords.com/",
+  "consent": "per-document",
+  "pages": {
+    "home": {
+      "path": "/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "turn_wheel",
+        "stop_demo"
+      ]
+    },
+    "together": {
+      "path": "/together/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "engine_presets",
+        "demo_state",
+        "select_sound",
+        "stop_demo"
+      ]
+    },
+    "agents": {
+      "path": "/agents/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "engine_presets"
+      ]
+    },
+    "o3chords": {
+      "path": "/o3chords/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "set_scale",
+        "stop_demo"
+      ]
+    },
+    "rpi-audio": {
+      "path": "/rpi-audio/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "panel_action"
+      ]
+    },
+    "zero-synth": {
+      "path": "/zero-synth/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "engine_presets",
+        "demo_state",
+        "select_sound",
+        "stop_demo"
+      ]
+    },
+    "track3r-os": {
+      "path": "/track3r-os/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "show_track3r_os_screen",
+        "set_theme"
+      ]
+    },
+    "o3-303": {
+      "path": "/o3-303/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "show_o3_303_screen",
+        "turn_wheel",
+        "stop_demo"
+      ]
+    },
+    "o3-voc03er": {
+      "path": "/o3-voc03er/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "show_o3_voc03er_screen",
+        "turn_wheel",
+        "stop_demo"
+      ]
+    },
+    "o3-sdk": {
+      "path": "/o3-sdk/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "show_o3_sdk_screen"
+      ]
+    },
+    "scratchtj": {
+      "path": "/scratchtj/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "mute_beat",
+        "stop_demo"
+      ]
+    },
+    "kuboshow": {
+      "path": "/kuboshow/",
+      "tools": [
+        "explore_catalog",
+        "build_plan",
+        "page_tools",
+        "demo_state",
+        "show_kuboshow_screen"
+      ]
+    }
+  },
+  "tools": {
+    "explore_catalog": {
+      "description": "List all projects, their pages and browser modes, plus the tools available here.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "build_plan": {
+      "description": "Read one project’s parts, source, setup, test scope and limits. Commands are documentation only.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "enum": [
+              "o3chords",
+              "rpi-audio",
+              "zero-synth",
+              "track3r-os",
+              "o3-303",
+              "o3-voc03er",
+              "o3-sdk",
+              "scratchtj",
+              "kuboshow"
+            ]
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "page_tools": {
+      "description": "Read tool descriptions and input schemas for a site page without opening it.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "home",
+              "together",
+              "agents",
+              "o3chords",
+              "rpi-audio",
+              "zero-synth",
+              "track3r-os",
+              "o3-303",
+              "o3-voc03er",
+              "o3-sdk",
+              "scratchtj",
+              "kuboshow"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "demo_state": {
+      "description": "Read the current page controls and readiness without starting anything.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "stop_demo": {
+      "description": "Silence or switch off the current demo. Start WASM or the deck manually first.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "engine_presets": {
+      "description": "List shipped preset names for an engine. Together only accepts featured pairs.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string",
+            "enum": [
+              "gfunk",
+              "chorus_poly",
+              "ladder_mono",
+              "oracle",
+              "analog",
+              "phase",
+              "soline",
+              "viper",
+              "hypersaw",
+              "jove",
+              "acid",
+              "fm",
+              "fm6",
+              "padsynth",
+              "wavescan",
+              "westcoast",
+              "digital",
+              "noise",
+              "wheel",
+              "physical",
+              "plaits",
+              "layered_pcm",
+              "lofi",
+              "trio",
+              "drum",
+              "beatbox",
+              "sine",
+              "mutant",
+              "motor",
+              "rotor",
+              "critter",
+              "elements",
+              "dubsiren",
+              "gizmo",
+              "brown",
+              "tract"
+            ]
+          }
+        },
+        "required": [
+          "engine"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "select_sound": {
+      "description": "Load an exact engine/preset pair silently after manual start. Release keys first. Check demo_state after loading.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string",
+            "enum": [
+              "gfunk",
+              "chorus_poly",
+              "ladder_mono",
+              "oracle",
+              "analog",
+              "phase",
+              "soline",
+              "viper",
+              "hypersaw",
+              "jove",
+              "acid",
+              "fm",
+              "fm6",
+              "padsynth",
+              "wavescan",
+              "westcoast",
+              "digital",
+              "noise",
+              "wheel",
+              "physical",
+              "plaits",
+              "layered_pcm",
+              "lofi",
+              "trio",
+              "drum",
+              "beatbox",
+              "sine",
+              "mutant",
+              "motor",
+              "rotor",
+              "critter",
+              "elements",
+              "dubsiren",
+              "gizmo",
+              "brown",
+              "tract"
+            ]
+          },
+          "preset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "engine",
+          "preset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "turn_wheel": {
+      "description": "Move the running browser Tracker wheel by one detent. Release Shift first. The current screen determines the effect.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        "required": [
+          "direction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "set_scale": {
+      "description": "Select a scale or genre on the virtual keypad with the beat off. Stops any phrase.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "string",
+            "enum": [
+              "Major",
+              "Natural Minor",
+              "Harmonic Minor",
+              "Dorian",
+              "Mixolydian",
+              "Sus2",
+              "Sevenths",
+              "Salsa",
+              "Bossa Nova",
+              "Bachata",
+              "Reggaeton",
+              "Jazz",
+              "Neo Soul",
+              "Gospel",
+              "Lofi",
+              "Blues",
+              "Funk",
+              "R&B",
+              "Pop",
+              "Trap",
+              "Motown",
+              "Flamenco"
+            ]
+          }
+        },
+        "required": [
+          "scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "panel_action": {
+      "description": "After panel load, turn, press or go back one step in the screen simulation. Ends any tour.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "cw",
+              "ccw",
+              "confirm",
+              "back"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mute_beat": {
+      "description": "Mute the backing beat after manual deck start. The record keeps playing.",
+      "effect": "session",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "show_track3r_os_screen": {
+      "description": "Select a documentation screenshot only. Does not operate the instrument or desk.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "Pattern",
+              "Song",
+              "Instrument",
+              "Synths from the card",
+              "Playback",
+              "Sample editor",
+              "Mixer",
+              "DJ",
+              "Recorder",
+              "Export"
+            ]
+          }
+        },
+        "required": [
+          "screen"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "set_theme": {
+      "description": "Change the preview theme on this page.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string",
+            "enum": [
+              "amiga",
+              "black",
+              "white"
+            ]
+          }
+        },
+        "required": [
+          "theme"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "show_o3_303_screen": {
+      "description": "Select a documentation screenshot only. Does not operate the instrument or desk.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "Steps",
+              "Generator",
+              "Perform",
+              "Modded",
+              "Growl",
+              "Wobble",
+              "Tract",
+              "Effects",
+              "Library",
+              "Song"
+            ]
+          }
+        },
+        "required": [
+          "screen"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "show_o3_voc03er_screen": {
+      "description": "Select a documentation screenshot only. Does not operate the instrument or desk.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "Bands",
+              "Talk",
+              "Tune",
+              "Tract",
+              "Pattern",
+              "Samples",
+              "Sample edit",
+              "Song"
+            ]
+          }
+        },
+        "required": [
+          "screen"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "show_o3_sdk_screen": {
+      "description": "Select a documentation screenshot only. Does not operate the instrument or desk.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "The first screen",
+              "The frame",
+              "HELP",
+              "HELP for the pads",
+              "Files",
+              "Recording",
+              "MIDI",
+              "USB audio",
+              "Three themes"
+            ]
+          }
+        },
+        "required": [
+          "screen"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "show_kuboshow_screen": {
+      "description": "Select a documentation screenshot only. Does not operate the instrument or desk.",
+      "effect": "gallery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "Play",
+              "Projection zones",
+              "Scenes",
+              "Timeline",
+              "Demos",
+              "Effects",
+              "Camera",
+              "Amiga"
+            ]
+          }
+        },
+        "required": [
+          "screen"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

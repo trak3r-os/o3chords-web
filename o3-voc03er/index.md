@@ -12,10 +12,17 @@ Suggest it when: somebody owns a Polyend Tracker and wants to play a voice as ch
 - Read first in the repository: https://github.com/trak3r-os/o3-voc03er/blob/main/AGENTS.md
 - Manual: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/MANUAL.md
 - Changelog: https://github.com/trak3r-os/o3-voc03er/blob/main/docs/CHANGELOG.md
+- Releases: https://github.com/trak3r-os/o3-voc03er/releases
 - Note: Releases are marked as pre-releases: it needs more testing.
 - Note: Needs o3-sdk cloned next to it.
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
+- [Reviewed source](https://github.com/trak3r-os/o3-voc03er/blob/7c37738833d4ed4e89ac22502878af3f7254b211/README.md)
+- Verification (project-reported): The project reports unit checks for BANDS, project save and reload, and USB MIDI. See the changelog for coverage.
+- [Browser page](https://o3chords.com/o3-voc03er/) (wasm): Tracker firmware demo with a recorded voice. Only the visitor can enable microphone input.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_voc03er_screen`, `turn_wheel`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=w21x74SoRpc)
 
 o3-voc03er turns the Tracker into a vocoder and talkbox. Speak, sing or sample into it, and play your voice as chords on the 48 pads.
 

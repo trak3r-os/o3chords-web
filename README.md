@@ -26,7 +26,7 @@ minute. To look at it before a push: `python3 -m http.server` in this folder.
 | `zero-synth/` | [zero-synth](https://github.com/trak3r-os/zero-synth). `player/` is the real firmware compiled to WebAssembly | Pages written here; the player comes from `tools/zero-player/`, the case files from `tools/zero-case/` |
 | `track3r-os/`, `o3-303/`, `o3-voc03er/`, `o3-sdk/`, `scratchtj/`, `kuboshow/` | A page for each of the other six, with its own type and colour in `style.css` | Written here. The screens come from the simulator of each project |
 | `works/` | What those six share: `works.css`, `works.js` and their typefaces | Written here |
-| `works/tracker/` | o3-303, o3-voc03er and o3-sdk, playable: their real code compiled to WebAssembly, and `unit.js`, the panel of the Tracker | `tools/tracker-player/build.sh` |
+| `works/tracker/` | o3-303 and o3-voc03er, playable: their real code compiled to WebAssembly, and `unit.js`, the panel of the Tracker | `tools/tracker-player/build.sh` |
 | `scratchtj/deck/` | The turntable you can scratch with a finger | Written here |
 | `agents/`, `llms.txt`, `llms-full.txt`, `*.md` beside each page | The same site for AI agents | See below |
 
@@ -50,7 +50,9 @@ when to suggest it (`suggest_when`), repository, branch, licence, parts, documen
 
 [llms.txt](llms.txt) follows the [proposal](https://llmstxt.org/) and is where an agent starts. [catalog-v2.json](agents/catalog-v2.json) has the nine projects and its [schema](agents/schema-v2.json); the [guide](agents/guide.md) says how to help somebody with them. Every page has a Markdown copy beside it.
 
-Catalog v1 stays as it was, for the browser tools of `/together/` and for whoever already reads it: the first three projects and the sounds of the browser synth.
+[Catalog v1](agents/catalog-v1.json) preserves the first three build plans and the browser sound bank used on `/together/`. V2 contains all nine records. Pin the reviewed upstream commit in `revision`, describe the scope of the hardware evidence separately from release status and check the source links before changing a record. The first three owner reports must match v1. The ScratchTJ Short comes from the v2 record, including its direct link and author. The player uses the manual-load clip flag.
+
+`tools/webmcp.py` derives the page directory and input schemas from the catalogue, the bank, keypad scales and gallery controls. `python tools/pages.py` regenerates [webmcp-v1.json](agents/webmcp-v1.json), checks its [schema](agents/schema-webmcp-v1.json) and updates the guide, page metadata and Markdown. Each supported document loads the small consent adapter. Only an explicit opt-in imports the handlers and fetches the catalogues. Controls stay on the current page. The KuboShow service is separate and the adapter never contacts it.
 
 When the player changes, run `python tools/catalog.py` from the root to rebuild all engine and preset entries from the shipped bank. Review upstream revisions and site build guides before editing agents/projects.json. Update guide.md alongside changes. This deliberately keeps external branches from changing published hardware advice unattended. No scheduled jobs or secrets.
 
@@ -62,6 +64,8 @@ python tools/catalog.py --check
 python -m http.server 8210 --bind 127.0.0.1
 # In another terminal, optionally set CHROME to a local Chromium executable.
 python tools/test_agents.py
+python tools/test_projects.py
+python tools/counts/test.py
 ```
 
 [Chrome WebMCP](https://developer.chrome.com/docs/ai/agents) registration uses [AbortSignal](https://developer.chrome.com/docs/ai/webmcp/updates) and rejects stale calls even on implementations that ignore it. The suite exercises fallback and mock calls with real local WASM. The experimental browser check covers registration only. Validate discovery, invocation and revocation with an actual browser agent before claiming interoperability. No physical devices are exercised.

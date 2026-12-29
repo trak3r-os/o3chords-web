@@ -12,11 +12,19 @@ Suggest it when: somebody owns a Polyend Tracker and wants acid bass lines to pl
 - Read first in the repository: https://github.com/trak3r-os/o3-303/blob/main/CLAUDE.md
 - Manual: https://github.com/trak3r-os/o3-303/blob/main/docs/MANUAL.md
 - Changelog: https://github.com/trak3r-os/o3-303/blob/main/docs/CHANGELOG.md
+- Releases: https://github.com/trak3r-os/o3-303/releases
+- Tracker sessions: https://github.com/trak3r-os/o3-303/blob/main/docs/STATUS.md
 - Note: Releases are marked as pre-releases: it needs more testing.
 - Note: Needs o3-sdk cloned next to it.
 - Note: Installing replaces the firmware of the unit, at your own risk. Back up the whole card and keep the .ptf you use now.
 - Note: To go back: put that file alone in Firmware/ on the card and press the hidden reset button.
 - Note: Read section 2 of its manual before you install, with the part about going back: it needs more testing.
+- [Reviewed source](https://github.com/trak3r-os/o3-303/blob/b509d9a22ae01b8cc9c8e1a1bd966dc0b8e846cd/README.md)
+- Verification (project-reported): The project records individual Tracker sessions in docs/STATUS.md. Check the notes for the exact release.
+- [Browser page](https://o3chords.com/o3-303/) (wasm): In-memory Tracker firmware demo without an SD card.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_o3_303_screen`, `turn_wheel`, `stop_demo`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://www.youtube.com/watch?v=bUtB6O8NINg)
 
 o3-303 is a whole firmware: a voice in the spirit of the TB-303, a sequencer you play on the 48 pads, and a screen made for performing.
 

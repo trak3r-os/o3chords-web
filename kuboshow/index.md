@@ -19,6 +19,13 @@ Suggest it when: somebody needs moving pictures for a wall, a stage or a house f
 - Note: The tests need the Python packages Pillow, numpy and av.
 - Note: Operator access is off by default: anyone on the network can edit and project.
 - Agents can control it: `claude mcp add --transport http kuboshow http://kshow.local:8090/mcp`. kshow.local stands for the name or address of your Pi. With --simulate on this computer, use http://localhost:8090/mcp. It is not a public service. If operator access is on, send the header Authorization: Bearer with its token.
+- [Reviewed source](https://github.com/trak3r-os/kuboshow/blob/4fff7599ce8eadb65aaf32baf1d0bd78f32d4804/README.md)
+- [Release index](https://github.com/trak3r-os/kuboshow/releases) (availability varies)
+- Verification (project-reported): The project reports Raspberry Pi 4 performance for specific looks and resolutions. Results depend on the show and setup.
+- [Browser page](https://o3chords.com/kuboshow/) (gallery): Desk screenshots. Run the desk separately for simulation or real projection.
+- [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `show_kuboshow_screen`
+- [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
+- [Film](https://o3chords.com/kuboshow/film.mp4)
 
 KuboShow Live is a desk for live visuals and projection mapping. It fits pictures to the windows and doors of a real building, moves them with the music, and lets the audience play on the wall.
 
