@@ -25,7 +25,7 @@ def directory(root, projects, bank):
         define('page_tools', 'Read tool descriptions and input schemas for a site page without opening it.', page=['home', 'together', 'agents', *ids]),
     ]
     state = define('demo_state', 'Read the current page controls and readiness without starting anything.')
-    stop = define('stop_demo', 'Silence or switch off the current demo. Start WASM or the deck manually first.', 'session')
+    stop = define('stop_demo', 'Silence or switch off the current demo. On o3Chords this only stops Quick practice. Start WASM or the deck manually first.', 'session')
     presets = define('engine_presets', 'List shipped preset names for an engine. Together only accepts featured pairs.', engine=engines)
     sound = define('select_sound', 'Load an exact engine/preset pair silently after manual start. Release keys first. Check demo_state after loading.',
                    'session', engine=engines, preset={'type': 'string', 'minLength': 1, 'maxLength': 128})
@@ -36,7 +36,7 @@ def directory(root, projects, bank):
         'home': [state, wheel, stop],
         'together': [presets, state, sound, stop],
         'agents': [presets],
-        'o3chords': [state, define('set_scale', 'Select a scale or genre on the virtual keypad with the beat off. Stops any phrase.',
+        'o3chords': [state, define('set_scale', 'Select a scale or genre in o3Chords Quick practice only, with the beat off. Stops any phrase.',
                                   'session', scale=scales), stop],
         'rpi-audio': [state, define('panel_action', 'After panel load, turn, press or go back one step in the screen simulation. Ends any tour.',
                                     'session', action=['cw', 'ccw', 'confirm', 'back'])],

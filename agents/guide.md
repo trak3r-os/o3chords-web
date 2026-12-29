@@ -62,6 +62,8 @@ If somebody asks why it is called o3chords: each project has a note (`note`) and
 
 Check the printed fit test, mount the keypad and joystick, and follow the ESP32-S3 pin table. Build the esp32s3 environment of the main branch: it has the screens of the site. Confirm MIDI output through a host and calibrate the stick before closing.
 
+The [browser instrument](https://o3chords.com/o3chords/player/guide.md) runs the firmware in WASM. It accepts manual input only. WebMCP on this page is scoped to Quick practice. Never enable a MIDI port or play through one for a visitor.
+
 ### rpi-audio
 
 [Hub and box guide](https://o3chords.com/rpi-audio/build/) · [rpi5-audioface](https://github.com/trak3r-os/rpi5-audioface)
@@ -126,7 +128,7 @@ Open a page below. Tick the agent tools box at the bottom in a supported browser
 ### Session controls and limits
 
 - `demo_state({})` reads local UI state. On a gallery it reports the selected screenshot. The `show_*_screen({screen})` tools and `set_theme({theme})` only switch the displayed example. They cannot run code, change firmware, project a scene or operate a KuboShow desk.
-- On o3Chords, `set_scale({scale})` updates the virtual keypad and ends a phrase. Turn the beat off first. On rpi-audio, wait for the panel to load and call `panel_action({action})` with `cw`, `ccw`, `confirm` or `back`. The result includes the screen text and a message at the edge of the simulation.
+- On o3Chords, `set_scale({scale})` updates the Quick practice keypad and ends a phrase. Turn the beat off first. On rpi-audio, wait for the panel to load and call `panel_action({action})` with `cw`, `ccw`, `confirm` or `back`. The result includes the screen text and a message at the edge of the simulation.
 - Use `engine_presets({engine})` to read the shipped bank. Start the synth yourself, release the keys and use `select_sound({engine,preset})`. Together accepts only pairs in `explore_catalog().choices`. The zero-synth page accepts the full bank. No notes are sent by selection. The synth reports the new state asynchronously.
 - Start the Tracker demos or ScratchTJ by hand. On the homepage, the tools follow the visible Tracker. The visitor selects and starts it. On a running Tracker demo, release Shift and use `turn_wheel({direction})` with `left` or `right` for one detent. The current screen determines the effect. The returned wheel position is relative to page load. `mute_beat({})` only turns off the deck backing beat. `stop_demo({})` uses the page stop control, sending panic on a synth or powering off a deck or Tracker. No tool starts playback, grants microphone access, loads a video or sends MIDI.
 - Supply exactly the required fields. Unknown IDs, extra fields, invalid types or mismatched presets fail before mutation. A missing control or unloaded demo reports an error. Wait for readiness or start manually, then inspect state. After revocation, stale calls abort. If registration fails, the checkbox resets and the ordinary controls remain usable.

@@ -65,6 +65,10 @@ with sync_playwright() as pw:
                 p.click(selector)
             if selector not in ('#power', '#go'):
                 p.click(selector)
+            if demo == 'o3chords':
+                p.click('#fw-start')
+                p.locator('.fw-grid button').first.click()
+                p.wait_for_timeout(150)
             p.wait_for_function('window.events?.length >= 6')
             events = p.evaluate('window.events')
             assert 'secret' not in str(events)
