@@ -1,6 +1,6 @@
 """Keeps what all the pages share: the strip on top, the footer, the data for search engines, and a Markdown copy of every page
 for agents (index.md next to index.html), with llms.txt, llms-full.txt and sitemap.xml. Everything comes from
-agents/catalog-v2.json and from the pages themselves.
+agents/catalog-v2.json, tools/videos.py and the pages themselves.
 
 python tools/pages.py            writes what has changed
 python tools/pages.py --check    writes nothing and fails if something is out of date"""
@@ -11,10 +11,11 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from posixpath import relpath
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import jsonschema
 
+from videos import Players, youtube
 from webmcp import directory
 
 root = Path(__file__).resolve().parents[1]
@@ -154,8 +155,7 @@ def data(page):
         body |= {'codeRepository': p['repository'], 'programmingLanguage': 'C++'} if kit else {'applicationCategory': 'MultimediaApplication', 'operatingSystem': p['needs'][0], 'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR'}}
         if 'short' in p:
             clip = p['short']
-            body['subjectOf'] = {'@type': 'VideoObject', 'name': clip['title'], 'url': clip['url'],
-                                 'author': {'@type': 'Person', 'name': clip['author']}}
+            body['subjectOf'] = youtube(urlsplit(clip['url']).path.split('/')[-1], clip)
     return '<script type="application/ld+json">' + json.dumps(body, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 
 
@@ -349,6 +349,23 @@ Suggest it when: {p["suggest_when"][0].lower()}{p["suggest_when"][1:]}
     return out + body + '\n'
 
 
+def video_links(page, source):
+    # Keep the existing subjectOf object for the Short. Other videos share
+    # a graph, including pages without a project record (e.g. assembly).
+    source = re.sub(r'<!-- videos -->.*?<!-- /videos -->\n?', '', source, flags=re.S)
+    players = Players(urljoin(SITE, page))
+    players.feed(source)
+    if page == 'scratchtj/index.html':
+        players.clips.pop(urlsplit(projects['scratchtj']['short']['url']).path.split('/')[-1])
+    videos = players.files + [youtube(key) for key in players.clips]
+    if not videos:
+        return source
+    graph = json.dumps({'@context': 'https://schema.org', '@graph': videos},
+                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    block = f'<!-- videos --><script type="application/ld+json">{graph}</script><!-- /videos -->\n'
+    return source.replace('</head>', block + '</head>', 1)
+
+
 # ---- All the pages
 twins = {}
 for page in PAGES:
@@ -373,6 +390,7 @@ for page in PAGES:
             assert n == 1
     if page in HUBS or page in [i + '/index.html' for i in projects]:
         source = agent_links(page, source)
+    source = video_links(page, source)
     write(page, source)
     copy = page.removesuffix('.html') + '.md'
     twins[page] = twin(page, source)
