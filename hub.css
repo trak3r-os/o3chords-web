@@ -249,4 +249,5 @@ td a{display:inline-block;margin-right:22px;padding:6px 0;font-weight:600}
 @media(max-width:480px){.top a[href="#contact"]{display:none}}
 /* Photographs need breathing room inside the slanted panels. */
 .panel:not(:first-child) img.built{width:min(25vw,425px);margin:auto 0 auto calc(var(--s)*-.45);border-radius:10px;align-self:flex-start}
+@media(min-width:761px){.panel.tj img.built{width:min(22vw,328px);margin-left:calc(var(--s)*-.25)}}
 @media(max-width:760px){.panel:not(:first-child) img.built{width:100%;max-width:560px;margin:20px auto}}

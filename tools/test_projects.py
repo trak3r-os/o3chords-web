@@ -218,6 +218,8 @@ with sync_playwright() as pw:
             for i in ['agents', *projects]:
                 page.goto(BASE + '/')
                 assert page.locator('.row article.panel').count() == 9
+                if i == 'scratchtj':
+                    assert page.locator('.panel.tj img').get_attribute('src') == 'scratchtj/photos/top.webp'
                 external.clear()
                 files.clear()
                 target = 'a[href="agents/"]' if i == 'agents' else f'.row h3 a[href="{i}/"]'
@@ -246,6 +248,8 @@ with sync_playwright() as pw:
                         assert not external, (i, external)
                     if i == 'scratchtj':
                         assert data['subjectOf']['url'] == SHORT
+                        assert page.locator('.hero .build-shot img').get_attribute('src') == 'photos/top.webp'
+                        assert page.locator('#photos img[src="photos/deck.webp"]').get_attribute('alt').startswith('Rear view')
                 if enabled:
                     enable(i)
                     exercise(i)
