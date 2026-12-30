@@ -82,7 +82,7 @@ Turntable
 
 ### [ScratchTJ](https://o3chords.com/scratchtj/)
 
-[Picture: The finished ScratchTJ with its metal platter, coloured buttons and side connectors]
+[Picture: ScratchTJ from above with the controls on the left, the platter on the right and the fader below it]
 
 A deck you can print, with the platter of an old hard disk and a real fader. Scratch your own sounds.
 

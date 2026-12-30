@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 
 # YouTube watch pages, playerMicroformatRenderer. publishDate and uploadDate
-# agree for all eight. ownerProfileUrl is the same channel on each page.
+# agree for all six. ownerProfileUrl is the same channel on each page.
 # Use stable thumbnail URLs without signed parameters. No browser fetch is
 # required to build the metadata or to display the page.
 YOUTUBE = {
@@ -20,14 +20,10 @@ YOUTUBE = {
                     'Learn to use the o3-303 firmware to play acid bass on a Polyend Tracker.'),
     'w21x74SoRpc': ('2026-11-21T01:20:07-08:00', 'o3-voc03er: turn the Polyend Tracker into a vocoder',
                     'Explore the five modes of the o3-voc03er firmware on the Polyend Tracker.'),
-    'LH9r2fsUk-c': ('2026-04-02T10:31:16-07:00', 'ScratchTJ MK2 - Scratch Demo',
-                    'A scratching demonstration on the second version of the ScratchTJ controller.'),
-    '6zyM5B6j0_E': ('2026-04-02T10:11:54-07:00', 'ScratchTJ MK2 - Randomize',
-                    'A demonstration of the Randomize function on ScratchTJ MK2.'),
     'ob8X8q4Xurs': ('2026-03-29T08:11:12-07:00', 'ScratchTJ MK2 - Build tests',
-                    'A look at the build tests for the second version of ScratchTJ.'),
+                    'Testing the fader and display on an early ScratchTJ MK2 build.'),
     'L9gylG18938': ('2026-04-02T10:32:14-07:00', 'ScratchTJ MK2 - get down',
-                    'A short scratching performance by no3productionz on the ScratchTJ MK2 turntable.'),
+                    'A short scratching performance by no3productionz on an earlier revision of ScratchTJ MK2.'),
 }
 
 # Local premieres on o3chords.com. Each comment gives the first public

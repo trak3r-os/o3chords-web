@@ -32,7 +32,7 @@ rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, ins
 
 [[Picture: White printed rpi-audio case with a gold faceplate, blue knob, display and ventilation slots]](https://o3chords.com/rpi-audio/photos/hub.webp)
 
-The physical rpi-audio hub on top of a studio monitor.
+The finished hub in its white printed case, with a gold front panel and a blue knob.
 
 This is the box's own interface with a sample rig. Turn the knob, or use the arrows, and press it to open.
 

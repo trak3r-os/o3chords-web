@@ -71,10 +71,11 @@ with sync_playwright() as pw:
         }""", path.read_text())
         films = list(check(path, doc))
         if path == root / 'scratchtj/index.html':
-            assert len(films) == 4 and all(r['name'].startswith('ScratchTJ MK2 - ') for r in films)
+            assert len(films) == 2
+            assert {r['name'] for r in films} == {'ScratchTJ MK2 - get down', 'ScratchTJ MK2 - Build tests'}
         records.extend(films)
     browser.close()
     for field in ['name', 'description', 'thumbnailUrl']:
         assert len({r[field] for r in records}) == len(records), field
-    assert len(records) == 13 and sum('embedUrl' in r for r in records) == 8
-    print('13 unique VideoObjects match 8 YouTube and 5 local players. All five video checks passed.')
+    assert len(records) == 11 and sum('embedUrl' in r for r in records) == 6
+    print('11 unique VideoObjects match 6 YouTube and 5 local players. All five video checks passed.')

@@ -50,7 +50,8 @@
       const now = chapters.findLastIndex(b => time >= +b.dataset.at - .05);
       chapters.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     };
-    const run = (time, manual = false) => {
+    const run = (time, manualClip = false) => {
+      const manual = manualClip || film.hasAttribute('data-manual');
       hush(film);
       if (frame && ready) { if (time !== undefined) command('seekTo', time, true); command('playVideo'); return; }
       frame?.remove(); ready = false;
