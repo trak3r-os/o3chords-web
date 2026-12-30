@@ -464,11 +464,12 @@
     "sudo LC_ALL=en_GB.utf8 nice -n -19 ./xwax"
    ],
    "play_in_browser": "https://o3chords.com/scratchtj/",
-   "film": "https://www.youtube.com/watch?v=LH9r2fsUk-c",
+   "film": "https://www.youtube.com/watch?v=ob8X8q4Xurs",
    "caveats": [
     "A fork of SC1000 and xwax; their authors keep their credit.",
     "Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.",
     "make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.",
+    "Both videos show an earlier MK2 revision. The gallery shows the current build.",
     "The deck in the browser is a model: it does not run the code of the instrument."
    ],
    "revision": "615b79b2e589873ac2d8b6aba314ecbca8329114",

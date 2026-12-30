@@ -1545,6 +1545,7 @@ Suggest it when: somebody wants to scratch on a small deck they print and build 
 - Note: A fork of SC1000 and xwax; their authors keep their credit.
 - Note: Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.
 - Note: make all in hw_test only compiles the hardware checks. Run them with sudo on the built instrument: hw_test/README.md.
+- Note: Both videos show an earlier MK2 revision. The gallery shows the current build.
 - Note: The deck in the browser is a model: it does not run the code of the instrument.
 - [Reviewed source](https://github.com/trak3r-os/scratchTJ/blob/615b79b2e589873ac2d8b6aba314ecbca8329114/README.md)
 - [Release index](https://github.com/trak3r-os/scratchTJ/releases) (availability varies)
@@ -1552,11 +1553,11 @@ Suggest it when: somebody wants to scratch on a small deck they print and build 
 - [Browser page](https://o3chords.com/scratchtj/) (simulation): Browser turntable model with its own audio engine. It does not run xwax.
 - [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `mute_beat`, `stop_demo`
 - [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
-- [Film](https://www.youtube.com/watch?v=LH9r2fsUk-c)
+- [Film](https://www.youtube.com/watch?v=ob8X8q4Xurs)
 
 ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and sounds, no laptop.
 
-[Build one](https://o3chords.com/scratchtj/#build) [Try the deck](https://o3chords.com/scratchtj/#try) [Watch MK2](https://o3chords.com/scratchtj/#film)
+[Build one](https://o3chords.com/scratchtj/#build) [Try the deck](https://o3chords.com/scratchtj/#try) [Early MK2 clips](https://o3chords.com/scratchtj/#film)
 
 [[Picture: ScratchTJ from above with the controls on the left, the platter on the right and the fader below it]](https://o3chords.com/scratchtj/photos/top.webp)
 
@@ -1564,7 +1565,7 @@ The finished ScratchTJ in its black and gold printed case.
 
 Drag the platter. Hold X to cut the sound. One finger on the platter, another on the fader.
 
-## The finished deck
+## The current build
 
 [[Picture: Rear view of ScratchTJ showing the red and white RCA sockets and the black knob]](https://o3chords.com/scratchtj/photos/deck.webp)
 
@@ -1578,13 +1579,15 @@ Move the platter with one hand and cut the sound with the fader.
 
 The circular position indicator and waveforms on the deck’s own screen.
 
-## ScratchTJ MK2 in action
+## Early ScratchTJ MK2 footage
 
-[Picture: Two hands on the ScratchTJ MK2 platter and fader] [Play Scratch Demo · 2:56](https://www.youtube.com/watch?v=LH9r2fsUk-c)
+Both clips show an earlier MK2 revision. The builder reports that the [current build shown in the gallery](https://o3chords.com/scratchtj/#photos) performs better.
+
+[Picture: Wired fader and test display on the workbench during early MK2 testing] [Load Build tests · 0:46](https://www.youtube.com/watch?v=ob8X8q4Xurs)
 
 [ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz · Open the Short on YouTube
 
-Choose a ScratchTJ MK2 clip to load YouTube.
+Choose a clip to load YouTube, then press play.
 
 ## How it works
 

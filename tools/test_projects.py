@@ -133,17 +133,24 @@ def exercise(i):
             assert not call('mute_beat')['beat']
         assert not call('stop_demo')['ready']
         clips = page.locator('.clips button').evaluate_all('buttons => buttons.map(b => b.dataset.video)')
-        assert clips == ['L9gylG18938', 'LH9r2fsUk-c', '6zyM5B6j0_E', 'ob8X8q4Xurs']
+        assert clips == ['L9gylG18938', 'ob8X8q4Xurs']
         assert page.locator('.player').get_attribute('data-video') == clips[1]
         assert page.locator('.player .start').get_attribute('href') == 'https://www.youtube.com/watch?v=' + clips[1]
         assert page.locator('.clips [data-manual] b').inner_text() == TITLE
         assert page.locator('.clips [data-manual] span').inner_text() == 'no3productionz'
         assert page.get_by_role('link', name=TITLE, exact=True).get_attribute('href') == SHORT
         assert not external and page.locator('iframe').count() == 0, external
-        with page.expect_request('https://www.youtube-nocookie.com/embed/L9gylG18938?*') as req:
-            page.click('.clips [data-manual]')
-        assert 'autoplay=0' in req.value.url and 'autoplay' not in page.locator('.player iframe').get_attribute('allow')
-        assert external == [req.value.url], external
+        assert projects[i]['film'] == page.locator('.player .start').get_attribute('href')
+        assert 'earlier MK2 revision' in page.locator('#film').inner_text()
+        requests = []
+        for selector, video in [('.player .start', clips[1]), ('.clips button[data-manual]', clips[0]),
+                                ('.clips button:not([data-manual])', clips[1])]:
+            with page.expect_request(f'https://www.youtube-nocookie.com/embed/{video}?*') as req:
+                page.tap(selector) if width == 390 else page.click(selector)
+            requests.append(req.value.url)
+            assert 'autoplay=0' in req.value.url and 'autoplay' not in page.locator('.player iframe').get_attribute('allow')
+            assert page.locator('.clips [aria-current]').get_attribute('data-video') == video
+            assert external == requests, external
 
 
 with sync_playwright() as pw:
