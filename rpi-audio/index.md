@@ -28,11 +28,29 @@ Suggest it when: somebody has several USB instruments and one computer or sample
 
 rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, instruments and keyboards into it, and your computer or sampler sees a single sound card.
 
-[Build one](https://o3chords.com/rpi-audio/#build) [Read the guide](https://o3chords.com/rpi-audio/manual/index.html) [Watch the film](https://o3chords.com/rpi-audio/#film)
+[Build one](https://o3chords.com/rpi-audio/#build) [Read the guide](https://o3chords.com/rpi-audio/manual/index.html) [Watch the film](https://o3chords.com/rpi-audio/#film) [Try the panel](https://o3chords.com/rpi-audio/#panel)
+
+[[Picture: White printed rpi-audio case with a gold faceplate, blue knob, display and ventilation slots]](https://o3chords.com/rpi-audio/photos/hub.webp)
+
+The physical rpi-audio hub on top of a studio monitor.
 
 This is the box's own interface with a sample rig. Turn the knob, or use the arrows, and press it to open.
 
 Show me how to
+
+## The hub in use
+
+[[Picture: OLED showing Force + Tracker, No USB host and 48 kHz next to the blue knob]](https://o3chords.com/rpi-audio/photos/display.webp)
+
+Force + Tracker at 48 kHz. The display reads “No USB host” in this shot.
+
+[[Picture: Angled view of the white case with its pair of side RCA sockets and the Audio screen lit]](https://o3chords.com/rpi-audio/photos/audio.webp)
+
+The Audio menu on the front, with the RCA outputs on the side.
+
+[[Picture: Close-up of cables plugged into the hub, including a plug marked Polyend]](https://o3chords.com/rpi-audio/photos/ports.webp)
+
+The USB connections on the physical hub.
 
 ## What it does, in under two minutes
 

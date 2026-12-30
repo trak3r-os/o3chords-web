@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 
 # YouTube watch pages, playerMicroformatRenderer. publishDate and uploadDate
-# agree for all twelve. ownerProfileUrl is the same channel on each page.
+# agree for all eight. ownerProfileUrl is the same channel on each page.
 # Use stable thumbnail URLs without signed parameters. No browser fetch is
 # required to build the metadata or to display the page.
 YOUTUBE = {
@@ -20,20 +20,12 @@ YOUTUBE = {
                     'Learn to use the o3-303 firmware to play acid bass on a Polyend Tracker.'),
     'w21x74SoRpc': ('2026-11-21T01:20:07-08:00', 'o3-voc03er: turn the Polyend Tracker into a vocoder',
                     'Explore the five modes of the o3-voc03er firmware on the Polyend Tracker.'),
-    'dSP_wy3YE4I': ('2025-05-04T14:38:51-07:00', 'ScratchTJ double buttons addon',
-                    'A hands-on demonstration of scratching and navigating ScratchTJ with two extra buttons.'),
     'LH9r2fsUk-c': ('2026-04-02T10:31:16-07:00', 'ScratchTJ MK2 - Scratch Demo',
                     'A scratching demonstration on the second version of the ScratchTJ controller.'),
     '6zyM5B6j0_E': ('2026-04-02T10:11:54-07:00', 'ScratchTJ MK2 - Randomize',
                     'A demonstration of the Randomize function on ScratchTJ MK2.'),
-    'rufXcn8hjYE': ('2024-11-24T07:13:04-08:00', 'ScratchTJ demo scratching',
-                    'An early ScratchTJ prototype in use for a short scratching demonstration.'),
     'ob8X8q4Xurs': ('2026-03-29T08:11:12-07:00', 'ScratchTJ MK2 - Build tests',
                     'A look at the build tests for the second version of ScratchTJ.'),
-    'jpz3jol8UZQ': ('2024-11-24T07:10:21-08:00', 'ScratchTJ Menu overview',
-                    'A tour of the menus on the original ScratchTJ prototype.'),
-    'uF4GSIXVzZU': ('2024-11-24T07:11:29-08:00', 'ScratchTJ Config Menu',
-                    'Explore the configuration menu on the original ScratchTJ prototype.'),
     'L9gylG18938': ('2026-04-02T10:32:14-07:00', 'ScratchTJ MK2 - get down',
                     'A short scratching performance by no3productionz on the ScratchTJ MK2 turntable.'),
 }

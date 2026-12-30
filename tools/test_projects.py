@@ -132,7 +132,10 @@ def exercise(i):
         for _ in range(2):
             assert not call('mute_beat')['beat']
         assert not call('stop_demo')['ready']
-        assert page.locator('.clips button').count() == 8
+        clips = page.locator('.clips button').evaluate_all('buttons => buttons.map(b => b.dataset.video)')
+        assert clips == ['L9gylG18938', 'LH9r2fsUk-c', '6zyM5B6j0_E', 'ob8X8q4Xurs']
+        assert page.locator('.player').get_attribute('data-video') == clips[1]
+        assert page.locator('.player .start').get_attribute('href') == 'https://www.youtube.com/watch?v=' + clips[1]
         assert page.locator('.clips [data-manual] b').inner_text() == TITLE
         assert page.locator('.clips [data-manual] span').inner_text() == 'no3productionz'
         assert page.get_by_role('link', name=TITLE, exact=True).get_attribute('href') == SHORT
@@ -229,6 +232,18 @@ with sync_playwright() as pw:
                     assert page.locator('link[type="text/markdown"]').get_attribute('href') == 'index.md'
                     data = json.loads(page.locator('script[type="application/ld+json"]').first.text_content())
                     assert data['name'] == projects[i]['name']
+                    if i in ('scratchtj', 'rpi-audio'):
+                        photos = page.locator('.build-shot img')
+                        assert photos.count() == 4
+                        for img in photos.all():
+                            img.scroll_into_view_if_needed()
+                            img.evaluate('el => el.decode()')
+                            assert img.evaluate('''el => el.naturalWidth && el.alt && el.srcset &&
+                                el.closest('a').href === el.src &&
+                                el.closest('figure').querySelector('figcaption').innerText.trim()''')
+                            if width == 390:
+                                assert img.evaluate('el => el.currentSrc.endsWith("-s.webp")')
+                        assert not external, (i, external)
                     if i == 'scratchtj':
                         assert data['subjectOf']['url'] == SHORT
                 if enabled:

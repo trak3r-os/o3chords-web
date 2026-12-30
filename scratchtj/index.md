@@ -25,21 +25,39 @@ Suggest it when: somebody wants to scratch on a small deck they print and build 
 - [Browser page](https://o3chords.com/scratchtj/) (simulation): Browser turntable model with its own audio engine. It does not run xwax.
 - [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `demo_state`, `mute_beat`, `stop_demo`
 - [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
-- [Film](https://www.youtube.com/watch?v=dSP_wy3YE4I)
+- [Film](https://www.youtube.com/watch?v=LH9r2fsUk-c)
 
 ScratchTJ is a small instrument for scratching: a platter from an old hard disk, a real scratch fader and a Raspberry Pi 2 in a 17 cm case. Your own beats and sounds, no laptop.
 
-[Build one](https://o3chords.com/scratchtj/#build) [See the real one](https://o3chords.com/scratchtj/#film)
+[Build one](https://o3chords.com/scratchtj/#build) [Try the deck](https://o3chords.com/scratchtj/#try) [Watch MK2](https://o3chords.com/scratchtj/#film)
+
+[[Picture: ScratchTJ at an angle, with a metal platter, four coloured buttons and RCA sockets on the near edge]](https://o3chords.com/scratchtj/photos/deck.webp)
+
+The finished ScratchTJ in its black and gold printed case.
 
 Drag the platter. Hold X to cut the sound. One finger on the platter, another on the fader.
 
-## The real one, under real hands
+## The finished deck
 
-[Picture: ScratchTJ on a table while somebody scratches] [Play the demo](https://www.youtube.com/watch?v=dSP_wy3YE4I)
+[[Picture: ScratchTJ from above with four buttons on the left and the fader below the platter]](https://o3chords.com/scratchtj/photos/top.webp)
+
+The blue strip marks the position of the platter as it turns.
+
+[[Picture: Close view of the metal disk, centre screw and horizontal fader]](https://o3chords.com/scratchtj/photos/fader.webp)
+
+Move the platter with one hand and cut the sound with the fader.
+
+[[Picture: Lit ScratchTJ display below the rotary encoder and push button]](https://o3chords.com/scratchtj/photos/screen.webp)
+
+The circular position indicator and waveforms on the deck’s own screen.
+
+## ScratchTJ MK2 in action
+
+[Picture: Two hands on the ScratchTJ MK2 platter and fader] [Play Scratch Demo · 2:56](https://www.youtube.com/watch?v=LH9r2fsUk-c)
 
 [ScratchTJ MK2 - get down](https://youtube.com/shorts/L9gylG18938?feature=share) by no3productionz · Open the Short on YouTube
 
-Choose a clip to load YouTube. The earlier videos show prototypes from before the printed case below.
+Choose a ScratchTJ MK2 clip to load YouTube.
 
 ## How it works
 
@@ -55,7 +73,7 @@ Choose a clip to load YouTube. The earlier videos show prototypes from before th
 
 [Picture: ScratchTJ taken apart: the tray, the two decks, the parts of the platter axle and the boards, each one floating over its place]
 
-**The numbers are those of the files to print**
+**Exploded render · numbers match the print files**
 
 - Tray
 - High deck
@@ -66,6 +84,8 @@ Choose a clip to load YouTube. The earlier videos show prototypes from before th
 - Bearing retainer
 - Platter cap
 - Bearing collar
+
+### Earlier prototype and internal wiring
 
 [Picture: The prototype from above: platter, fader, screen, knob and four coloured buttons] [Picture: The inside: the Raspberry Pi with its sound card, the wires and the axle of the platter] [Picture: The Arduino Nano that reads the fader, the touch and the buttons]
 

@@ -69,9 +69,12 @@ with sync_playwright() as pw:
             ])
           };
         }""", path.read_text())
-        records.extend(check(path, doc))
+        films = list(check(path, doc))
+        if path == root / 'scratchtj/index.html':
+            assert len(films) == 4 and all(r['name'].startswith('ScratchTJ MK2 - ') for r in films)
+        records.extend(films)
     browser.close()
     for field in ['name', 'description', 'thumbnailUrl']:
         assert len({r[field] for r in records}) == len(records), field
-    assert len(records) == 17 and sum('embedUrl' in r for r in records) == 12
-    print('17 unique VideoObjects match 12 YouTube and 5 local players. All five video checks passed.')
+    assert len(records) == 13 and sum('embedUrl' in r for r in records) == 8
+    print('13 unique VideoObjects match 8 YouTube and 5 local players. All five video checks passed.')

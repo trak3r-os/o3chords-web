@@ -464,7 +464,7 @@
     "sudo LC_ALL=en_GB.utf8 nice -n -19 ./xwax"
    ],
    "play_in_browser": "https://o3chords.com/scratchtj/",
-   "film": "https://www.youtube.com/watch?v=dSP_wy3YE4I",
+   "film": "https://www.youtube.com/watch?v=LH9r2fsUk-c",
    "caveats": [
     "A fork of SC1000 and xwax; their authors keep their credit.",
     "Build on the Pi. The installation guide lists the packages to install first and expects the user pi: the software uses paths under /home/pi.",
