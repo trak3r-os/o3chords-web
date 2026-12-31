@@ -17,7 +17,7 @@ projects = json.loads((root / 'agents/catalog-v2.json').read_text())['projects']
 # page: background, ink, picture
 LOOK = {'o3chords': ('#ff5025', '#15181d', 'o3'), 'rpi-audio': ('#b3123f', '#fff', 'rpi'), 'zero-synth': ('#1a3cff', '#fff', 'zero'), 'track3r-os': ('#b4bccf', '#15181d', 'os'), 'o3-303': ('#5a0d12', '#fff', 'acid'),
         'o3-voc03er': ('#ffc233', '#15181d', 'voice'), 'o3-sdk': ('#e4dfd2', '#15181d', 'kit'), 'scratchtj': ('#0c5f4d', '#fff', 'tj'), 'kuboshow': ('#3a1c86', '#fff', 'house')}
-PHOTOS = {'zero-synth': 'panel', 'scratchtj': 'top', 'rpi-audio': 'hub'}
+PHOTOS = {'scratchtj': 'top', 'rpi-audio': 'hub'}
 BASE = '''<!doctype html><style>@font-face{font-family:Archivo;src:url(art/archivo.woff2);font-weight:400 700;font-stretch:100% 115%}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;font:600 34px/1.25 Archivo;font-stretch:112%;letter-spacing:-.02em;position:relative}
 .mark{display:flex;align-items:center;gap:16px;font-size:26px;letter-spacing:-.01em}.mark svg{width:52px}</style>'''
@@ -44,14 +44,11 @@ def front():
     for n, p in enumerate(projects):
         ground, _, picture = LOOK[p['id']]
         x, y = n % 3, n // 3
-        left = 470 + x * 250 - y * 38
         if p['id'] in PHOTOS:
-            # The last column extends beyond the card. Centre the photo in the visible area.
-            centre = min(138, (1200 - left) // 2 + 10)
-            image = f'<img src="{p["id"]}/photos/{PHOTOS[p["id"]]}-s.webp" style="position:absolute;width:auto;max-width:{min(210, 2 * centre - 64)}px;max-height:180px;left:{centre}px;top:50%;transform:translate(-50%,-50%);border-radius:8px">'
+            image = f'<img src="{p["id"]}/photos/{PHOTOS[p["id"]]}-s.webp" style="position:absolute;width:auto;max-width:210px;max-height:180px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:8px">'
         else:
             image = f'<img src="art/line-{picture}-s.webp" style="position:absolute;width:262px;left:8px;top:18px">'
-        cells += f'<div style="position:absolute;left:{left}px;top:{y * 212}px;width:276px;height:206px;background:{ground};clip-path:polygon(38px 0,100% 0,calc(100% - 38px) 100%,0 100%)">{image}</div>'
+        cells += f'<div style="position:absolute;left:{470 + x * 250 - y * 38}px;top:{y * 212}px;width:276px;height:206px;background:{ground};clip-path:polygon(38px 0,100% 0,calc(100% - 38px) 100%,0 100%)">{image}</div>'
     return BASE + f'''<body style="background:#fff;color:#15181d">{cells}
 <p style="position:absolute;left:56px;top:118px;width:400px;font-size:62px;line-height:1.05">Music machines to play online and build at home</p>
 <p class="mark" style="position:absolute;left:56px;bottom:52px;font-size:30px">{MARK('#ff5025', '#b3123f', '#1a3cff')}o3chords.com</p>'''

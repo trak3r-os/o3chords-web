@@ -233,6 +233,9 @@ with sync_playwright() as pw:
             for i in ['agents', *projects]:
                 page.goto(BASE + '/')
                 assert page.locator('.row article.panel').count() == 9
+                if i == 'zero-synth':
+                    assert page.locator('.panel.zero img').get_attribute('src') == 'art/line-zero.webp'
+                    assert not page.locator('img[src*="zero-synth/photos/"]').count()
                 if i == 'scratchtj':
                     assert page.locator('.panel.tj img').get_attribute('src') == 'scratchtj/photos/top.webp'
                 external.clear()
@@ -272,7 +275,15 @@ with sync_playwright() as pw:
                 else:
                     assert page.is_hidden('#agent-option')
                 if i == 'zero-synth' and not enabled:
-                    assert page.locator('.hero .build-shot img').get_attribute('src') == 'photos/panel.webp'
+                    assert page.locator('.hero .reference-case img').get_attribute('src') == '../art/line-zero.webp'
+                    assert page.locator('.hero .build-shot').count() == 0
+                    assert page.locator('#photos .build-shot img').evaluate_all(
+                        'imgs => imgs.map(img => img.getAttribute("src"))'
+                    ) == ['photos/panel.webp', 'photos/usb.webp', 'photos/oled.webp']
+                    assert page.locator('meta[property="og:image"]').get_attribute('content') == (
+                        'https://o3chords.com/zero-synth/img/social.png')
+                    page.click('.reference-case a[href="#photos"]')
+                    page.wait_for_url(BASE + '/zero-synth/#photos')
                     page.click('header a[href="play.html"]')
                     page.wait_for_url(BASE + '/zero-synth/play.html')
                     page.click('#power')

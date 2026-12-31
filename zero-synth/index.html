@@ -9,15 +9,15 @@
 <link rel="canonical" href="https://o3chords.com/zero-synth/">
 <meta property="og:title" content="zero-synth: a synthesizer in a Raspberry Pi Zero">
 <meta property="og:description" content="Play 36 engines and 2132 presets in your browser. See the working Raspberry Pi Zero synth with its OLED, encoder and new ACCEPT and BACK buttons.">
-<meta property="og:image" content="https://o3chords.com/zero-synth/social.jpg">
-<meta property="og:image:alt" content="White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right">
+<meta property="og:image" content="https://o3chords.com/zero-synth/img/social.png">
+<meta property="og:image:alt" content="The zero-synth front panel: a 128 by 64 screen and one knob">
 <link rel="icon" href="img/icon.svg">
 <link rel="preload" href="fonts/redaction-35-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../family.css?v=3">
 <link rel="stylesheet" href="zero.css?v=2">
 <link rel="stylesheet" href="../works/build-photos.css">
-<link rel="stylesheet" href="index.css?v=2">
+<link rel="stylesheet" href="index.css?v=3">
 <script defer src="engines-data.js"></script>
 <script defer src="player/zero.js?v=2"></script>
 <script defer src="instrument.js?v=4"></script>
@@ -43,9 +43,10 @@
 <section class="hero rev"><div class="wrap">
 <div class="head"><div><h1>A synthesizer in a Raspberry Pi Zero</h1>
 <p class="lead">36 engines and 2132 factory presets. Play over MIDI and send sound out over USB.</p>
-<p><a href="#synth">Play ZERO-OS in your browser</a> · <a href="#photos">See the hardware</a></p></div>
-<figure class="build-shot"><a href="photos/panel.webp"><img src="photos/panel.webp" srcset="photos/panel-s.webp 560w, photos/panel.webp 1080w" sizes="(max-width: 860px) min(90vw, 480px), min(39vw, 480px)" width="1080" height="900" alt="White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right" fetchpriority="high"></a>
-<figcaption>The working prototype with ACCEPT and BACK below the encoder.</figcaption></figure></div>
+<p><a href="#synth">Play ZERO-OS in your browser</a></p></div>
+<figure class="reference-case">
+<img src="../art/line-zero.webp" srcset="../art/line-zero-s.webp 560w, ../art/line-zero.webp 1400w" sizes="(max-width:860px) 90vw, min(44vw, 580px)" width="1400" height="910" alt="Render of the reference zero-synth case with an OLED on the left and an encoder on the right" fetchpriority="high">
+<figcaption>Reference case render · <a href="#photos">See the finished build</a></figcaption></figure></div>
 <div class="synth" id="synth"><div class="face plate">
 <div class="glass"><canvas id="oled" width="128" height="64" role="img" aria-label="The screen of the synth"></canvas><img src="img/oled/home.webp" width="128" height="64" alt="The screen of the synth: Chorus Poly plays, with its waveform and the menu"></div>
 <div class="side"><noscript><p>The live synth needs JavaScript. The pictures and texts below do without.</p></noscript><div class="start"><button class="btn" id="power"><svg class="i" viewBox="0 0 7 7" aria-hidden="true"><use href="img/marks.svg#i-play"/></svg><span>Turn it on</span></button><p id="power-note">Runs the firmware in this page, with sound.</p></div>
@@ -64,11 +65,13 @@
 <div class="fade" aria-hidden="true"></div>
 
 <section id="photos"><div class="wrap">
-<div class="head"><h2>The physical synth</h2><p class="lead">The prototype adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.</p></div>
+<div class="head"><h2>The finished build</h2><p class="lead">This build adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.</p></div>
 <div class="build-details">
-<figure class="build-shot"><a href="photos/usb.webp"><img src="photos/usb.webp" srcset="photos/usb-s.webp 560w, photos/usb.webp 1200w" sizes="(max-width: 700px) 90vw, min(58vw, 820px)" width="1200" height="900" alt="USB cable plugged into the translucent rear wall of the printed enclosure" loading="lazy"></a>
+<figure class="build-shot"><a href="photos/panel.webp"><img src="photos/panel.webp" srcset="photos/panel-s.webp 560w, photos/panel.webp 1080w" sizes="(max-width: 700px) 90vw, min(64vw, 900px)" width="1080" height="900" alt="White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right" loading="lazy"></a>
+<figcaption>Top view of the working zero-synth with its ACCEPT and BACK buttons.</figcaption></figure>
+<figure class="build-shot"><a href="photos/usb.webp"><img src="photos/usb.webp" srcset="photos/usb-s.webp 560w, photos/usb.webp 1200w" sizes="(max-width: 700px) 90vw, min(26vw, 355px)" width="1200" height="900" alt="USB cable plugged into the translucent rear wall of the printed enclosure" loading="lazy"></a>
 <figcaption>Rear view of the USB connection through the printed case.</figcaption></figure>
-<figure class="build-shot"><a href="photos/oled.webp"><img src="photos/oled.webp" srcset="photos/oled-s.webp 560w, photos/oled.webp 900w" sizes="(max-width: 700px) 90vw, min(33vw, 460px)" width="900" height="1200" alt="OLED displaying cutoff, PWM, chorus and release beside the encoder and the two push buttons" loading="lazy"></a>
+<figure class="build-shot"><a href="photos/oled.webp"><img src="photos/oled.webp" srcset="photos/oled-s.webp 560w, photos/oled.webp 900w" sizes="(max-width: 700px) 90vw, min(26vw, 355px)" width="900" height="1200" alt="OLED displaying cutoff, PWM, chorus and release beside the encoder and the two push buttons" loading="lazy"></a>
 <figcaption>Four sound controls on the OLED. Turn the encoder to adjust a value.</figcaption></figure>
 </div>
 <p class="panel-guide"><a href="build.html#panel-options">Compare this panel with the published wiring and case files</a></p>

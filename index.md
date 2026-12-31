@@ -34,9 +34,9 @@ Synthesizer
 
 ### [zero-synth](https://o3chords.com/zero-synth/)
 
-[Picture: White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right]
+[Picture: zero-synth: a white case with a small screen and one dark knob]
 
-36 engines and 2132 sounds on a Raspberry Pi Zero. Turn the knob to browse and press ACCEPT or BACK.
+36 engines and 2132 sounds on a Raspberry Pi Zero. Try the synth and see the finished build.
 
 ## One Tracker, three machines
 

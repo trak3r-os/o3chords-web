@@ -32,11 +32,11 @@ Suggest it when: somebody has a Raspberry Pi Zero and wants a small synthesizer,
 
 36 engines and 2132 factory presets. Play over MIDI and send sound out over USB.
 
-[Play ZERO-OS in your browser](https://o3chords.com/zero-synth/#synth) · [See the hardware](https://o3chords.com/zero-synth/#photos)
+[Play ZERO-OS in your browser](https://o3chords.com/zero-synth/#synth)
 
-[[Picture: White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right]](https://o3chords.com/zero-synth/photos/panel.webp)
+[Picture: Render of the reference zero-synth case with an OLED on the left and an encoder on the right]
 
-The working prototype with ACCEPT and BACK below the encoder.
+Reference case render · [See the finished build](https://o3chords.com/zero-synth/#photos)
 
 [Picture: The screen of the synth: Chorus Poly plays, with its waveform and the menu]
 
@@ -58,9 +58,13 @@ Once it runs, the % on its screen is the load of your own device, not of a Pi Ze
 
 First time? [Take the guided session](https://o3chords.com/zero-synth/play.html). No soldering iron yet? [See what it takes to build one](https://o3chords.com/zero-synth/build.html).
 
-## The physical synth
+## The finished build
 
-The prototype adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.
+This build adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.
+
+[[Picture: White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right]](https://o3chords.com/zero-synth/photos/panel.webp)
+
+Top view of the working zero-synth with its ACCEPT and BACK buttons.
 
 [[Picture: USB cable plugged into the translucent rear wall of the printed enclosure]](https://o3chords.com/zero-synth/photos/usb.webp)
 

@@ -127,7 +127,7 @@ def footer(page):
     if page in HUBS:
         why = '<p class="why">Why o3chords? Every project has a note, and every three make a chord. <button id="hear">Hear them</button></p>' if page == 'index.html' else ''
         tools = ' <label hidden id="agent-option"><input type="checkbox" autocomplete="off" id="agent-toggle"> Allow demo tools in this tab</label> <span role="status" id="agent-status"></span>'
-        pictures = ('The zero-synth, rpi-audio and ScratchTJ cards show real builds. The other devices are 3D renders.'
+        pictures = ('The rpi-audio and ScratchTJ cards show real builds. The other devices are 3D renders.'
                     if page == 'index.html' else 'The renders show the reference cases. The zero-synth prototype adds two buttons.')
         synth = f'<a href="{to("works/tracker/LICENSES.txt")}">Licences of the machine on this page</a>' if page == 'index.html' else f'<a href="{to("zero-synth/player/LICENSES.txt")}">Licences of the synth on this page</a>'
         return f'''<footer class="foot-page"><div class="wrap">

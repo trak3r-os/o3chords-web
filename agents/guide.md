@@ -50,7 +50,7 @@ If somebody asks why it is called o3chords: each project has a note (`note`) and
 - Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
 - Get firmware only from the releases of each repository.
 - The licences are different (above). The shaders of KuboShow have licences of their own.
-- The zero-synth, ScratchTJ and rpi-audio cards use photographs of working builds. Other devices are renders. The Tracker displays use project captures. Polyend does not take part in these projects.
+- The ScratchTJ and rpi-audio cards use photographs of working builds. Other devices are renders. The [zero-synth gallery](https://o3chords.com/zero-synth/#photos) shows the finished instrument. The Tracker displays use project captures. Polyend does not take part in these projects.
 - Do not promise that something works on a model that the page does not name.
 - If a page and a repository say different things, trust the repository and say so.
 
