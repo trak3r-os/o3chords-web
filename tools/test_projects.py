@@ -67,6 +67,13 @@ def disable():
     assert page.evaluate("()=>{try{staleTool.execute({})}catch(e){return e.name==='AbortError'}}")
 
 
+def check_panel():
+    for label, screen in [('ACCEPT', 'engine'), ('BACK', 'home')]:
+        control = page.get_by_role('button', name=label, exact=True)
+        control.tap() if width == 390 else control.click()
+        page.wait_for_function('target => synth.state.screen === target', arg=screen)
+
+
 def exercise(i):
     if i == 'agents':
         assert page.locator('table tbody tr').count() == 9
@@ -117,6 +124,7 @@ def exercise(i):
         page.click('#power')
         page.wait_for_function('window.synth.state && synth.zero.context.state==="running"')
         call('stop_demo')
+        check_panel()
         rejects('select_sound', engine='fm6', preset='Polar Keys')
         page.evaluate('''window.noteOns=0; const z=synth.zero, send=z.note.bind(z);
             z.note=(n,v)=>{if(v)noteOns++;send(n,v)}''')
@@ -225,6 +233,9 @@ with sync_playwright() as pw:
             for i in ['agents', *projects]:
                 page.goto(BASE + '/')
                 assert page.locator('.row article.panel').count() == 9
+                if i == 'zero-synth':
+                    assert page.locator('.panel.zero img').get_attribute('src') == 'art/line-zero.webp'
+                    assert not page.locator('img[src*="zero-synth/photos/"]').count()
                 if i == 'scratchtj':
                     assert page.locator('.panel.tj img').get_attribute('src') == 'scratchtj/photos/top.webp'
                 external.clear()
@@ -241,9 +252,9 @@ with sync_playwright() as pw:
                     assert page.locator('link[type="text/markdown"]').get_attribute('href') == 'index.md'
                     data = json.loads(page.locator('script[type="application/ld+json"]').first.text_content())
                     assert data['name'] == projects[i]['name']
-                    if i in ('scratchtj', 'rpi-audio'):
+                    if i in ('scratchtj', 'rpi-audio', 'zero-synth'):
                         photos = page.locator('.build-shot img')
-                        assert photos.count() == 4
+                        assert photos.count() == (3 if i == 'zero-synth' else 4)
                         for img in photos.all():
                             img.scroll_into_view_if_needed()
                             img.evaluate('el => el.decode()')
@@ -263,6 +274,25 @@ with sync_playwright() as pw:
                     disable()
                 else:
                     assert page.is_hidden('#agent-option')
+                if i == 'zero-synth' and not enabled:
+                    assert page.locator('.hero .reference-case img').get_attribute('src') == '../art/line-zero.webp'
+                    assert page.locator('.hero .build-shot').count() == 0
+                    assert page.locator('#photos .build-shot img').evaluate_all(
+                        'imgs => imgs.map(img => img.getAttribute("src"))'
+                    ) == ['photos/panel.webp', 'photos/usb.webp', 'photos/oled.webp']
+                    assert page.locator('meta[property="og:image"]').get_attribute('content') == (
+                        'https://o3chords.com/zero-synth/img/social.png')
+                    page.click('.reference-case a[href="#photos"]')
+                    page.wait_for_url(BASE + '/zero-synth/#photos')
+                    page.click('header a[href="play.html"]')
+                    page.wait_for_url(BASE + '/zero-synth/play.html')
+                    page.click('#power')
+                    page.wait_for_function('window.synth.state && synth.zero.context.state==="running"')
+                    check_panel()
+                    page.click('header a[href="build.html"]')
+                    page.wait_for_url(BASE + '/zero-synth/build.html')
+                    assert 'GPIO17' in page.locator('#panel-options').inner_text()
+                    assert not external, external
                 assert not errors, (i, errors)
                 print(width, 'mock' if enabled else 'fallback', i, 'OK', flush=True)
             page.close()

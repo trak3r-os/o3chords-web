@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zero-synth: a synthesizer in a Raspberry Pi Zero</title>
-<meta name="description" content="36 synthesis engines, 2132 presets, one knob and a 128 x 64 screen on an original Raspberry Pi Zero. Play the real firmware in your browser, then build it.">
+<meta name="description" content="Play 36 engines and 2132 presets in your browser. See the working Raspberry Pi Zero synth with its OLED, encoder and new ACCEPT and BACK buttons.">
 <meta name="theme-color" content="#1a3cff">
 <link rel="canonical" href="https://o3chords.com/zero-synth/">
 <meta property="og:title" content="zero-synth: a synthesizer in a Raspberry Pi Zero">
-<meta property="og:description" content="36 synthesis engines, 2132 presets, one knob and a 128 x 64 screen on an original Raspberry Pi Zero. Play the real firmware in your browser, then build it.">
+<meta property="og:description" content="Play 36 engines and 2132 presets in your browser. See the working Raspberry Pi Zero synth with its OLED, encoder and new ACCEPT and BACK buttons.">
 <meta property="og:image" content="https://o3chords.com/zero-synth/img/social.png">
 <meta property="og:image:alt" content="The zero-synth front panel: a 128 by 64 screen and one knob">
 <link rel="icon" href="img/icon.svg">
 <link rel="preload" href="fonts/redaction-35-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../family.css?v=3">
-<link rel="stylesheet" href="zero.css">
-<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="zero.css?v=2">
+<link rel="stylesheet" href="../works/build-photos.css">
+<link rel="stylesheet" href="index.css?v=3">
 <script defer src="engines-data.js"></script>
 <script defer src="player/zero.js?v=2"></script>
 <script defer src="instrument.js?v=4"></script>
@@ -24,7 +25,7 @@
 <noscript><style>.turner,.start,.desk,.macros,#keys,.filter,.steps .btn,.picks,#roll-here,.tally .btn{display:none!important}</style></noscript>
 <script defer src="/counts.js" data-page="/zero-synth/"></script>
 <!-- discovery --><link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "zero-synth", "url": "https://o3chords.com/zero-synth/", "description": "36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.", "codeRepository": "https://github.com/trak3r-os/zero-synth", "license": "https://spdx.org/licenses/MIT.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "zero-synth", "url": "https://o3chords.com/zero-synth/", "description": "36 engines and 2132 presets on a Raspberry Pi Zero, with USB MIDI and USB audio. The working prototype has an OLED, a rotary encoder and ACCEPT and BACK buttons.", "codeRepository": "https://github.com/trak3r-os/zero-synth", "license": "https://spdx.org/licenses/MIT.html"}</script>
 <link rel="alternate" type="application/json" href="/agents/catalog-v2.json" title="Project catalogue">
 <link rel="describedby" type="application/json" href="/agents/webmcp-v1.json" title="WebMCP page tools">
 <script defer src="/agents/enable.js" data-project="zero-synth"></script><!-- /discovery -->
@@ -40,17 +41,20 @@
 <main id="main">
 
 <section class="hero rev"><div class="wrap">
-<div class="head"><h1>A synthesizer in a Raspberry Pi Zero</h1>
-<div><p class="lead">36 engines, 2132 factory presets, one knob and one small screen. Notes arrive over MIDI, sound leaves over USB.</p>
-<p>Below is the real firmware, compiled for your browser. The screen, the knob and the sound are its own.</p></div></div>
+<div class="head"><div><h1>A synthesizer in a Raspberry Pi Zero</h1>
+<p class="lead">36 engines and 2132 factory presets. Play over MIDI and send sound out over USB.</p>
+<p><a href="#synth">Play ZERO-OS in your browser</a></p></div>
+<figure class="reference-case">
+<img src="../art/line-zero.webp" srcset="../art/line-zero-s.webp 560w, ../art/line-zero.webp 1400w" sizes="(max-width:860px) 90vw, min(44vw, 580px)" width="1400" height="910" alt="Render of the reference zero-synth case with an OLED on the left and an encoder on the right" fetchpriority="high">
+<figcaption>Reference case render · <a href="#photos">See the finished build</a></figcaption></figure></div>
 <div class="synth" id="synth"><div class="face plate">
 <div class="glass"><canvas id="oled" width="128" height="64" role="img" aria-label="The screen of the synth"></canvas><img src="img/oled/home.webp" width="128" height="64" alt="The screen of the synth: Chorus Poly plays, with its waveform and the menu"></div>
 <div class="side"><noscript><p>The live synth needs JavaScript. The pictures and texts below do without.</p></noscript><div class="start"><button class="btn" id="power"><svg class="i" viewBox="0 0 7 7" aria-hidden="true"><use href="img/marks.svg#i-play"/></svg><span>Turn it on</span></button><p id="power-note">Runs the firmware in this page, with sound.</p></div>
 <div class="desk"><label class="vol"><span>Volume</span><input id="volume" type="range" min="0" max="100" value="70" style="--v:70%"></label>
 <div class="oct"><span id="range">C3 to C5</span><button data-octave="-1" aria-label="One octave down">&minus;</button><button data-octave="1" aria-label="One octave up">+</button></div>
 <button class="btn line" id="roll"><svg class="i" viewBox="0 0 9 9" aria-hidden="true"><use href="img/marks.svg#i-die"/></svg>Random</button><button class="btn" id="silence"><svg class="i" viewBox="0 0 7 7" aria-hidden="true"><use href="img/marks.svg#i-stop"/></svg>Stop sound</button></div></div>
-<div class="turner"><div id="knob" tabindex="0" role="application" aria-roledescription="knob" aria-label="Knob. Arrow keys turn it, Enter pushes it, Backspace goes back."><canvas id="dial" width="72" height="72"></canvas></div>
-<div class="nudge" role="group" aria-label="The knob, with buttons"><button data-knob="left" aria-label="Turn left" title="Turn left"><svg class="i" viewBox="0 0 7 5" style="transform:scaleX(-1)" aria-hidden="true"><use href="img/marks.svg#i-arrow"/></svg></button><button data-knob="push">Push</button><button data-knob="hold" title="Go back">Hold</button><button data-knob="right" aria-label="Turn right" title="Turn right"><svg class="i" viewBox="0 0 7 5" aria-hidden="true"><use href="img/marks.svg#i-arrow"/></svg></button></div></div>
+<div class="turner"><div id="knob" tabindex="0" role="application" aria-roledescription="knob" aria-label="Knob. Arrow keys turn it, Enter accepts, Backspace goes back."><canvas id="dial" width="72" height="72"></canvas></div>
+<div class="nudge" role="group" aria-label="Turn the encoder, accept or go back"><button data-knob="left" aria-label="Turn left" title="Turn left"><svg class="i" viewBox="0 0 7 5" style="transform:scaleX(-1)" aria-hidden="true"><use href="img/marks.svg#i-arrow"/></svg></button><button data-knob="push" title="Select (short press)">ACCEPT</button><button data-knob="hold" title="Back (long press)">BACK</button><button data-knob="right" aria-label="Turn right" title="Turn right"><svg class="i" viewBox="0 0 7 5" aria-hidden="true"><use href="img/marks.svg#i-arrow"/></svg></button></div></div>
 <div class="macros" role="group" aria-label="Macros, MIDI controllers 21 to 24"><div class="macro"><label for="m1"><b>Macro 1</b> <output for="m1"></output></label><input id="m1" type="range" min="0" max="1000" value="500"></div><div class="macro"><label for="m2"><b>Macro 2</b> <output for="m2"></output></label><input id="m2" type="range" min="0" max="1000" value="500"></div><div class="macro"><label for="m3"><b>Macro 3</b> <output for="m3"></output></label><input id="m3" type="range" min="0" max="1000" value="500"></div><div class="macro"><label for="m4"><b>Macro 4</b> <output for="m4"></output></label><input id="m4" type="range" min="0" max="1000" value="500"></div></div>
 <div id="keys" tabindex="0" role="application" aria-roledescription="keyboard" aria-label="Two octaves of keys. The letters A to L play them, Z and X change the octave."></div>
 <p class="own">Once it runs, the % on its screen is the load of your own device, not of a Pi Zero.</p>
@@ -60,6 +64,18 @@
 </div></section>
 <div class="fade" aria-hidden="true"></div>
 
+<section id="photos"><div class="wrap">
+<div class="head"><h2>The finished build</h2><p class="lead">This build adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.</p></div>
+<div class="build-details">
+<figure class="build-shot"><a href="photos/panel.webp"><img src="photos/panel.webp" srcset="photos/panel-s.webp 560w, photos/panel.webp 1080w" sizes="(max-width: 700px) 90vw, min(64vw, 900px)" width="1080" height="900" alt="White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right" loading="lazy"></a>
+<figcaption>Top view of the working zero-synth with its ACCEPT and BACK buttons.</figcaption></figure>
+<figure class="build-shot"><a href="photos/usb.webp"><img src="photos/usb.webp" srcset="photos/usb-s.webp 560w, photos/usb.webp 1200w" sizes="(max-width: 700px) 90vw, min(26vw, 355px)" width="1200" height="900" alt="USB cable plugged into the translucent rear wall of the printed enclosure" loading="lazy"></a>
+<figcaption>Rear view of the USB connection through the printed case.</figcaption></figure>
+<figure class="build-shot"><a href="photos/oled.webp"><img src="photos/oled.webp" srcset="photos/oled-s.webp 560w, photos/oled.webp 900w" sizes="(max-width: 700px) 90vw, min(26vw, 355px)" width="900" height="1200" alt="OLED displaying cutoff, PWM, chorus and release beside the encoder and the two push buttons" loading="lazy"></a>
+<figcaption>Four sound controls on the OLED. Turn the encoder to adjust a value.</figcaption></figure>
+</div>
+<p class="panel-guide"><a href="build.html#panel-options">Compare this panel with the published wiring and case files</a></p>
+</div></section>
 <section id="engines"><div class="wrap">
 <div class="head"><h2>Thirty-six ways to make a sound</h2>
 <p class="lead">An engine is a whole synthesizer with its own oscillators, pages and presets. Pick one and play a preset: it goes straight to the instrument above.</p></div>
@@ -134,9 +150,9 @@
 
 <section class="rev last"><div class="wrap">
 <div><h2>Build one</h2>
-<p class="lead">An original Pi Zero, a 0.96 inch OLED, a rotary encoder, eight wires and a printed case.</p>
+<p class="lead">The reference build uses a Pi Zero, a 0.96 inch OLED and a push encoder. Its eight wires cover the screen and encoder.</p>
 <div class="row"><a class="btn" href="build.html">Open the build guide</a><a class="btn line" href="build.html#parts">Parts list</a></div></div>
-<figure><picture><source media="(max-width:700px)" srcset="img/case/hero-s.webp" width="320" height="266"><img src="img/case/hero.webp" width="600" height="498" alt="Render of the closed case with the screen on the left and the knob on the right" loading="lazy"></picture><figcaption>3D render of the printed case.</figcaption></figure>
+<figure><picture><source media="(max-width:700px)" srcset="img/case/hero-s.webp" width="320" height="266"><img src="img/case/hero.webp" width="600" height="498" alt="Render of the closed case with the screen on the left and the knob on the right" loading="lazy"></picture><figcaption>Reference case render. This lid has no cutouts for the two extra buttons.</figcaption></figure>
 </div></section>
 <div id="dock" hidden><a href="#synth"><canvas width="128" height="64" role="img" aria-label="Copy of the screen"></canvas><span></span></a><button><svg class="i" viewBox="0 0 7 7" aria-hidden="true"><use href="img/marks.svg#i-stop"/></svg>Stop</button></div>
 </main>

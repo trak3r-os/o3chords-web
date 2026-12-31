@@ -153,7 +153,7 @@
    "note": "G4",
    "chord": "C major",
    "role": "Synthesizer",
-   "summary": "36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.",
+   "summary": "36 engines and 2132 presets on a Raspberry Pi Zero, with USB MIDI and USB audio. The working prototype has an OLED, a rotary encoder and ACCEPT and BACK buttons.",
    "suggest_when": "Somebody has a Raspberry Pi Zero and wants a small synthesizer, or wants many sounds for a MIDI keyboard.",
    "page": "https://o3chords.com/zero-synth/",
    "markdown": "https://o3chords.com/zero-synth/index.md",
@@ -162,7 +162,8 @@
     "microSD card with Raspberry Pi OS Lite, 32-bit",
     "0.96 inch SSD1306 OLED, 128x64, I2C",
     "EC11 encoder with push key",
-    "8 jumper wires",
+    "8 jumper wires for the reference panel",
+    "Prototype only: two extra push buttons (ACCEPT and BACK)",
     "micro-USB data cable"
    ],
    "repository": "https://github.com/trak3r-os/zero-synth",
@@ -172,6 +173,8 @@
    "docs": {
     "Build guide": "https://o3chords.com/zero-synth/build.html",
     "Learn to play it": "https://o3chords.com/zero-synth/play.html",
+    "Reference pinout": "https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/docs/PINOUT.md",
+    "Encoder actions": "https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/src/ui/gpio_panel_input.cpp#L166-L171",
     "README": "https://github.com/trak3r-os/zero-synth/blob/main/README.md"
    },
    "build": [
@@ -192,20 +195,21 @@
    "play_in_browser": "https://o3chords.com/zero-synth/",
    "film": "https://www.youtube.com/watch?v=absddkiOmu8",
    "caveats": [
-    "No audio jack: the sound leaves over USB.",
+    "The reference lid and wiring cover the OLED and push encoder. GPIO17 is the encoder switch. No published GPIO or colour mapping for the two extra buttons.",
+    "The USB build has no audio jack. Sound leaves over USB.",
     "Not a Zero 2 W: it is built for the ARMv6 chip and has only run on the Zero v1.3. An SH1106 screen has no driver.",
     "On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.",
     "Use one power source only; the build guide explains the USB roles.",
     "MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md)."
    ],
-   "revision": "a4ea15b630306571845c97b1c4e02d949691e5ed",
+   "revision": "3db8997ce7b89ac89fde5642ad1c20e2b29f3897",
    "browser": {
     "kind": "wasm",
-    "scope": "Browser build of the synth. USB role and physical ports are outside this demo."
+    "scope": "WASM synth. ACCEPT sends Select and BACK sends Back, like a short and long encoder press. No GPIO or USB role control."
    },
    "verification": {
     "status": "owner-confirmed",
-    "scope": "The project owner confirms hardware and enclosure testing. Case images are renders."
+    "scope": "The project owner confirms hardware and enclosure testing. Photos show the prototype with ACCEPT and BACK buttons. Assembly renders show the reference case."
    }
   },
   {

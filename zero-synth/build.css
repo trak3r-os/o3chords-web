@@ -5,13 +5,15 @@
 .toc a{display:block;padding:9px 0 8px;border-bottom:2px solid var(--fg);font-weight:700;text-decoration:none}
 .toc a:hover{background:var(--fg);color:var(--bg);padding-left:14px}
 .toc a:focus-visible{outline-offset:-4px;outline-width:2px}
-picture img{image-rendering:pixelated;max-width:none}
+picture img{image-rendering:pixelated;height:auto}
+picture{max-width:100%}
 .shot{display:block;width:max-content;max-width:100%;text-decoration:none}
 .shot span{display:inline-flex;align-items:center;gap:8px;font-size:17px;margin-top:14px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .shot:hover span{text-decoration-thickness:4px}
 .soon{width:600px;max-width:100%;aspect-ratio:6/5;height:auto;object-fit:contain}
 .flat{padding-top:0}
 
+#panel-options{margin-bottom:36px;max-width:72ch}
 .tally{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .tally p{margin-right:auto;font:400 40px/1 "Redaction 50",Georgia,serif;letter-spacing:-.03em}
 #parts h3{margin:48px 0 14px}
@@ -28,7 +30,7 @@ picture img{image-rendering:pixelated;max-width:none}
 .where a{display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .tools{margin-top:30px}
 
-.draw{display:grid;grid-template-columns:minmax(0,868px) minmax(0,1fr);gap:44px;align-items:center}
+.draw{display:grid;grid-template-columns:minmax(0,868px) minmax(200px,1fr);gap:44px;align-items:center}
 .wd{width:100%;height:auto;overflow:visible}
 :is(.wd,#wires) text{font:700 21px "Familjen Grotesk",sans-serif;fill:var(--fg)}
 #wires .big{font-size:27px}

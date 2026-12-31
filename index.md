@@ -36,7 +36,7 @@ Synthesizer
 
 [Picture: zero-synth: a white case with a small screen and one dark knob]
 
-36 engines and 2132 sounds in a Raspberry Pi Zero, with one knob to reach them all.
+36 engines and 2132 sounds on a Raspberry Pi Zero. Try the synth and see the finished build.
 
 ## One Tracker, three machines
 

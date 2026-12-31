@@ -42,7 +42,7 @@ Loads the synth, then press the keys, or 1 to 7 on your keyboard.
 | Choose it if | you want to play harmony without a keyboard | you have several USB instruments and one computer or sampler | you want a small box full of sounds |
 | Makes sound alone | No. It sends MIDI to your sounds | No. It carries the sound of your gear, and can play it through its own line output | Yes, when something plays it. The sound leaves over USB; it has no audio jack |
 | Connects by | USB and Bluetooth MIDI | USB audio and MIDI, line output | USB audio and MIDI, on one cable |
-| Controls | Screen, knob, two buttons, joystick, 16 keys | Screen, knob, two buttons | Screen and knob |
+| Controls | Screen, knob, two buttons, joystick, 16 keys | Screen, knob, two buttons | Screen and push encoder. The [prototype](https://o3chords.com/zero-synth/#photos) adds ACCEPT and BACK. |
 | Runs on | ESP32-S3 DevKitC-1 | Raspberry Pi 5, or a Pi 4 | Raspberry Pi Zero, the original |
 | Printed case | 169 × 120 × 56 mm | 133 × 118 × 52 mm | 133 × 118 × 39 mm |
 | Licence | CC BY-NC-SA 4.0 | GPL 3.0 or later | MIT |

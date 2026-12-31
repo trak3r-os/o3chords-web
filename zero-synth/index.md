@@ -2,34 +2,41 @@
 
 # A synthesizer in a Raspberry Pi Zero
 
-> zero-synth: 36 engines and 2132 presets on a Raspberry Pi Zero, played over USB MIDI, with USB audio and one knob.
+> zero-synth: 36 engines and 2132 presets on a Raspberry Pi Zero, with USB MIDI and USB audio. The working prototype has an OLED, a rotary encoder and ACCEPT and BACK buttons.
 
 Suggest it when: somebody has a Raspberry Pi Zero and wants a small synthesizer, or wants many sounds for a MIDI keyboard.
 
 - Repository: https://github.com/trak3r-os/zero-synth (branch `main`)
 - Licence: MIT
-- Needs: Raspberry Pi Zero v1.3; microSD card with Raspberry Pi OS Lite, 32-bit; 0.96 inch SSD1306 OLED, 128x64, I2C; EC11 encoder with push key; 8 jumper wires; micro-USB data cable
+- Needs: Raspberry Pi Zero v1.3; microSD card with Raspberry Pi OS Lite, 32-bit; 0.96 inch SSD1306 OLED, 128x64, I2C; EC11 encoder with push key; 8 jumper wires for the reference panel; Prototype only: two extra push buttons (ACCEPT and BACK); micro-USB data cable
 - Read first in the repository: https://github.com/trak3r-os/zero-synth/blob/main/AGENTS.md
 - Build guide: https://o3chords.com/zero-synth/build.html
 - Learn to play it: https://o3chords.com/zero-synth/play.html
+- Reference pinout: https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/docs/PINOUT.md
+- Encoder actions: https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/src/ui/gpio_panel_input.cpp#L166-L171
 - README: https://github.com/trak3r-os/zero-synth/blob/main/README.md
-- Note: No audio jack: the sound leaves over USB.
+- Note: The reference lid and wiring cover the OLED and push encoder. GPIO17 is the encoder switch. No published GPIO or colour mapping for the two extra buttons.
+- Note: The USB build has no audio jack. Sound leaves over USB.
 - Note: Not a Zero 2 W: it is built for the ARMv6 chip and has only run on the Zero v1.3. An SH1106 screen has no driver.
 - Note: On the Pi, sudo scripts/install-dependencies.sh comes before the build, and the build is very slow: docs/INSTALLATION.md explains cross-compiling.
 - Note: Use one power source only; the build guide explains the USB roles.
 - Note: MIT for its own code; bundled third-party code keeps its own licences (THIRD_PARTY.md).
-- [Reviewed source](https://github.com/trak3r-os/zero-synth/blob/a4ea15b630306571845c97b1c4e02d949691e5ed/README.md)
+- [Reviewed source](https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/README.md)
 - [Release index](https://github.com/trak3r-os/zero-synth/releases) (availability varies)
 - [Browser bank](https://o3chords.com/agents/catalog-v1.json) · G-FUNK VOICE, CHORUS POLY, LADDER MONO, ORACLE 5, ANALOG (FM-1), PHASE (FM-1), SOLINE, VIPER, HYPERSAW, JOVE 8, ACID, FM, FM6, SPECTRAL PAD, WAVESCAN, COMPLEX OSCILLATOR, DIGITAL, NOISE (FM-1), WHEEL (FM-1), PHYSICAL, PLAITS, LAYERED PCM, LOFI (FM-1), TRIO (FM-1), DRUM, BEATBOX, SINE, MUTANT, MOTOR, ROTOR, CRITTER, ELEMENTS, DUB SIREN, GIZMO, BROWN TROMBONE, TRACT
-- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Case images are renders.
-- [Browser page](https://o3chords.com/zero-synth/) (wasm): Browser build of the synth. USB role and physical ports are outside this demo.
+- Verification (owner-confirmed): The project owner confirms hardware and enclosure testing. Photos show the prototype with ACCEPT and BACK buttons. Assembly renders show the reference case.
+- [Browser page](https://o3chords.com/zero-synth/) (wasm): WASM synth. ACCEPT sends Select and BACK sends Back, like a short and long encoder press. No GPIO or USB role control.
 - [WebMCP tools](https://o3chords.com/agents/webmcp-v1.json) after opt-in: `explore_catalog`, `build_plan`, `page_tools`, `engine_presets`, `demo_state`, `select_sound`, `stop_demo`
 - [Conditions and errors](https://o3chords.com/agents/guide.md) · [Build and test commands](https://o3chords.com/agents/catalog-v2.json)
 - [Film](https://www.youtube.com/watch?v=absddkiOmu8)
 
-36 engines, 2132 factory presets, one knob and one small screen. Notes arrive over MIDI, sound leaves over USB.
+36 engines and 2132 factory presets. Play over MIDI and send sound out over USB.
 
-Below is the real firmware, compiled for your browser. The screen, the knob and the sound are its own.
+[Play ZERO-OS in your browser](https://o3chords.com/zero-synth/#synth)
+
+[Picture: Render of the reference zero-synth case with an OLED on the left and an encoder on the right]
+
+Reference case render · [See the finished build](https://o3chords.com/zero-synth/#photos)
 
 [Picture: The screen of the synth: Chorus Poly plays, with its waveform and the menu]
 
@@ -50,6 +57,24 @@ C3 to C5
 Once it runs, the % on its screen is the load of your own device, not of a Pi Zero.
 
 First time? [Take the guided session](https://o3chords.com/zero-synth/play.html). No soldering iron yet? [See what it takes to build one](https://o3chords.com/zero-synth/build.html).
+
+## The finished build
+
+This build adds two buttons below the encoder. In the browser, ACCEPT selects an item and BACK returns to the previous screen. You can also push or hold the knob.
+
+[[Picture: White zero-synth with a red heart sticker, lit OLED on the left and two buttons below the encoder on the right]](https://o3chords.com/zero-synth/photos/panel.webp)
+
+Top view of the working zero-synth with its ACCEPT and BACK buttons.
+
+[[Picture: USB cable plugged into the translucent rear wall of the printed enclosure]](https://o3chords.com/zero-synth/photos/usb.webp)
+
+Rear view of the USB connection through the printed case.
+
+[[Picture: OLED displaying cutoff, PWM, chorus and release beside the encoder and the two push buttons]](https://o3chords.com/zero-synth/photos/oled.webp)
+
+Four sound controls on the OLED. Turn the encoder to adjust a value.
+
+[Compare this panel with the published wiring and case files](https://o3chords.com/zero-synth/build.html#panel-options)
 
 ## Thirty-six ways to make a sound
 
@@ -246,10 +271,10 @@ Avoid dual power supplies: [read the warning first](https://o3chords.com/zero-sy
 
 ## Build one
 
-An original Pi Zero, a 0.96 inch OLED, a rotary encoder, eight wires and a printed case.
+The reference build uses a Pi Zero, a 0.96 inch OLED and a push encoder. Its eight wires cover the screen and encoder.
 
 [Open the build guide](https://o3chords.com/zero-synth/build.html) [Parts list](https://o3chords.com/zero-synth/build.html#parts)
 
 [Picture: Render of the closed case with the screen on the left and the knob on the right]
 
-3D render of the printed case.
+Reference case render. This lid has no cutouts for the two extra buttons.

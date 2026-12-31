@@ -100,6 +100,11 @@ section{padding-block:clamp(72px,9vw,136px)}
 #knob:focus-visible{outline-offset:-2px}
 #dial{width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .nudge{display:flex}
+.nudge :is([data-knob=push],[data-knob=hold]){font-size:15px}
+@container synth (max-width:360px){
+ .turner #knob{width:37cqw;height:37cqw}
+ .nudge :is([data-knob=push],[data-knob=hold]){font-size:13px}
+}
 .nudge button,.oct button{height:44px;min-width:52px;padding:0 14px;border:4px solid var(--fg);background:var(--bg);font-weight:700;font-size:17px;margin-left:-4px;display:grid;place-items:center}
 .nudge button:first-child{margin-left:0}
 .nudge button:hover,.oct button:hover{background:var(--fg);color:var(--bg)}
@@ -166,7 +171,7 @@ input[type=range]:focus-visible{outline-offset:2px}
  .side{order:-1;grid-column:auto}.glass{order:-2}
  .turner{grid-template-columns:auto minmax(0,1fr);gap:16px;justify-items:stretch;align-items:center}
  #knob{width:min(180px,46cqw);height:min(180px,46cqw)}
- .nudge{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nudge button{margin:0;height:58px}
+ .nudge{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nudge button{margin:0;height:58px;padding:0}
  .nudge [data-knob=left],.nudge [data-knob=right]{order:-1}
  .start{grid-template-columns:1fr;gap:10px}.start .btn{width:100%}
  .desk{grid-template-columns:1fr 1fr;gap:12px 14px}.vol{grid-template-columns:1fr;gap:4px}.oct{flex-wrap:wrap}.oct span{flex-basis:100%}.oct button{flex:1}.oct button:first-of-type{margin-left:0}
