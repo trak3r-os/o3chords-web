@@ -1,9 +1,16 @@
 /* The project pages keep the working demo alongside the completed build. */
-.hero .build-shot{max-width:580px;margin:24px auto 0}
+.reference-case.stacked{max-width:580px;margin:24px auto 0;text-align:center}
+.reference-case.stacked img{display:block;width:100%;height:auto}
+.reference-case.stacked figcaption{color:inherit;margin-top:10px;font-size:16px;line-height:1.45}
+.reference-case.stacked a{color:inherit}
 .build-shot a,.build-shot img{display:block}
 .build-shot img{width:100%;height:auto;border-radius:10px}
 .build-shot figcaption{margin-top:10px;font-size:16px;line-height:1.45}
-.hero .build-shot figcaption{color:inherit}
 .build-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:30px}
 #try,#panel,#photos{scroll-margin-top:76px}
+@media(min-width:701px){
+ .finished-gallery{grid-template-columns:minmax(0,var(--main,3.6fr)) minmax(0,var(--left,1fr)) minmax(0,var(--right,1fr));align-items:start}
+ .finished-gallery .build-shot:first-child{grid-row:span 2}
+ .finished-gallery .build-shot:nth-child(2){grid-column:span 2}
+}
 @media(max-width:700px){.build-details{grid-template-columns:1fr;gap:30px}}

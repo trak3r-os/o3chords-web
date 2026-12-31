@@ -30,15 +30,19 @@ rpi-audio turns a Raspberry Pi into an audio and MIDI hub. Plug your mixers, ins
 
 [Build one](https://o3chords.com/rpi-audio/#build) [Read the guide](https://o3chords.com/rpi-audio/manual/index.html) [Watch the film](https://o3chords.com/rpi-audio/#film) [Try the panel](https://o3chords.com/rpi-audio/#panel)
 
-[[Picture: White printed rpi-audio case with a gold faceplate, blue knob, display and ventilation slots]](https://o3chords.com/rpi-audio/photos/hub.webp)
+[Picture: Render of the rpi-audio hub with a light grey case, black front panel and red knob]
 
-The finished hub in its white printed case, with a gold front panel and a blue knob.
+Reference case render · [See the finished build](https://o3chords.com/rpi-audio/#photos)
 
 This is the box's own interface with a sample rig. Turn the knob, or use the arrows, and press it to open.
 
 Show me how to
 
-## The hub in use
+## The finished build
+
+[[Picture: White printed rpi-audio case with a gold faceplate, blue knob, display and ventilation slots]](https://o3chords.com/rpi-audio/photos/hub.webp)
+
+The finished hub in its white printed case, with a gold front panel and a blue knob.
 
 [[Picture: OLED showing Force + Tracker, No USB host and 48 kHz next to the blue knob]](https://o3chords.com/rpi-audio/photos/display.webp)
 
