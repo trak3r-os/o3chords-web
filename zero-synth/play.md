@@ -2,7 +2,7 @@
 
 # Turn, push, hold
 
-Three gestures run the whole instrument. Follow the seven steps on the synth here, or on your own: it is the same firmware.
+Turn the knob to browse. Press ACCEPT to select and BACK to return. The browser runs the same actions as a short press and a long press on the encoder.
 
 ## First session
 
@@ -77,17 +77,17 @@ Next or previous. While you edit a value: more or less.
 
 Values move in bigger steps. The engine and preset lists jump from group to group.
 
-**Push**
+**Push / ACCEPT**
 
-Enter, choose, confirm.
+Enter, choose or confirm.
 
 **Push twice**
 
 On a page of SOUND: random values for this page only.
 
-**Hold**
+**Hold / BACK**
 
-0.6 seconds. Back, or undo while you edit. On Home: the next picture.
+Hold the encoder for 0.6 seconds or tap BACK. Go back, undo an edit or switch the picture on Home.
 
 Nothing makes you wait: a new gesture always interrupts the animation of the last one.
 
@@ -349,6 +349,6 @@ Drum engines follow the usual keys: 36 kick, 38 snare, 42 closed hat, 46 open ha
 
 ## Want one on your desk?
 
-An original Pi Zero, a small screen, an encoder and eight wires. The guide goes from the parts list to the first note.
+The reference build uses a Pi Zero, a screen, a push encoder and eight wires. The guide goes from the parts list to the first note.
 
 [Open the build guide](https://o3chords.com/zero-synth/build.html) [Browse the engines](https://o3chords.com/zero-synth/#engines)

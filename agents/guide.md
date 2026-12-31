@@ -50,7 +50,7 @@ If somebody asks why it is called o3chords: each project has a note (`note`) and
 - Do not install a firmware on somebody's unit, run an installer with `sudo` or change the USB role of a Pi unless the owner asks for it. The install guides say how to go back.
 - Get firmware only from the releases of each repository.
 - The licences are different (above). The shaders of KuboShow have licences of their own.
-- The pictures of the devices on the front page are 3D renders. The Tracker displays use project captures. Polyend does not take part in these projects.
+- The zero-synth, ScratchTJ and rpi-audio cards use photographs of working builds. Other devices are renders. The Tracker displays use project captures. Polyend does not take part in these projects.
 - Do not promise that something works on a model that the page does not name.
 - If a page and a repository say different things, trust the repository and say so.
 
@@ -73,6 +73,8 @@ Choose the hub or the Pi 5 enclosure first. Fit the DAC and panel for the box, t
 ### zero-synth
 
 [Panel and installation guide](https://o3chords.com/zero-synth/build.html) · [zero-synth](https://github.com/trak3r-os/zero-synth)
+
+The [prototype photos](https://o3chords.com/zero-synth/#photos) show two extra buttons. In the browser ACCEPT invokes Select and BACK invokes Back. The [published pinout](https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/docs/PINOUT.md) uses a short or long press on the encoder switch (GPIO17). The wiring diagram and lid files cover that reference panel. Do not infer separate button pins or colours from the photographs.
 
 Prepare Raspberry Pi OS Lite 32-bit, wire the panel, install dependencies, build and run the test scripts. Select audioface when rpi-audio hosts the Zero. Standalone reverses the USB role. Use a single power source as described in the USB warning. MIT firmware with [additional notices](https://o3chords.com/zero-synth/player/LICENSES.txt).
 

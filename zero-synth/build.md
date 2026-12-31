@@ -2,7 +2,7 @@
 
 # Build one
 
-A Pi Zero, a screen, an encoder and eight wires. Get it to play on the table first; the box comes last.
+Start with the reference panel, a screen and a push encoder wired to a Pi Zero. See how the [two-button prototype](https://o3chords.com/zero-synth/build.html#panel-options) differs.
 
 - [Parts](https://o3chords.com/zero-synth/build.html#parts)
 - [Wiring](https://o3chords.com/zero-synth/build.html#wiring)
@@ -18,9 +18,15 @@ A Pi Zero, a screen, an encoder and eight wires. Get it to play on the table fir
 
 Tick what you have. The ticks stay in this browser. The links are examples that fit the description, not shops we work with.
 
+### ACCEPT and BACK
+
+The [built prototype](https://o3chords.com/zero-synth/#photos) adds two push buttons below the encoder. The parts list, wiring diagram and printable lid here cover the reference panel only.
+
+On the reference panel, press the encoder to select (ACCEPT) or hold it for 0.6 seconds to go back (BACK). The [published pinout](https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/docs/PINOUT.md) and [firmware](https://github.com/trak3r-os/zero-synth/blob/3db8997ce7b89ac89fde5642ad1c20e2b29f3897/src/ui/gpio_panel_input.cpp#L166-L171) use GPIO17 (physical pin 11) for the encoder switch. They give no separate pin assignments for the extra buttons. Follow the diagram for the encoder only.
+
 13 parts to find
 
-### The synth
+### The reference synth
 
 - **Raspberry Pi Zero v1.3** Quantity: 1
 - The original, with one core at 1 GHz. Not a Zero 2 W: the firmware is compiled for the ARMv6 chip and has only been run on this board.
@@ -205,7 +211,7 @@ Afterwards set `ZERO_PCM` back to `hw:CARD=UAC2Gadget,DEV=0`. Forget it, and the
 
 ## Case files
 
-Three parts, 133 × 118 mm and 38.6 mm high without the knob. The pictures are renders of the files.
+Three parts, 133 × 118 mm and 38.6 mm high without the knob. These renders show the reference lid without the two extra button holes.
 
 [[Picture: Render of the three printed parts: box, lid and knob] The render in colour](https://o3chords.com/zero-synth/case/print-parts.webp)
 
