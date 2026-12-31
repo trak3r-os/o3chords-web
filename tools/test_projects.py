@@ -7,6 +7,11 @@ import jsonschema
 from playwright.sync_api import sync_playwright, Error
 
 BASE = 'http://127.0.0.1:8210'
+BUILDS = {
+    'scratchtj': ('tj', ['top', 'deck', 'fader', 'screen']),
+    'rpi-audio': ('rpi', ['hub', 'display', 'audio', 'ports']),
+    'zero-synth': ('zero', ['panel', 'usb', 'oled']),
+}
 SHORT = 'https://youtube.com/shorts/L9gylG18938?feature=share'
 TITLE = 'ScratchTJ MK2 - get down'
 MOCK = """window.tools = {};
@@ -233,11 +238,14 @@ with sync_playwright() as pw:
             for i in ['agents', *projects]:
                 page.goto(BASE + '/')
                 assert page.locator('.row article.panel').count() == 9
-                if i == 'zero-synth':
-                    assert page.locator('.panel.zero img').get_attribute('src') == 'art/line-zero.webp'
-                    assert not page.locator('img[src*="zero-synth/photos/"]').count()
-                if i == 'scratchtj':
-                    assert page.locator('.panel.tj img').get_attribute('src') == 'scratchtj/photos/top.webp'
+                if i in BUILDS:
+                    code, views = BUILDS[i]
+                    render = f'art/line-{code}.webp'
+                    card = page.locator(f'.panel.{code} img')
+                    assert card.get_attribute('src') == render
+                    card.scroll_into_view_if_needed()
+                    card.evaluate('el => el.decode()')
+                    assert not page.locator('img[src*="/photos/"]').count()
                 external.clear()
                 files.clear()
                 target = 'a[href="agents/"]' if i == 'agents' else f'.row h3 a[href="{i}/"]'
@@ -252,9 +260,25 @@ with sync_playwright() as pw:
                     assert page.locator('link[type="text/markdown"]').get_attribute('href') == 'index.md'
                     data = json.loads(page.locator('script[type="application/ld+json"]').first.text_content())
                     assert data['name'] == projects[i]['name']
-                    if i in ('scratchtj', 'rpi-audio', 'zero-synth'):
-                        photos = page.locator('.build-shot img')
-                        assert photos.count() == (3 if i == 'zero-synth' else 4)
+                    if i in BUILDS:
+                        hero = page.locator('.hero .reference-case img')
+                        assert hero.get_attribute('src') == '../' + render
+                        hero.evaluate('el => el.decode()')
+                        assert not page.locator('.hero img[src*="photos/"]').count()
+                        card_path = 'img/social.png' if i == 'zero-synth' else 'social.jpg'
+                        assert page.locator('meta[property="og:image"]').get_attribute('content') == (
+                            f'https://o3chords.com/{i}/{card_path}')
+                        assert api.head(f'{BASE}/{i}/{card_path}').ok
+                        link = page.locator('.reference-case a[href="#photos"]')
+                        if i != "zero-synth":
+                            assert link.evaluate("a => getComputedStyle(a).color === getComputedStyle(a.closest('.hero')).color")
+                        link.tap() if width == 390 else link.click()
+                        page.wait_for_url(f'{BASE}/{i}/#photos')
+                        assert page.locator('#photos h2').inner_text() == 'The finished build'
+                        photos = page.locator('#photos .build-shot img')
+                        assert photos.evaluate_all('imgs => imgs.map(img => img.getAttribute("src"))') == [
+                            f'photos/{view}.webp' for view in views]
+                        assert page.locator('img[src^="photos/"]').count() == len(views)
                         for img in photos.all():
                             img.scroll_into_view_if_needed()
                             img.evaluate('el => el.decode()')
@@ -266,7 +290,6 @@ with sync_playwright() as pw:
                         assert not external, (i, external)
                     if i == 'scratchtj':
                         assert data['subjectOf']['url'] == SHORT
-                        assert page.locator('.hero .build-shot img').get_attribute('src') == 'photos/top.webp'
                         assert page.locator('#photos img[src="photos/deck.webp"]').get_attribute('alt').startswith('Rear view')
                 if enabled:
                     enable(i)
@@ -275,15 +298,6 @@ with sync_playwright() as pw:
                 else:
                     assert page.is_hidden('#agent-option')
                 if i == 'zero-synth' and not enabled:
-                    assert page.locator('.hero .reference-case img').get_attribute('src') == '../art/line-zero.webp'
-                    assert page.locator('.hero .build-shot').count() == 0
-                    assert page.locator('#photos .build-shot img').evaluate_all(
-                        'imgs => imgs.map(img => img.getAttribute("src"))'
-                    ) == ['photos/panel.webp', 'photos/usb.webp', 'photos/oled.webp']
-                    assert page.locator('meta[property="og:image"]').get_attribute('content') == (
-                        'https://o3chords.com/zero-synth/img/social.png')
-                    page.click('.reference-case a[href="#photos"]')
-                    page.wait_for_url(BASE + '/zero-synth/#photos')
                     page.click('header a[href="play.html"]')
                     page.wait_for_url(BASE + '/zero-synth/play.html')
                     page.click('#power')

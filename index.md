@@ -26,7 +26,7 @@ Hub
 
 ### [rpi-audio](https://o3chords.com/rpi-audio/)
 
-[Picture: The physical rpi-audio hub with a gold faceplate and a blue knob]
+[Picture: Render of the rpi-audio hub with a light grey case, black front panel and red knob]
 
 Joins your USB instruments, mixers and controllers, and gives them to your computer as one sound card.
 
@@ -82,7 +82,7 @@ Turntable
 
 ### [ScratchTJ](https://o3chords.com/scratchtj/)
 
-[Picture: ScratchTJ from above with the controls on the left, the platter on the right and the fader below it]
+[Picture: Render of the black ScratchTJ with four coloured buttons, a metal platter and a fader]
 
 A deck you can print, with the platter of an old hard disk and a real fader. Scratch your own sounds.
 

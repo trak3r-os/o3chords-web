@@ -32,13 +32,17 @@ ScratchTJ is a small instrument for scratching: a platter from an old hard disk,
 
 [Build one](https://o3chords.com/scratchtj/#build) [Try the deck](https://o3chords.com/scratchtj/#try) [Early MK2 clips](https://o3chords.com/scratchtj/#film)
 
-[[Picture: ScratchTJ from above with the controls on the left, the platter on the right and the fader below it]](https://o3chords.com/scratchtj/photos/top.webp)
+[Picture: Render of the black ScratchTJ with four coloured buttons, a metal platter and a fader]
 
-The finished ScratchTJ in its black and gold printed case.
+Reference case render · [See the finished build](https://o3chords.com/scratchtj/#photos)
 
 Drag the platter. Hold X to cut the sound. One finger on the platter, another on the fader.
 
-## The current build
+## The finished build
+
+[[Picture: ScratchTJ from above with the controls on the left, the platter on the right and the fader below it]](https://o3chords.com/scratchtj/photos/top.webp)
+
+The finished ScratchTJ in its black and gold printed case.
 
 [[Picture: Rear view of ScratchTJ showing the red and white RCA sockets and the black knob]](https://o3chords.com/scratchtj/photos/deck.webp)
 
